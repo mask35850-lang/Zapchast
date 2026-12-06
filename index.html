@@ -1180,6 +1180,9 @@ html:not([data-theme="light"]) .pf-profit.bad{background:rgba(255,123,123,.14);}
 .pf-del{display:block;width:100%;margin:20px 0 4px;min-height:48px;border:none;border-radius:12px;background:none;color:var(--red);font:inherit;font-size:15px;font-weight:600;cursor:pointer;}
 .pf-del.arm{background:#fde5e6;}
 .pc-img img,.mkt-img img,.part-img-pick img,.detail-img img,.cp-img img{image-rendering:auto;}
+.topbar .user-chip .uc-av{width:38px!important;height:38px!important;font-size:16px!important;overflow:hidden;}
+.topbar .user-chip .uc-av.has-img{background:#fff!important;padding:0;}
+.topbar .user-chip .uc-av img{width:100%;height:100%;object-fit:cover;display:block;}
 
 </style>
 </head>
@@ -1908,9 +1911,16 @@ applyTheme();
 /* ============ UTIL ============ */
 function id(){return Math.random().toString(36).slice(2,8).toUpperCase();}
 function load(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
+function setTopAv(){
+  const el=document.getElementById('userAv');if(!el)return;
+  const nm=(typeof session!=='undefined'&&session&&session.role==='shop')?((SHOP&&SHOP.name)||session.name||'D'):((session&&session.name)||'?');
+  if(session&&session.role==='shop'&&SHOP&&SHOP.logo){el.innerHTML='<img src="'+SHOP.logo+'" alt="">';el.classList.add('has-img');}
+  else{el.textContent=String(nm).trim().charAt(0).toUpperCase()||'?';el.classList.remove('has-img');}
+}
 function save(k,v){
   try{
     localStorage.setItem(k,JSON.stringify(v));
+    if(k==='zp_shop')setTimeout(()=>{try{setTopAv();}catch(e){}},0);
     // muhim ma'lumot o'zgarganda - o'zgarish vaqtini yozamiz
     if(['zp_parts','zp_sales','zp_orders','zp_debts','zp_expenses','zp_moves'].includes(k)){
       localStorage.setItem('zp_lastchange',Date.now());
@@ -2143,7 +2153,7 @@ function enterApp(){
   document.getElementById('custWrap').style.display=isShop?'none':'block';
   document.getElementById('roleLabel').textContent=isShop?'DO\'KON':'MIJOZ';
   document.getElementById('userName').textContent=session.name||'Mijoz';
-  document.getElementById('userAv').textContent=(session.name||'?').charAt(0).toUpperCase();
+  setTopAv();
   if(isShop)renderAll();else renderCustAll();
   startRuObserver();iconify(document.body);
   autoBackup();
