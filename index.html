@@ -1268,6 +1268,9 @@ html:not([data-theme="light"]) .v-box{background:rgba(10,102,229,.12);}
 @keyframes vfill{0%{box-shadow:0 0 0 3px rgba(16,163,106,.6)}100%{box-shadow:0 0 0 0 rgba(16,163,106,0)}}
 html[data-theme="light"] .toast,.toast{background:#10202f!important;color:#fff!important;}
 .v-row textarea:focus{outline:none;box-shadow:0 0 0 2px var(--amber);}
+.modal-bg.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:var(--steel);pointer-events:none;}
+html[data-theme="light"] .modal-bg.on::after{background:#fff;}
+.v-hint{display:none;gap:6px;padding:10px 12px;border-radius:10px;background:#fff7d6;color:#5c4a10;font-size:13px;line-height:1.45;}
 
 </style>
 </head>
@@ -4395,15 +4398,16 @@ function vParseDebt(raw){
   return out;
 }
 let _vRec=null;
+function vKbd(ta){ta.focus();const h=document.getElementById('vHint');if(h){h.style.display='flex';}else{ta.insertAdjacentHTML('afterend','');}toast('Klaviaturadagi 🎤 tugmasini bosib gapiring');}
 function vMic(btn,target,lang){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const ta=document.getElementById(target);
-  if(!SR){ta.focus();toast('Klaviaturadagi 🎤 tugmasini bosib gapiring');return;}
+  if(!SR||localStorage.getItem('zp_nosr')){vKbd(ta);return;}
   if(_vRec){try{_vRec.stop();}catch(e){}_vRec=null;btn.classList.remove('rec');return;}
   const r=new SR();_vRec=r;r.lang=lang||(SHOP.lang==='ru'?'ru-RU':'uz-UZ');r.interimResults=true;r.continuous=false;
   const base=ta.value?ta.value+' ':'';
   r.onresult=e=>{let s='';for(let i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;ta.value=base+s;};
-  r.onerror=e=>{btn.classList.remove('rec');_vRec=null;if(e.error==='not-allowed')toast('Mikrofonga ruxsat bering');else if(e.error==='language-not-supported'&&r.lang==='uz-UZ'){vMic(btn,target,'ru-RU');}else if(e.error!=='aborted'&&e.error!=='no-speech')toast('Ovoz tanilmadi. Klaviatura 🎤 ni sinab ko\'ring');};
+  r.onerror=e=>{btn.classList.remove('rec');_vRec=null;if(e.error==='not-allowed')toast('Mikrofonga ruxsat bering');else if(e.error==='language-not-supported'&&r.lang==='uz-UZ'){vMic(btn,target,'ru-RU');}else if(e.error!=='aborted'&&e.error!=='no-speech'){localStorage.setItem('zp_nosr','1');vKbd(ta);}};
   r.onend=()=>{btn.classList.remove('rec');_vRec=null;if(ta.value.trim()&&ta.dataset.auto)window[ta.dataset.auto]();};
   try{r.start();btn.classList.add('rec');}catch(e){_vRec=null;ta.focus();}
 }
@@ -4432,6 +4436,7 @@ function openDebtForm(){
   document.getElementById('modalBox').innerHTML=`<h3>Yangi qarz</h3>
     <div class="v-box"><div class="v-top"><b>Ovoz bilan</b><span>Masalan: "Akmal aka 450 ming, telefon 90 111 22 33, tormoz kolodka uchun"</span></div>
     <div class="v-row"><textarea id="db_voice" data-auto="vFillDebt" rows="2" placeholder="Gapiring yoki yozing…"></textarea><button class="v-mic" aria-label="Gapirish" onclick="vMic(this,'db_voice')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
+    <div class="v-hint" id="vHint">Telefoningiz ilovada to\'g\'ridan-to\'g\'ri mikrofonni bermadi. Klaviaturaning pastki qismidagi <b>🎤</b> belgisini bosib gapiring, keyin quyidagi tugmani bosing.</div>
     <button class="v-go" onclick="vFillDebt()">Shablonni to'ldirish</button></div>
         <div class="field"><label>Ism</label><input id="db_n" placeholder="masalan: Akmal aka"></div>
     <div class="field"><label>Telefon</label><input id="db_p" type="tel" inputmode="tel" placeholder="+998 90 123 45 67"></div>
