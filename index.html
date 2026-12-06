@@ -1142,6 +1142,44 @@ body::before,body::after{display:none;}
 .brand .wm-ic svg{width:28px!important;height:28px!important;display:block;margin:0!important;position:static!important;transform:none!important;stroke:none!important;animation:none!important;}
 .lg-mark svg{stroke:none!important;}
 
+/* ===== TOVAR FORMASI ===== */
+.modal{box-shadow:0 -8px 30px rgba(0,0,0,.18),0 80px 0 0 var(--steel)!important;}
+[data-theme="light"] .modal{box-shadow:0 -8px 30px rgba(0,0,0,.12),0 80px 0 0 #fff!important;}
+.field select{min-height:48px;height:48px;-webkit-appearance:none;appearance:none;}
+.pf-photo{display:flex;gap:14px;align-items:center;margin-bottom:6px;}
+.pf-photo .part-img-pick{width:96px!important;height:96px!important;flex:none;margin:0!important;}
+.pf-ph-t{display:flex;flex-direction:column;gap:2px;align-items:flex-start;min-width:0;}
+.pf-ph-t b{font-size:15px;color:var(--chrome);}.pf-ph-t span{font-size:13px;color:var(--smoke);}
+.pf-ph-b{margin-top:8px;min-height:40px;padding:0 14px;border:none;border-radius:10px;background:var(--fld);color:var(--amber);font:inherit;font-size:14px;font-weight:700;cursor:pointer;}
+.pf-ph-t .pip-remove{margin-top:4px!important;font-size:13px!important;padding:6px 0;}
+.pf-sec{font-size:13px;font-weight:700;color:var(--smoke);text-transform:uppercase;letter-spacing:.6px;margin:20px 2px 8px;}
+.pf-card{background:var(--steel);border-radius:16px;padding:14px;box-shadow:0 0 0 1px var(--line);}
+.pf-card .field:last-child{margin-bottom:0;}
+.pf-inb{position:relative;display:flex;align-items:center;}
+.pf-inb input{flex:1;min-width:0;padding-right:52px!important;}
+.pf-inb em{position:absolute;right:14px;font-style:normal;font-size:14px;color:var(--smoke);pointer-events:none;}
+.pf-scan{position:absolute;right:4px;width:40px;height:40px;border:none;border-radius:10px;background:var(--amber);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.pf-cats{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px 2px;scrollbar-width:none;}
+.pf-cats::-webkit-scrollbar{display:none;}
+.pf-cat{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:22px;border:none;background:var(--fld);color:var(--chrome);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:transform .2s var(--spring),background .2s;}
+.pf-cat svg{color:var(--smoke);}
+.pf-cat.on{background:var(--amber);color:#fff;}.pf-cat.on svg{color:#fff;}
+.pf-cat:active{transform:scale(.94);}
+.pf-hint{display:block;font-size:12px;color:var(--smoke);margin-top:6px;}
+.pf-step{display:flex;align-items:center;gap:8px;}
+.pf-step button{width:48px;height:48px;flex:none;border:none;border-radius:12px;background:var(--fld);color:var(--chrome);font-size:22px;font-weight:700;cursor:pointer;}
+.pf-step button:last-of-type{background:var(--amber);color:#fff;}
+.pf-step input{width:90px!important;flex:none;text-align:center;padding:0 8px!important;}
+.pf-step span{font-size:14px;color:var(--smoke);}
+.pf-profit{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--fld);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--smoke);animation:rise .4s var(--ease) both;}
+.pf-profit b{font-size:15px;white-space:nowrap;}
+.pf-profit.ok{background:#e3f6ec;}.pf-profit.ok b{color:#0b7a53;}
+.pf-profit.bad{background:#fde5e6;}.pf-profit.bad b{color:#c0262d;}
+html:not([data-theme="light"]) .pf-profit.ok{background:rgba(79,211,154,.14);}html:not([data-theme="light"]) .pf-profit.ok b{color:#4fd39a;}
+html:not([data-theme="light"]) .pf-profit.bad{background:rgba(255,123,123,.14);}html:not([data-theme="light"]) .pf-profit.bad b{color:#ff7b7b;}
+.pf-del{display:block;width:100%;margin:20px 0 4px;min-height:48px;border:none;border-radius:12px;background:none;color:var(--red);font:inherit;font-size:15px;font-weight:600;cursor:pointer;}
+.pf-del.arm{background:#fde5e6;}
+
 </style>
 </head>
 <body>
@@ -1562,7 +1600,7 @@ const I18N={
 function t(key){const lang=(SHOP&&SHOP.lang==='ru')?'ru':'uz';return (I18N[lang]&&I18N[lang][key])||I18N.uz[key]||key;}
 
 /* ===== To'liq avtomatik uz→ru tarjima (butun matnlar) ===== */
-const RU_DICT={"Avto ehtiyot qismlar: do'kon va xaridor":"Автозапчасти: магазин и покупатель","Mashina: Hammasi":"Машина: Все","O'zgartirish":"Изменить","Filtr":"Фильтр","tovar":"товаров","Tovar rasmi":"Фото товара","Mashinani tanlang":"Выберите машину","Hammasi":"Все","Tugagan":"Нет","Narxsiz":"Без цены","Sotuvlar":"Продажи","Tovarlarga mashina yozilsa, shu yerda chiqadi.":"Появится, когда у товаров указаны машины.","Statistika":"Статистика","Savdo va statistika":"Продажи и статистика","Baholar va sharhlar":"Оценки и отзывы","Umumiy ko'rsatkichlar":"Общие показатели","Do'kon":"Магазин","Do'kon ma'lumotlari":"Данные магазина","Manzil va aloqa":"Адрес и контакты","Ish jadvali":"График работы","Yetkazib berish":"Доставка","To'lov usullari":"Способы оплаты","Xodimlar (sotuvchilar)":"Сотрудники (продавцы)","Sozlamalar":"Настройки","Xavfsizlik va zaxira":"Безопасность и резерв","Parolni o'zgartirish":"Сменить пароль","Ma'lumotni saqlash (backup)":"Сохранить данные (backup)","Fayldan tiklash":"Восстановить из файла","Avtomat zaxiradan tiklash":"Восстановить из автокопии","Hammasini tozalash":"Очистить всё","Hisobdan chiqish":"Выйти из аккаунта","Mening":"Моё","Mening mashinalarim":"Мои машины","Manzillarim":"Мои адреса","Sevimli zapchastlar":"Избранные запчасти","Xarid tarixim":"История покупок","Mening ma'lumotlarim":"Мои данные","Do'kon haqida":"О магазине","Bor":"Есть","Yo'q":"Нет","Saralash":"Сортировка","Katak":"Плитка","Ro'yxat":"Список","Yangi qo'shilgan":"Новые","Arzon → qimmat":"Дешёвые → дорогие","Qimmat → arzon":"Дорогие → дешёвые","Ko'p qolgan":"Много осталось","Alifbo (A→Z)":"Алфавит (А→Я)","Xabarlar":"Сообщения","Sotuvchiga yozish":"Написать продавцу","💬 Sotuvchiga yozish":"💬 Написать продавцу","Xabar yozing...":"Напишите сообщение...","Hozircha xabarlar yo'q":"Пока нет сообщений","Birinchi bo'lib yozing":"Напишите первым","Yangi xabar":"Новое сообщение","Xabar yuborilmadi. Internetni tekshiring":"Сообщение не отправлено. Проверьте интернет","Sotuvchi":"Продавец","Ulash":"Подключить","Chat serveri":"Сервер чата","Chat serveri ulandi ✓":"Сервер чата подключён ✓","Chat serveri o'chirildi":"Сервер чата отключён","Siz: ":"Вы: ","Haqiqiy chat uchun server ulanmagan. Hozir xabarlar faqat shu telefonda saqlanadi.":"Сервер для настоящего чата не подключён. Сейчас сообщения хранятся только на этом телефоне.","Katalog tez orada. Hozircha sotuvchiga yozing":"Каталог скоро появится. Пока напишите продавцу","Hali xabar yo'q.":"Сообщений пока нет.","Xush kelibsiz!":"Добро пожаловать!","Jami tovar":"Всего товаров","Bugungi savdo":"Продажи сегодня","Yangi buyurtma":"Новые заказы","Ombor holati":"Состояние склада","Bor":"В наличии","Kam qolgan":"Заканчивается","Tugagan":"Нет в наличии",
+const RU_DICT={"Asosiy":"Основное","Narx va soni":"Цена и количество","Tovar rasmi":"Фото товара","Rasmli tovar tezroq sotiladi":"Товар с фото продаётся быстрее","Almashtirish":"Заменить","Shtrix-kod":"Штрих-код","Skanerlang":"Сканируйте","Mos mashinalar":"Подходит для машин","Vergul bilan ajrating":"Через запятую","Sotuv narxi":"Цена продажи","Tan narx":"Себестоимость","Soni":"Количество","dona":"шт","Har donadan foyda":"Прибыль с единицы","Ikkala narxni yozsangiz, foyda shu yerda chiqadi":"Введите обе цены, и здесь появится прибыль","Tovarni o'chirish":"Удалить товар","Aniqmi? Yana bir bosing":"Точно? Нажмите ещё раз","Avto ehtiyot qismlar: do'kon va xaridor":"Автозапчасти: магазин и покупатель","Mashina: Hammasi":"Машина: Все","O'zgartirish":"Изменить","Filtr":"Фильтр","tovar":"товаров","Tovar rasmi":"Фото товара","Mashinani tanlang":"Выберите машину","Hammasi":"Все","Tugagan":"Нет","Narxsiz":"Без цены","Sotuvlar":"Продажи","Tovarlarga mashina yozilsa, shu yerda chiqadi.":"Появится, когда у товаров указаны машины.","Statistika":"Статистика","Savdo va statistika":"Продажи и статистика","Baholar va sharhlar":"Оценки и отзывы","Umumiy ko'rsatkichlar":"Общие показатели","Do'kon":"Магазин","Do'kon ma'lumotlari":"Данные магазина","Manzil va aloqa":"Адрес и контакты","Ish jadvali":"График работы","Yetkazib berish":"Доставка","To'lov usullari":"Способы оплаты","Xodimlar (sotuvchilar)":"Сотрудники (продавцы)","Sozlamalar":"Настройки","Xavfsizlik va zaxira":"Безопасность и резерв","Parolni o'zgartirish":"Сменить пароль","Ma'lumotni saqlash (backup)":"Сохранить данные (backup)","Fayldan tiklash":"Восстановить из файла","Avtomat zaxiradan tiklash":"Восстановить из автокопии","Hammasini tozalash":"Очистить всё","Hisobdan chiqish":"Выйти из аккаунта","Mening":"Моё","Mening mashinalarim":"Мои машины","Manzillarim":"Мои адреса","Sevimli zapchastlar":"Избранные запчасти","Xarid tarixim":"История покупок","Mening ma'lumotlarim":"Мои данные","Do'kon haqida":"О магазине","Bor":"Есть","Yo'q":"Нет","Saralash":"Сортировка","Katak":"Плитка","Ro'yxat":"Список","Yangi qo'shilgan":"Новые","Arzon → qimmat":"Дешёвые → дорогие","Qimmat → arzon":"Дорогие → дешёвые","Ko'p qolgan":"Много осталось","Alifbo (A→Z)":"Алфавит (А→Я)","Xabarlar":"Сообщения","Sotuvchiga yozish":"Написать продавцу","💬 Sotuvchiga yozish":"💬 Написать продавцу","Xabar yozing...":"Напишите сообщение...","Hozircha xabarlar yo'q":"Пока нет сообщений","Birinchi bo'lib yozing":"Напишите первым","Yangi xabar":"Новое сообщение","Xabar yuborilmadi. Internetni tekshiring":"Сообщение не отправлено. Проверьте интернет","Sotuvchi":"Продавец","Ulash":"Подключить","Chat serveri":"Сервер чата","Chat serveri ulandi ✓":"Сервер чата подключён ✓","Chat serveri o'chirildi":"Сервер чата отключён","Siz: ":"Вы: ","Haqiqiy chat uchun server ulanmagan. Hozir xabarlar faqat shu telefonda saqlanadi.":"Сервер для настоящего чата не подключён. Сейчас сообщения хранятся только на этом телефоне.","Katalog tez orada. Hozircha sotuvchiga yozing":"Каталог скоро появится. Пока напишите продавцу","Hali xabar yo'q.":"Сообщений пока нет.","Xush kelibsiz!":"Добро пожаловать!","Jami tovar":"Всего товаров","Bugungi savdo":"Продажи сегодня","Yangi buyurtma":"Новые заказы","Ombor holati":"Состояние склада","Bor":"В наличии","Kam qolgan":"Заканчивается","Tugagan":"Нет в наличии",
 "Do'kon ma'lumotlari":"Данные магазина","Do'kon nomi":"Название магазина","Do'kon haqida":"О магазине",
 "Do'kon haqida (mijoz ko'radi)":"О магазине (видит клиент)","Do'kon joylashuvi (xaritada belgilang)":"Локация магазина (отметьте на карте)",
 "Ish vaqti":"Время работы","Ish jadvali":"График работы","🕐 Ish jadvali":"🕐 График работы",
@@ -3270,39 +3308,61 @@ function openPartModal(pid){
   _tmpPartImg=p&&p.img?p.img:'';
   document.getElementById('modalBox').innerHTML=`
     <h3>${p?'Zapchastni tahrirlash':'Yangi zapchast'}</h3>
-    <div style="text-align:center;margin-bottom:14px;">
+    <div class="pf-photo">
       <div class="part-img-pick" id="partImgPick" onclick="pickPartImg()">
-        ${_tmpPartImg?`<img src="${_tmpPartImg}"><div class="pip-edit"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>`:'<div class="pip-empty"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Rasm qo\'shish</span></div>'}
+        ${_tmpPartImg?`<img src="${_tmpPartImg}"><div class="pip-edit">${PF_CAM}</div>`:'<div class="pip-empty">'+PF_CAM+'</div>'}
       </div>
-      ${_tmpPartImg?'<button class="pip-remove" onclick="removePartImg()">Rasmni olib tashlash</button>':''}
-    </div>
-    <div class="field"><label>Nomi</label><input id="f_name" value="${p?p.name.replace(/"/g,'&quot;'):''}" placeholder="masalan: Tormoz kolodka"></div>
-    <div class="field"><label>Shtrix-kod (barcode)</label>
-      <div style="display:flex;gap:8px;">
-        <input id="f_barcode" value="${p&&p.barcode?p.barcode:''}" placeholder="Skanerlab yoki qo'lda kiriting" style="flex:1;">
-        <button class="mini-btn scan-b" aria-label="Skaner" style="flex:none;padding:0 14px;" onclick="scanToField('f_barcode')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M8 8v8M12 8v8M16 8v8"/></svg></button>
+      <div class="pf-ph-t"><b>Tovar rasmi</b><span>Rasmli tovar tezroq sotiladi</span>
+        <button class="pf-ph-b" onclick="pickPartImg()">${_tmpPartImg?'Almashtirish':'Rasm qo\'shish'}</button>
+        ${_tmpPartImg?'<button class="pip-remove" onclick="removePartImg()">Rasmni olib tashlash</button>':''}
       </div>
     </div>
-    <div class="field-row">
-      <div class="field"><label>Artikul / OEM</label><input id="f_art" value="${p?p.art.replace(/"/g,'&quot;'):''}" placeholder="96475176"></div>
-      <div class="field"><label>Kategoriya</label><select id="f_cat">${CATS.map(c=>'<option '+(p&&p.cat===c?'selected':'')+'>'+c+'</option>').join('')}</select></div>
+    <div class="pf-sec">Asosiy</div>
+    <div class="pf-card">
+      <div class="field"><label>Nomi</label><input id="f_name" value="${p?p.name.replace(/"/g,'&quot;'):''}" placeholder="masalan: Tormoz kolodka"></div>
+      <div class="field-row">
+        <div class="field"><label>Artikul / OEM</label><input id="f_art" value="${p&&p.art!=='—'?p.art.replace(/"/g,'&quot;'):''}" placeholder="96475176"></div>
+        <div class="field"><label>Shtrix-kod</label><div class="pf-inb"><input id="f_barcode" value="${p&&p.barcode?p.barcode:''}" placeholder="Skanerlang"><button class="pf-scan" aria-label="Skaner" onclick="scanToField('f_barcode')">${PF_SCAN}</button></div></div>
+      </div>
     </div>
-    <div class="field"><label>Mos mashinalar (vergul bilan)</label><input id="f_cars" value="${p?p.cars.join(', '):''}" placeholder="Nexia, Cobalt, Gentra"></div>
-    <div class="field-row">
-      <div class="field"><label>Sotuv narxi (so'm)</label><input id="f_price" type="number" inputmode="numeric" value="${p?p.price:''}" placeholder="145000"></div>
-      <div class="field"><label>Tan narx (zakupka)</label><input id="f_cost" type="number" inputmode="numeric" value="${p&&p.cost?p.cost:''}" placeholder="100000"></div>
+    <div class="pf-sec">Kategoriya</div>
+    <input type="hidden" id="f_cat" value="${p?p.cat:CATS[0]}">
+    <div class="pf-cats">${CATS.map(c=>'<button class="pf-cat '+((p?p.cat:CATS[0])===c?'on':'')+'" onclick="pfCat(this,\''+c+'\')">'+svgi(IC[c]||'<circle cx="12" cy="12" r="8"/>',18)+'<span>'+c+'</span></button>').join('')}</div>
+    <div class="pf-card" style="margin-top:12px">
+      <div class="field" style="margin:0"><label>Mos mashinalar</label><input id="f_cars" value="${p?p.cars.join(', '):''}" placeholder="Nexia, Cobalt, Gentra"><small class="pf-hint">Vergul bilan ajrating</small></div>
     </div>
-    <div class="field-row">
-      <div class="field"><label>Soni</label><input id="f_qty" type="number" inputmode="numeric" value="${p?p.qty:''}" placeholder="10"></div>
-      <div class="field"><label style="opacity:.6;">Foyda (dona)</label><input value="${p&&p.price&&p.cost?(p.price-p.cost).toLocaleString('ru-RU'):'—'}" disabled style="color:var(--green);"></div>
+    <div class="pf-sec">Narx va soni</div>
+    <div class="pf-card">
+      <div class="field-row">
+        <div class="field"><label>Sotuv narxi</label><div class="pf-inb"><input id="f_price" type="number" inputmode="numeric" value="${p&&p.price?p.price:''}" placeholder="145000" oninput="pfProfit()"><em>so'm</em></div></div>
+        <div class="field"><label>Tan narx</label><div class="pf-inb"><input id="f_cost" type="number" inputmode="numeric" value="${p&&p.cost?p.cost:''}" placeholder="100000" oninput="pfProfit()"><em>so'm</em></div></div>
+      </div>
+      <div class="field" style="margin:0"><label>Soni</label>
+        <div class="pf-step"><button aria-label="Kamaytirish" onclick="pfQty(-1)">−</button><input id="f_qty" type="number" inputmode="numeric" value="${p?p.qty:''}" placeholder="0"><button aria-label="Ko'paytirish" onclick="pfQty(1)">+</button><span>dona</span></div>
+      </div>
+      <div class="pf-profit" id="pfProfit"></div>
     </div>
+    ${p?'<button class="pf-del" id="pfDel" onclick="pfDelete(\''+p.id+'\')">Tovarni o\'chirish</button>':''}
     <div class="modal-actions">
-      ${p?'<button class="btn-cancel" onclick="delPart(\''+p.id+'\')" style="flex:none;padding:13px 16px;color:#f0616d;">🗑</button>':''}
       <button class="btn-cancel" onclick="closeModal()">Bekor</button>
       <button class="btn-save" onclick="savePart('${p?p.id:''}')">Saqlash</button>
     </div>`;
-  openModal();
+  openModal();pfProfit();
 }
+const PF_CAM='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const PF_SCAN='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M8 8v8M12 8v8M16 8v8"/></svg>';
+function pfCat(b,c){document.getElementById('f_cat').value=c;document.querySelectorAll('.pf-cat').forEach(x=>x.classList.toggle('on',x===b));}
+function pfQty(d){const i=document.getElementById('f_qty');i.value=Math.max(0,(+i.value||0)+d);}
+function pfProfit(){
+  const el=document.getElementById('pfProfit');if(!el)return;
+  const pr=+val('f_price')||0,co=+val('f_cost')||0;
+  if(!pr||!co){el.innerHTML='<span>Ikkala narxni yozsangiz, foyda shu yerda chiqadi</span>';el.className='pf-profit';return;}
+  const f=pr-co,pc=Math.round(f/co*100);
+  el.className='pf-profit '+(f>=0?'ok':'bad');
+  el.innerHTML='<span>Har donadan foyda</span><b>'+(f>=0?'+':'')+f.toLocaleString('ru-RU')+' so\'m · '+pc+'%</b>';
+}
+let _pfDelT=0;
+function pfDelete(pid){const b=document.getElementById('pfDel');if(Date.now()-_pfDelT<3000){delPart(pid);return;}_pfDelT=Date.now();b.textContent='Aniqmi? Yana bir bosing';b.classList.add('arm');setTimeout(()=>{if(b.isConnected){b.textContent='Tovarni o\'chirish';b.classList.remove('arm');}},3000);}
 let _tmpPartImg='';
 function pickPartImg(){
   // kamera yoki galereya tanlash
