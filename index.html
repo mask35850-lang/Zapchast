@@ -1271,6 +1271,19 @@ html[data-theme="light"] .toast,.toast{background:#10202f!important;color:#fff!i
 .modal-bg.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:var(--steel);pointer-events:none;}
 html[data-theme="light"] .modal-bg.on::after{background:#fff;}
 .v-hint{display:none;gap:6px;padding:10px 12px;border-radius:10px;background:#fff7d6;color:#5c4a10;font-size:13px;line-height:1.45;}
+/* Telegram */
+.cp-tg{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 14px;border:none;border-radius:16px;background:var(--steel);box-shadow:var(--gl-sh);color:var(--chrome);font:inherit;text-align:left;cursor:pointer;transition:transform .2s var(--spring);}
+.cp-tg:active{transform:scale(.97);}
+.cp-tg .cp-ic{background:#e3f3fc;color:#229ed9;}
+.cp-tg.on .cp-t b{color:#138a52;}
+.tg-hero{display:flex;gap:14px;align-items:center;background:#eef8fd;border-radius:16px;padding:14px;margin:4px 0 12px;}
+.tg-hero p{margin:0;font-size:14px;line-height:1.45;color:var(--chrome);}
+.tg-ic{flex:0 0 56px;height:56px;border-radius:50%;background:#229ed9;color:#fff;display:grid;place-items:center;animation:tgPop .6s var(--spring) both;}
+.tg-ic svg{margin-left:-3px}
+@keyframes tgPop{0%{transform:scale(.4) rotate(-20deg);opacity:0}100%{transform:none;opacity:1}}
+.tg-ok{background:#e4f7ec;color:#138a52;font-weight:700;border-radius:12px;padding:10px 12px;margin-bottom:10px;text-align:center;}
+.tg-steps{margin:0 0 14px;padding-left:20px;font-size:14px;line-height:1.7;color:var(--chrome);}
+.tg-btn{display:flex!important;align-items:center;justify-content:center;text-decoration:none;background:#229ed9!important;color:#fff!important;margin-bottom:8px;}
 
 </style>
 </head>
@@ -5466,6 +5479,7 @@ placeOrder=function(){
     if(Object.keys(custCart).some(function(k){return custCart[k]>0;}))return _place();
     _tmpDel=0;_tmpAddrLat=null;_tmpAddrLng=null;_tmpMapAddr='';closeModal();updateCustBadge();renderCustCart();
     toast('Buyurtma do\'konga yuborildi ✓');
+    try{mine.forEach(function(o){tgNotify(o.shopId,o.id);});}catch(e){}
   }).catch(function(e){console.error(e);if(btn)btn.disabled=false;toast('Yuborilmadi. Internetni tekshiring');});
 };
 // haridor: onlayn buyurtmalar holatini yangilash
@@ -5483,10 +5497,30 @@ renderCustOrders=function(){
 /* ---------- TOP REKLAMA va ADMIN ---------- */
 var TOP_PRICE=30000,TOP_DAYS=7;
 var ADMIN_EMAILS=['998999980585@zapchast.app'];
-C.isAdmin=false;C.settings={payInfo:''};
+C.isAdmin=false;C.settings={payInfo:'',botUrl:''};
+var TG_BOT='zapchastbazar_bot';
+function botUrl(){return (C.settings.botUrl||'').replace(/\/+$/,'');}
+function tgNotify(sid,oid){var u=botUrl();
+  if(!u){if(C._setLoaded||!C.ok)return;C._setLoaded=1;F.getDoc(F.doc(C.db,'settings','main')).then(function(d){if(d.exists())C.settings=Object.assign(C.settings,d.data());if(botUrl())tgNotify(sid,oid);}).catch(function(){});return;}
+  try{fetch(u+'/notify',{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({shopId:sid,orderId:oid})}).catch(function(){});}catch(e){}}
+C.tgLinked=null;
+function tgCheck(){var u=botUrl();if(!u||!C.uid)return;fetch(u+'/status?shop='+encodeURIComponent(C.uid)).then(function(r){return r.json();}).then(function(j){var v=!!j.linked;if(v!==C.tgLinked){C.tgLinked=v;try{injectProfile();}catch(e){}}}).catch(function(){});}
+window.openTg=function(){
+  if(!C.uid){toast('Avval hisobga kiring');return;}
+  var link='https://t.me/'+TG_BOT+'?start='+C.uid;
+  document.getElementById('modalBox').innerHTML='<h3>Telegram bildirishnoma</h3>'+
+   '<div class="tg-hero"><div class="tg-ic"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M21.9 4.6 18.7 19.7c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.4l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 3.1c.9-.3 1.6.2 1.4 1.5z"/></svg></div>'+
+   '<p>Yangi zakaz kelishi bilan Telegram\'ingizga darhol xabar keladi: haridor ismi, telefoni, tovarlar va summa.</p></div>'+
+   (C.tgLinked?'<div class="tg-ok">✓ Telegram ulangan</div>':'')+
+   '<ol class="tg-steps"><li>Pastdagi tugmani bosing — Telegram ochiladi</li><li><b>Start</b> (Запустить) tugmasini bosing</li><li>«Do\'koningiz ulandi» xabari keladi — tayyor</li></ol>'+
+   '<a class="big-btn tg-btn" href="'+link+'" target="_blank" rel="noopener">'+(C.tgLinked?'Qayta ulash':'Telegram\'ni ulash')+'</a>'+
+   '<button class="btn-cancel" onclick="closeModal();tgCheck()">Yopish</button>';
+  openModal();
+};
+
 function loadMeta(){
   if(!C.ok)return;
-  F.getDoc(F.doc(C.db,'settings','main')).then(function(d){if(d.exists())C.settings=Object.assign(C.settings,d.data());}).catch(function(){});
+  F.getDoc(F.doc(C.db,'settings','main')).then(function(d){if(d.exists())C.settings=Object.assign(C.settings,d.data());tgCheck();}).catch(function(){});
   try{injectProfile();}catch(e){}
   if(C.uid)F.getDoc(F.doc(C.db,'admins',C.uid)).then(function(d){C.isAdmin=d.exists()||ADMIN_EMAILS.indexOf((C.user&&C.user.email)||'')>=0;injectProfile();}).catch(function(e){console.warn('admin check',e);C.isAdmin=ADMIN_EMAILS.indexOf((C.user&&C.user.email)||'')>=0;injectProfile();});
 }
@@ -5498,6 +5532,7 @@ function injectProfile(){
   var top=SHOP.topUntil&&SHOP.topUntil>Date.now();
   var h='<div id="cloudProf" class="cp-wrap">';
   h+='<button class="cp-top'+(top?' on':'')+'" onclick="openTop()"><span class="cp-ic">'+'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8-4.3-4.1 5.9-.9z"/></svg></span><span class="cp-t"><b>'+(top?'TOP faol: yana '+dleft(SHOP.topUntil)+' kun':'TOP reklama')+'</b><small>'+(top?'Do\'koningiz katalogda birinchi turadi':'Do\'konni katalog tepasiga chiqaring')+'</small></span><span class="cp-go">›</span></button>';
+  h+='<button class="cp-tg'+(C.tgLinked?' on':'')+'" onclick="openTg()"><span class="cp-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M21.9 4.6 18.7 19.7c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.4l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 3.1c.9-.3 1.6.2 1.4 1.5z"/></svg></span><span class="cp-t"><b>'+(C.tgLinked?'Telegram ulangan ✓':'Telegram\'ni ulash')+'</b><small>'+(C.tgLinked?'Yangi zakazlar Telegram\'ga keladi':'Yangi zakaz kelsa darhol xabar oling')+'</small></span><span class="cp-go">›</span></button>';
   if(C.isAdmin)h+='<button class="cp-admin" onclick="openAdmin()"><span class="cp-ic">'+'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="cp-t"><b>Admin panel</b><small>Do\'konlar, TOP so\'rovlar, sozlamalar</small></span><span class="cp-go">›</span></button>';
   h+='<div class="cp-id">Hisob ID: <code>'+C.uid+'</code> <button onclick="cloudCopyId()">Nusxa</button></div></div>';
   el.insertAdjacentHTML('afterbegin',h);
@@ -5559,7 +5594,7 @@ window.admTab=function(t){
       return '<div class="adm-row'+(bl?' bl':'')+'"><div class="ar-m"><b>'+esc(s.name||'Nomsiz')+(top?' <span class="store-badge store-top">TOP '+dleft(s.topUntil)+'k</span>':'')+(bl?' <span class="ar-s no">Bloklangan</span>':'')+'</b><small>'+esc(s.phone||'')+' · '+(s.partsCount||0)+' tovar</small></div>'+
       '<div class="ar-b"><button class="ab-ok" onclick="admTop(\''+s.id+'\')">'+(top?'+7 kun':'TOP')+'</button><button class="ab-no" onclick="admBlock(\''+s.id+'\','+(bl?0:1)+')">'+(bl?'Ochish':'Blok')+'</button></div></div>';}).join(''):'<div class="adm-load">Do\'kon yo\'q</div>';
   }else{
-    b.innerHTML='<div class="field"><label>TOP uchun to\'lov ma\'lumoti (sotuvchilar ko\'radi)</label><textarea id="adm_pay" rows="4" placeholder="masalan: Click/Payme: +998 90 123 45 67 (Ism)&#10;Karta: 8600 ...">'+esc(C.settings.payInfo||'')+'</textarea></div><button class="big-btn" onclick="admSaveSet()">Saqlash</button>';
+    b.innerHTML='<div class="field"><label>TOP uchun to\'lov ma\'lumoti (sotuvchilar ko\'radi)</label><textarea id="adm_pay" rows="4" placeholder="masalan: Click/Payme: +998 90 123 45 67 (Ism)&#10;Karta: 8600 ...">'+esc(C.settings.payInfo||'')+'</textarea></div><div class="field"><label>Telegram bot server manzili</label><input id="adm_bot" inputmode="url" autocapitalize="off" placeholder="https://zapchast-bot....workers.dev" value="'+esc(C.settings.botUrl||'')+'"></div><button class="big-btn" onclick="admSaveSet()">Saqlash</button>';
   }
 };
 function shopTopUntil(id){var s=ADM.shops.find(function(x){return x.id===id;});var base=s&&s.topUntil>Date.now()?s.topUntil:Date.now();return base+TOP_DAYS*864e5;}
@@ -5578,8 +5613,9 @@ window.admReq=function(rid,ok){
    .catch(function(e){toast('Xato: '+(e.code||e.message));});
 };
 window.admSaveSet=function(){
-  var v=val('adm_pay');
-  F.setDoc(F.doc(C.db,'settings','main'),{payInfo:v,updatedAt:Date.now()},{merge:true}).then(function(){C.settings.payInfo=v;toast('Saqlandi ✓');}).catch(function(e){toast('Xato: '+(e.code||e.message));});
+  var v=val('adm_pay'),bu=(val('adm_bot')||'').trim().replace(/\/+$/,'');
+  if(bu&&!/^https:\/\/[^\s]+$/.test(bu)){toast('Manzil https:// bilan boshlanishi kerak');return;}
+  F.setDoc(F.doc(C.db,'settings','main'),{payInfo:v,botUrl:bu,updatedAt:Date.now()},{merge:true}).then(function(){C.settings.payInfo=v;C.settings.botUrl=bu;toast('Saqlandi ✓');tgCheck();}).catch(function(e){toast('Xato: '+(e.code||e.message));});
 };
 
 /* ---------- start ---------- */
