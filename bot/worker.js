@@ -82,7 +82,16 @@ export default {
     if (!env.TOKEN || !env.SUBS) return ok('⚠️ TOKEN yoki SUBS sozlanmagan. Yo\'riqnomaga qarang.');
 
     if (url.pathname === '/setup') {
-      const res = await tg(env, 'setWebhook', { url: url.origin + '/hook', secret_token: await hookSecret(env), allowed_updates: ['message'] });
+      const want = url.origin + '/hook';
+      const info = await tg(env, 'getWebhookInfo', {});
+      if (info.ok && info.result && info.result.url === want && url.searchParams.get('force') !== '1')
+        return ok('<h2>✅ Tayyor! Bot allaqachon ulangan.</h2><p>Bu oynani yopishingiz mumkin.</p>');
+      let res;
+      for (let i = 0; i < 4; i++) {
+        res = await tg(env, 'setWebhook', { url: want, secret_token: await hookSecret(env), allowed_updates: ['message'] });
+        if (res.ok || res.error_code !== 429) break;
+        await new Promise(r => setTimeout(r, ((res.parameters && res.parameters.retry_after) || 1) * 1000 + 300));
+      }
       return ok(res.ok ? '<h2>✅ Tayyor! Bot ulandi.</h2><p>Bu oynani yopishingiz mumkin.</p>' : '<h2>❌ Xato</h2><pre>' + esc(JSON.stringify(res)) + '</pre>');
     }
     if (url.pathname === '/hook' && req.method === 'POST') {
