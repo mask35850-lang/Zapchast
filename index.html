@@ -1138,6 +1138,9 @@ body::before,body::after{display:none;}
 .wm-ic{width:38px;height:38px;border-radius:11px;background:#ffcf3d;display:flex;align-items:center;justify-content:center;flex:none;animation:pop .6s var(--spring) both;}
 .brand .wm{white-space:nowrap!important;font-size:20px!important;}.brand{min-width:0;}
 .topbar .user-chip .uc-nm{display:none!important;}.topbar .user-chip{padding:4px!important;}.brand .wm{font-size:21px!important;}
+.brand .wm-ic{all:unset;box-sizing:border-box;width:40px;height:40px;border-radius:12px;background:#ffcf3d;display:flex!important;align-items:center;justify-content:center;flex:none;animation:pop .6s var(--spring) both;}
+.brand .wm-ic svg{width:28px!important;height:28px!important;display:block;margin:0!important;position:static!important;transform:none!important;stroke:none!important;animation:none!important;}
+.lg-mark svg{stroke:none!important;}
 
 </style>
 </head>
@@ -1194,7 +1197,7 @@ body::before,body::after{display:none;}
 <div id="app" style="display:none;">
   <div class="topbar">
     <div class="brand">
-      <div class="wm-row"><span class="wm-ic"><svg viewBox="0 0 88 88" width="26" height="26" aria-hidden="true"><path d="M22 34h44l-4 36H26z" fill="#10202f"/><path d="M33 34v-6a11 11 0 0 1 22 0v6" fill="none" stroke="#10202f" stroke-width="6" stroke-linecap="round"/><path d="M36 44h16L36 60h16" fill="none" stroke="#ffcf3d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h1 class="wm">Zapchast <span>Bozor</span></h1><span id="roleLabel" style="display:none">DO'KON</span></div>
+      <div class="wm-row"><i class="wm-ic"><svg viewBox="0 0 88 88" width="26" height="26" aria-hidden="true"><path d="M22 34h44l-4 36H26z" fill="#10202f"/><path d="M33 34v-6a11 11 0 0 1 22 0v6" fill="none" stroke="#10202f" stroke-width="6" stroke-linecap="round"/><path d="M36 44h16L36 60h16" fill="none" stroke="#ffcf3d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h1 class="wm">Zapchast <span>Bozor</span></h1><span id="roleLabel" style="display:none">DO'KON</span></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;"><button class="chat-btn" id="chatBtn" onclick="openInbox()" aria-label="Xabarlar"><svg viewBox="0 0 24 24" fill="none"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><i id="chatDot"></i></button><div class="user-chip" onclick="openProfile()">
       <div class="uc-av" id="userAv">?</div>
