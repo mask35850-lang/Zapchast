@@ -1111,24 +1111,45 @@ body::before,body::after{display:none;}
 .seg button{border-radius:10px!important;}
 .srow .searchwrap input,.mkt-hero .searchwrap input{background:var(--steel)!important;}
 
+/* ===== KIRISH EKRANI ===== */
+.login-screen{background:var(--oil)!important;justify-content:flex-start!important;padding:calc(72px + env(safe-area-inset-top)) 20px 24px!important;overflow-y:auto;}
+.lg-mark{width:68px;height:68px;border-radius:20px;background:var(--amber);display:flex;align-items:center;justify-content:center;margin-bottom:18px;animation:pop .6s var(--spring) both;}
+.lg-mark svg{animation:spin 14s linear infinite;}
+.login-screen h1.lg-wm{font-size:30px!important;font-weight:800!important;letter-spacing:-.6px!important;color:var(--chrome)!important;margin:0 0 6px!important;animation:rise .6s var(--ease) .08s both;}
+.lg-wm span{color:var(--amber);}
+.login-screen .lg-sub{font-size:14px!important;letter-spacing:0!important;color:var(--smoke)!important;margin-bottom:32px!important;animation:rise .6s var(--ease) .14s both;}
+.role-cards{width:100%;max-width:400px;display:flex;flex-direction:column;gap:12px;}
+.role-card{background:var(--steel)!important;border:none!important;box-shadow:var(--gl-sh)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:18px!important;padding:16px!important;min-height:84px;}
+.role-card .rc-ico{width:52px!important;height:52px!important;border-radius:14px!important;background:#e1eeff!important;color:var(--amber)!important;box-shadow:none!important;}
+.role-card:nth-child(2) .rc-ico{background:#fff4cc!important;color:#a85400!important;}
+.role-card .rc-t{font-size:17px!important;font-weight:700!important;}
+.role-card .rc-d{font-size:13px!important;color:var(--smoke)!important;}
+.login-form{background:var(--steel)!important;border:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:var(--gl-sh)!important;border-radius:20px!important;padding:22px 18px!important;max-width:400px!important;gap:12px!important;text-align:left;}
+.login-form h2{font-size:22px!important;font-weight:800!important;text-align:left;margin:0!important;}
+.login-form .lf-hint{text-align:left;font-size:14px;color:var(--smoke);margin-bottom:6px;}
+.login-form input{text-align:left!important;}
+.pass-wrap input{padding-right:52px!important;}
+.login-form .lf-back{position:fixed!important;top:calc(14px + env(safe-area-inset-top))!important;left:10px!important;background:none!important;border:none!important;box-shadow:none!important;color:var(--amber)!important;font-size:16px!important;font-weight:600!important;padding:10px 12px 10px 6px!important;min-height:44px;}
+.login-form .lf-btn{margin-top:6px;}
+
 </style>
 </head>
 <body>
 
 <!-- ============ LOGIN ============ -->
 <div class="login-screen" id="loginScreen">
-  <svg class="login-gear" viewBox="0 0 24 24" fill="none"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zm0 6a2 2 0 110-4 2 2 0 010 4z" fill="#5fe3b0"/><path d="M19.4 13a7.5 7.5 0 000-2l2-1.6-2-3.5-2.4 1a7.5 7.5 0 00-1.7-1L14.9 2h-4l-.4 2.9a7.5 7.5 0 00-1.7 1l-2.4-1-2 3.5L6.6 11a7.5 7.5 0 000 2l-2 1.6 2 3.5 2.4-1a7.5 7.5 0 001.7 1l.4 2.9h4l.4-2.9a7.5 7.5 0 001.7-1l2.4 1 2-3.5-2-1.6z" stroke="#3dd9a0" stroke-width="1.2"/></svg>
-  <h1>ZAPCHAST</h1>
-  <div class="sub">BOZOR · AVTO</div>
+  <div class="lg-mark"><svg viewBox="0 0 24 24" width="36" height="36" fill="none"><path d="M19.4 13a7.5 7.5 0 000-2l2-1.6-2-3.5-2.4 1a7.5 7.5 0 00-1.7-1L14.9 2h-4l-.4 2.9a7.5 7.5 0 00-1.7 1l-2.4-1-2 3.5L6.6 11a7.5 7.5 0 000 2l-2 1.6 2 3.5 2.4-1a7.5 7.5 0 001.7 1l.4 2.9h4l.4-2.9a7.5 7.5 0 001.7-1l2.4 1 2-3.5-2-1.6z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="#fff" stroke-width="1.8"/></svg></div>
+  <h1 class="lg-wm">Zapchast <span>Bozor</span></h1>
+  <div class="sub lg-sub">Avto ehtiyot qismlar: do'kon va xaridor</div>
 
   <!-- rol tanlash -->
   <div class="role-cards" id="roleCards">
     <div class="role-card" onclick="showLogin('shop')">
-      <div class="rc-ico">🔧</div>
+      <div class="rc-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v7h14v-7M10 20v-4h4v4"/></svg></div>
       <div><div class="rc-t">Do'kon</div><div class="rc-d">Ombor, sotuv, buyurtmalar</div></div>
     </div>
     <div class="role-card" onclick="showLogin('cust')">
-      <div class="rc-ico">🚗</div>
+      <div class="rc-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16H3v-4l2-5h14l2 5v4h-2M5 12h14"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/><path d="M9.5 16.5h5"/></svg></div>
       <div><div class="rc-t">Mijoz</div><div class="rc-d">Zapchast qidirish va buyurtma</div></div>
     </div>
   </div>
@@ -1531,7 +1552,7 @@ const I18N={
 function t(key){const lang=(SHOP&&SHOP.lang==='ru')?'ru':'uz';return (I18N[lang]&&I18N[lang][key])||I18N.uz[key]||key;}
 
 /* ===== To'liq avtomatik uz→ru tarjima (butun matnlar) ===== */
-const RU_DICT={"Mashina: Hammasi":"Машина: Все","O'zgartirish":"Изменить","Filtr":"Фильтр","tovar":"товаров","Tovar rasmi":"Фото товара","Mashinani tanlang":"Выберите машину","Hammasi":"Все","Tugagan":"Нет","Narxsiz":"Без цены","Sotuvlar":"Продажи","Tovarlarga mashina yozilsa, shu yerda chiqadi.":"Появится, когда у товаров указаны машины.","Statistika":"Статистика","Savdo va statistika":"Продажи и статистика","Baholar va sharhlar":"Оценки и отзывы","Umumiy ko'rsatkichlar":"Общие показатели","Do'kon":"Магазин","Do'kon ma'lumotlari":"Данные магазина","Manzil va aloqa":"Адрес и контакты","Ish jadvali":"График работы","Yetkazib berish":"Доставка","To'lov usullari":"Способы оплаты","Xodimlar (sotuvchilar)":"Сотрудники (продавцы)","Sozlamalar":"Настройки","Xavfsizlik va zaxira":"Безопасность и резерв","Parolni o'zgartirish":"Сменить пароль","Ma'lumotni saqlash (backup)":"Сохранить данные (backup)","Fayldan tiklash":"Восстановить из файла","Avtomat zaxiradan tiklash":"Восстановить из автокопии","Hammasini tozalash":"Очистить всё","Hisobdan chiqish":"Выйти из аккаунта","Mening":"Моё","Mening mashinalarim":"Мои машины","Manzillarim":"Мои адреса","Sevimli zapchastlar":"Избранные запчасти","Xarid tarixim":"История покупок","Mening ma'lumotlarim":"Мои данные","Do'kon haqida":"О магазине","Bor":"Есть","Yo'q":"Нет","Saralash":"Сортировка","Katak":"Плитка","Ro'yxat":"Список","Yangi qo'shilgan":"Новые","Arzon → qimmat":"Дешёвые → дорогие","Qimmat → arzon":"Дорогие → дешёвые","Ko'p qolgan":"Много осталось","Alifbo (A→Z)":"Алфавит (А→Я)","Xabarlar":"Сообщения","Sotuvchiga yozish":"Написать продавцу","💬 Sotuvchiga yozish":"💬 Написать продавцу","Xabar yozing...":"Напишите сообщение...","Hozircha xabarlar yo'q":"Пока нет сообщений","Birinchi bo'lib yozing":"Напишите первым","Yangi xabar":"Новое сообщение","Xabar yuborilmadi. Internetni tekshiring":"Сообщение не отправлено. Проверьте интернет","Sotuvchi":"Продавец","Ulash":"Подключить","Chat serveri":"Сервер чата","Chat serveri ulandi ✓":"Сервер чата подключён ✓","Chat serveri o'chirildi":"Сервер чата отключён","Siz: ":"Вы: ","Haqiqiy chat uchun server ulanmagan. Hozir xabarlar faqat shu telefonda saqlanadi.":"Сервер для настоящего чата не подключён. Сейчас сообщения хранятся только на этом телефоне.","Katalog tez orada. Hozircha sotuvchiga yozing":"Каталог скоро появится. Пока напишите продавцу","Hali xabar yo'q.":"Сообщений пока нет.","Xush kelibsiz!":"Добро пожаловать!","Jami tovar":"Всего товаров","Bugungi savdo":"Продажи сегодня","Yangi buyurtma":"Новые заказы","Ombor holati":"Состояние склада","Bor":"В наличии","Kam qolgan":"Заканчивается","Tugagan":"Нет в наличии",
+const RU_DICT={"Avto ehtiyot qismlar: do'kon va xaridor":"Автозапчасти: магазин и покупатель","Mashina: Hammasi":"Машина: Все","O'zgartirish":"Изменить","Filtr":"Фильтр","tovar":"товаров","Tovar rasmi":"Фото товара","Mashinani tanlang":"Выберите машину","Hammasi":"Все","Tugagan":"Нет","Narxsiz":"Без цены","Sotuvlar":"Продажи","Tovarlarga mashina yozilsa, shu yerda chiqadi.":"Появится, когда у товаров указаны машины.","Statistika":"Статистика","Savdo va statistika":"Продажи и статистика","Baholar va sharhlar":"Оценки и отзывы","Umumiy ko'rsatkichlar":"Общие показатели","Do'kon":"Магазин","Do'kon ma'lumotlari":"Данные магазина","Manzil va aloqa":"Адрес и контакты","Ish jadvali":"График работы","Yetkazib berish":"Доставка","To'lov usullari":"Способы оплаты","Xodimlar (sotuvchilar)":"Сотрудники (продавцы)","Sozlamalar":"Настройки","Xavfsizlik va zaxira":"Безопасность и резерв","Parolni o'zgartirish":"Сменить пароль","Ma'lumotni saqlash (backup)":"Сохранить данные (backup)","Fayldan tiklash":"Восстановить из файла","Avtomat zaxiradan tiklash":"Восстановить из автокопии","Hammasini tozalash":"Очистить всё","Hisobdan chiqish":"Выйти из аккаунта","Mening":"Моё","Mening mashinalarim":"Мои машины","Manzillarim":"Мои адреса","Sevimli zapchastlar":"Избранные запчасти","Xarid tarixim":"История покупок","Mening ma'lumotlarim":"Мои данные","Do'kon haqida":"О магазине","Bor":"Есть","Yo'q":"Нет","Saralash":"Сортировка","Katak":"Плитка","Ro'yxat":"Список","Yangi qo'shilgan":"Новые","Arzon → qimmat":"Дешёвые → дорогие","Qimmat → arzon":"Дорогие → дешёвые","Ko'p qolgan":"Много осталось","Alifbo (A→Z)":"Алфавит (А→Я)","Xabarlar":"Сообщения","Sotuvchiga yozish":"Написать продавцу","💬 Sotuvchiga yozish":"💬 Написать продавцу","Xabar yozing...":"Напишите сообщение...","Hozircha xabarlar yo'q":"Пока нет сообщений","Birinchi bo'lib yozing":"Напишите первым","Yangi xabar":"Новое сообщение","Xabar yuborilmadi. Internetni tekshiring":"Сообщение не отправлено. Проверьте интернет","Sotuvchi":"Продавец","Ulash":"Подключить","Chat serveri":"Сервер чата","Chat serveri ulandi ✓":"Сервер чата подключён ✓","Chat serveri o'chirildi":"Сервер чата отключён","Siz: ":"Вы: ","Haqiqiy chat uchun server ulanmagan. Hozir xabarlar faqat shu telefonda saqlanadi.":"Сервер для настоящего чата не подключён. Сейчас сообщения хранятся только на этом телефоне.","Katalog tez orada. Hozircha sotuvchiga yozing":"Каталог скоро появится. Пока напишите продавцу","Hali xabar yo'q.":"Сообщений пока нет.","Xush kelibsiz!":"Добро пожаловать!","Jami tovar":"Всего товаров","Bugungi savdo":"Продажи сегодня","Yangi buyurtma":"Новые заказы","Ombor holati":"Состояние склада","Bor":"В наличии","Kam qolgan":"Заканчивается","Tugagan":"Нет в наличии",
 "Do'kon ma'lumotlari":"Данные магазина","Do'kon nomi":"Название магазина","Do'kon haqida":"О магазине",
 "Do'kon haqida (mijoz ko'radi)":"О магазине (видит клиент)","Do'kon joylashuvi (xaritada belgilang)":"Локация магазина (отметьте на карте)",
 "Ish vaqti":"Время работы","Ish jadvali":"График работы","🕐 Ish jadvali":"🕐 График работы",
