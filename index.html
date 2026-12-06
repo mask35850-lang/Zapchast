@@ -1179,6 +1179,7 @@ html:not([data-theme="light"]) .pf-profit.ok{background:rgba(79,211,154,.14);}ht
 html:not([data-theme="light"]) .pf-profit.bad{background:rgba(255,123,123,.14);}html:not([data-theme="light"]) .pf-profit.bad b{color:#ff7b7b;}
 .pf-del{display:block;width:100%;margin:20px 0 4px;min-height:48px;border:none;border-radius:12px;background:none;color:var(--red);font:inherit;font-size:15px;font-weight:600;cursor:pointer;}
 .pf-del.arm{background:#fde5e6;}
+.pc-img img,.mkt-img img,.part-img-pick img,.detail-img img,.cp-img img{image-rendering:auto;}
 
 </style>
 </head>
@@ -3363,6 +3364,20 @@ function pfProfit(){
 }
 let _pfDelT=0;
 function pfDelete(pid){const b=document.getElementById('pfDel');if(Date.now()-_pfDelT<3000){delPart(pid);return;}_pfDelT=Date.now();b.textContent='Aniqmi? Yana bir bosing';b.classList.add('arm');setTimeout(()=>{if(b.isConnected){b.textContent='Tovarni o\'chirish';b.classList.remove('arm');}},3000);}
+function sharpSquare(img,size,q){
+  // Rasmni bosqichma-bosqich kichraytiramiz: tiniq chiqadi
+  const s=Math.min(img.width,img.height);
+  let src=document.createElement('canvas');src.width=s;src.height=s;
+  let c=src.getContext('2d');c.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,s,s);
+  let cur=s;
+  while(cur/2>size){
+    const n=Math.round(cur/2),t=document.createElement('canvas');t.width=n;t.height=n;
+    const tc=t.getContext('2d');tc.imageSmoothingEnabled=true;tc.imageSmoothingQuality='high';tc.drawImage(src,0,0,n,n);src=t;cur=n;
+  }
+  const out=document.createElement('canvas'),fin=Math.min(size,cur);out.width=fin;out.height=fin;
+  const oc=out.getContext('2d');oc.imageSmoothingEnabled=true;oc.imageSmoothingQuality='high';oc.drawImage(src,0,0,fin,fin);
+  return out.toDataURL('image/jpeg',q);
+}
 let _tmpPartImg='';
 function pickPartImg(){
   // kamera yoki galereya tanlash
@@ -3386,16 +3401,12 @@ function doPartImg(mode){
   if(mode==='camera')inp.setAttribute('capture','environment');
   inp.onchange=e=>{
     const f=e.target.files[0];if(!f)return;
-    if(f.size>10*1024*1024){toast('Rasm juda katta (10MB dan kam)');return;}
+    if(f.size>20*1024*1024){toast('Rasm juda katta (20MB dan kam)');return;}
     const r=new FileReader();
     r.onload=ev=>{
       const img=new Image();
       img.onload=()=>{
-        const cv=document.createElement('canvas');const size=400;
-        cv.width=size;cv.height=size;const ctx=cv.getContext('2d');
-        const s=Math.min(img.width,img.height);
-        ctx.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,size,size);
-        _tmpPartImg=cv.toDataURL('image/jpeg',0.82);
+        _tmpPartImg=sharpSquare(img,800,0.8);
         const pick=document.getElementById('partImgPick');
         if(pick){pick.innerHTML=`<img src="${_tmpPartImg}"><div class="pip-edit"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>`;
           if(!document.querySelector('.pip-remove')){
@@ -3416,16 +3427,12 @@ function pickPartImgOld(){
   const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
   inp.onchange=e=>{
     const f=e.target.files[0];if(!f)return;
-    if(f.size>4*1024*1024){toast('Rasm juda katta (4MB dan kam)');return;}
+    if(f.size>20*1024*1024){toast('Rasm juda katta (20MB dan kam)');return;}
     const r=new FileReader();
     r.onload=ev=>{
       const img=new Image();
       img.onload=()=>{
-        const cv=document.createElement('canvas');const size=400;
-        cv.width=size;cv.height=size;const ctx=cv.getContext('2d');
-        const s=Math.min(img.width,img.height);
-        ctx.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,size,size);
-        _tmpPartImg=cv.toDataURL('image/jpeg',0.82);
+        _tmpPartImg=sharpSquare(img,800,0.8);
         const pick=document.getElementById('partImgPick');
         pick.innerHTML=`<img src="${_tmpPartImg}"><div class="pip-edit"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>`;
         if(!document.querySelector('.pip-remove')){
