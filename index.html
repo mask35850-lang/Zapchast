@@ -1234,6 +1234,7 @@ html{background:var(--steel)!important;}
 body{min-height:100%;}
 .nav{bottom:-40px!important;padding-bottom:calc(40px + env(safe-area-inset-bottom))!important;}
 .modal-bg{bottom:-40px!important;padding-bottom:40px!important;}
+.adm-err{padding:12px 14px;border-radius:12px;background:#fde5e6;color:#c0262d;font-size:13px;margin-bottom:12px;}
 
 </style>
 </head>
@@ -5380,12 +5381,16 @@ window.openAdmin=function(){
   openModal();admLoad();
 };
 function admLoad(){
-  Promise.all([F.getDocs(F.collection(C.db,'shops')),F.getDocs(F.collection(C.db,'topRequests'))]).then(function(r){
+  var to=function(p,ms){return Promise.race([p,new Promise(function(_,rej){setTimeout(function(){rej({code:'timeout'});},ms);})]);};
+  var safe=function(p){return to(p,15000).catch(function(e){console.warn('adm',e);ADM.err=(e&&(e.code||e.message))||'xato';return {forEach:function(){}};});};
+  ADM.err='';
+  Promise.all([safe(F.getDocs(F.collection(C.db,'shops'))),safe(F.getDocs(F.collection(C.db,'topRequests')))]).then(function(r){
     ADM.shops=[];r[0].forEach(function(d){var x=d.data();if(x&&x.ownerId)ADM.shops.push(Object.assign({id:d.id},x));});
     ADM.shops.sort(function(a,b){return (b.updatedAt||0)-(a.updatedAt||0);});
     ADM.reqs=[];r[1].forEach(function(d){ADM.reqs.push(Object.assign({id:d.id},d.data()));});
     ADM.reqs.sort(function(a,b){return (a.status==='pending'?0:1)-(b.status==='pending'?0:1)||b.createdAt-a.createdAt;});
     admTab(ADM.tab);
+    if(ADM.err){var bb=document.getElementById('admBody');if(bb)bb.insertAdjacentHTML('afterbegin','<div class="adm-err">Ba\'zi ma\'lumot yuklanmadi ('+esc(ADM.err)+'). Internetni tekshirib, panelni qayta oching.</div>');}
   }).catch(function(e){console.error(e);var b=document.getElementById('admBody');if(b)b.innerHTML='<div class="adm-load">Yuklab bo\'lmadi: '+esc(e.code||e.message)+'</div>';});
 }
 window.admTab=function(t){
