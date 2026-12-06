@@ -1184,6 +1184,20 @@ html:not([data-theme="light"]) .pf-profit.bad{background:rgba(255,123,123,.14);}
 .topbar .user-chip .uc-av.has-img{background:#fff!important;padding:0;}
 .topbar .user-chip .uc-av img{width:100%;height:100%;object-fit:cover;display:block;}
 
+/* ===== BULUT: kirish va holat ===== */
+.lf-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--fld);margin:4px 0 6px;}
+.lf-tabs button{min-height:40px;border:none;border-radius:9px;background:none;color:var(--smoke);font:inherit;font-size:14px;font-weight:700;cursor:pointer;}
+.lf-tabs button.on{background:var(--steel);color:var(--chrome);box-shadow:0 1px 3px rgba(0,0,0,.12);}
+.login-form #cShopName,.login-form #cPhone{text-align:left!important;}
+.lf-note{font-size:12.5px;color:var(--smoke);line-height:1.45;text-align:center;margin-top:2px;}
+.lf-btn:disabled{opacity:.6;}
+#cloudDot{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;border:2px solid var(--steel);background:transparent;pointer-events:none;}
+#cloudDot.cd-ok{background:#16a36a;}#cloudDot.cd-sync{background:#f2a516;animation:pulse 1.2s ease-in-out infinite;}#cloudDot.cd-offline{background:#9aa6b4;}
+.cloud-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border-radius:16px;background:#fff7d6;margin-bottom:12px;animation:rise .5s var(--ease) both;}
+.cloud-banner div{display:flex;flex-direction:column;gap:2px;}.cloud-banner b{font-size:14px;color:#2b1f00;}.cloud-banner span{font-size:12.5px;color:#6b5a1f;}
+.cloud-banner button{flex:none;min-height:44px;padding:0 16px;border:none;border-radius:12px;background:var(--amber);color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer;}
+.lf-local{min-height:44px;border:none;background:none;color:var(--amber);font:inherit;font-size:14px;font-weight:700;cursor:pointer;}
+
 </style>
 </head>
 <body>
@@ -4922,6 +4936,283 @@ function setNavText(btn,txt){
 
 /* ============ INIT ============ */
 if(session){enterApp();}
+</script>
+<script src="fb.js"></script>
+<script id="cloud-js">
+/* ===================== BULUT (Firebase): kirish + sinxronlash ===================== */
+(function(){
+'use strict';
+var F=window.FB; // fb.js dan
+var CFG={apiKey:'AIzaSyAqS5EDh4ZZ4N0v3b3p_MvLuteuHyhDLIc',authDomain:'zapchast-81dfc.firebaseapp.com',projectId:'zapchast-81dfc',storageBucket:'zapchast-81dfc.firebasestorage.app',messagingSenderId:'534954956089',appId:'1:534954956089:web:d6fcf679b033188c5204e8'};
+var KEYS={zp_sales:'sales',zp_orders:'orders',zp_customers:'customers',zp_staff:'staff',zp_reviews:'reviews',zp_expenses:'expenses',zp_debts:'debts',zp_moves:'moves'};
+var GET={parts:function(){return DB;},sales:function(){return SALES;},orders:function(){return ORDERS;},customers:function(){return CUSTOMERS;},staff:function(){return STAFF;},reviews:function(){return REVIEWS;},expenses:function(){return EXPENSES;},debts:function(){return DEBTS;},moves:function(){return MOVES;}};
+var SET={parts:function(v){DB=v;},sales:function(v){SALES=v;},orders:function(v){ORDERS=v;},customers:function(v){CUSTOMERS=v;},staff:function(v){STAFF=v;},reviews:function(v){REVIEWS=v;},expenses:function(v){EXPENSES=v;},debts:function(v){DEBTS=v;},moves:function(v){MOVES=v;}};
+var LSK={parts:'zp_parts'};Object.keys(KEYS).forEach(function(k){LSK[KEYS[k]]=k;});
+
+var C=window.CLOUD={ok:false,user:null,uid:null,db:null,auth:null,state:'off',unsub:[],synced:{},pend:{},timer:null,_applying:false};
+
+function hash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return 'h'+(h>>>0).toString(36);}
+function keyOf(it){if(!it||typeof it!=='object')return hash(JSON.stringify(it));return String(it.id||it.phone||hash(JSON.stringify(it))).replace(/[\/~]/g,'_');}
+function clean(o){return JSON.parse(JSON.stringify(o,function(k,v){return v===undefined?null:v;}));}
+function phoneDigits(p){var d=String(p||'').replace(/\D/g,'');if(d.length===9)d='998'+d;return d;}
+function emailOf(p){return phoneDigits(p)+'@zapchast.app';}
+
+/* ---------- holat belgisi ---------- */
+function setState(s){
+  C.state=s;var el=document.getElementById('cloudDot');
+  if(!el){var av=document.getElementById('userAv');if(!av||!av.parentElement)return;el=document.createElement('i');el.id='cloudDot';av.parentElement.style.position='relative';av.parentElement.appendChild(el);}
+  el.className='cd-'+s;el.title={ok:'Bulutda saqlandi',sync:'Saqlanmoqda…',offline:'Internet yo\'q: telefonda saqlanadi, keyin yuboriladi',off:''}[s]||'';
+}
+
+/* ---------- ishga tushirish ---------- */
+function init(){
+  if(!F||!F.initializeApp){console.warn('fb.js yuklanmadi');return false;}
+  if(C.ok)return true;
+  try{
+    var app=F.initializeApp(CFG);
+    C.auth=F.getAuth(app);
+    try{C.db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})});}
+    catch(e){C.db=F.initializeFirestore(app,{localCache:F.memoryLocalCache()});}
+    if(window.__FB_EMU){try{F.connectAuthEmulator(C.auth,window.__FB_EMU.auth,{disableWarnings:true});}catch(e){} if(window.__FB_EMU.fs){try{F.connectFirestoreEmulator(C.db,'127.0.0.1',window.__FB_EMU.fs);}catch(e){}}}
+    C.ok=true;
+    F.onAuthStateChanged(C.auth,function(u){
+      C.user=u;C.uid=u?u.uid:null;
+      if(u&&typeof session!=='undefined'&&session&&session.role==='shop'&&session.uid===u.uid)startSync();
+    });
+    window.addEventListener('online',function(){if(C.uid)setState(C.pendCount()?'sync':'ok');});
+    window.addEventListener('offline',function(){if(C.uid)setState('offline');});
+    return true;
+  }catch(e){console.error(e);return false;}
+}
+C.pendCount=function(){return Object.keys(C.pend).length;};
+
+/* ---------- yozish: save() ni ushlab olamiz ---------- */
+var _save=save;
+save=function(k,v){
+  _save(k,v);
+  if(C._applying||!C.uid)return;
+  if(k==='zp_parts'||KEYS[k]){var name=k==='zp_parts'?'parts':KEYS[k];C.pend[name]=1;schedule();}
+  else if(k==='zp_shop'){C.pend.__shop=1;schedule();}
+};
+function schedule(){clearTimeout(C.timer);setState(navigator.onLine===false?'offline':'sync');C.timer=setTimeout(flush,700);}
+
+function flush(){
+  if(!C.uid||!C.db)return Promise.resolve();
+  var names=Object.keys(C.pend);C.pend={};
+  var ops=[];
+  names.forEach(function(n){
+    if(n==='__shop'){ops.push({t:'set',ref:F.doc(C.db,'shops',C.uid),data:shopDoc(),merge:true});return;}
+    var arr=GET[n]()||[],prev=C.synced[n]||{},next={},now=Date.now();
+    if(!Array.isArray(arr)){
+      var js0=JSON.stringify(arr);
+      if(!prev.__obj||prev.__obj.js!==js0)ops.push({t:'set',ref:F.doc(C.db,'shops',C.uid,'rows',n+'~__obj'),data:{k:n,v:clean(arr),obj:true,t:0,u:now}});
+      C.synced[n]={__obj:{js:js0,t:0}};return;
+    }
+    arr.forEach(function(it,i){
+      var id=keyOf(it),js=JSON.stringify(it),old=prev[id];
+      var t=old?old.t:(now-i);
+      next[id]={js:js,t:t};
+      if(!old||old.js!==js){
+        if(n==='parts')ops.push({t:'set',ref:F.doc(C.db,'shops',C.uid,'parts',id),data:Object.assign(clean(it),{shopId:C.uid,shopName:(SHOP&&SHOP.name)||'',_t:t,_u:now})});
+        else ops.push({t:'set',ref:F.doc(C.db,'shops',C.uid,'rows',n+'~'+id),data:{k:n,v:clean(it),t:t,u:now}});
+      }
+    });
+    Object.keys(prev).forEach(function(id){if(!next[id])ops.push({t:'del',ref:n==='parts'?F.doc(C.db,'shops',C.uid,'parts',id):F.doc(C.db,'shops',C.uid,'rows',n+'~'+id)});});
+    C.synced[n]=next;
+    if(n==='parts')ops.push({t:'set',ref:F.doc(C.db,'shops',C.uid),data:{partsCount:arr.length,updatedAt:now},merge:true});
+  });
+  if(!ops.length){setState(navigator.onLine===false?'offline':'ok');return Promise.resolve();}
+  var chunks=[];for(var i=0;i<ops.length;i+=400)chunks.push(ops.slice(i,i+400));
+  return chunks.reduce(function(p,ch){return p.then(function(){
+    var b=F.writeBatch(C.db);
+    ch.forEach(function(o){if(o.t==='del')b.delete(o.ref);else if(o.merge)b.set(o.ref,o.data,{merge:true});else b.set(o.ref,o.data);});
+    return b.commit();
+  });},Promise.resolve()).then(function(){setState(navigator.onLine===false?'offline':'ok');})
+  .catch(function(e){console.error('cloud write',e);setState('offline');if(String(e&&e.code).indexOf('permission')>=0)toast('Serverga yozib bo\'lmadi (ruxsat)');});
+}
+function shopDoc(){
+  var s=clean(SHOP||{});
+  s.ownerId=C.uid;s.updatedAt=Date.now();s.phone=s.phone||(session&&session.phone)||'';
+  return s;
+}
+
+/* ---------- o'qish: serverdan kelgan o'zgarishlar ---------- */
+var _rt=null;
+function rerender(){clearTimeout(_rt);_rt=setTimeout(function(){try{if(session&&session.role==='shop')renderAll();setTopAv&&setTopAv();}catch(e){}},250);}
+function applyArr(n,items){
+  C._applying=true;
+  try{SET[n](items);_save(LSK[n],items);}finally{C._applying=false;}
+}
+function listen(){
+  stopListen();
+  var u=C.uid;
+  C.unsub.push(F.onSnapshot(F.collection(C.db,'shops',u,'parts'),{includeMetadataChanges:true},function(qs){
+    if(qs.empty&&qs.metadata.fromCache&&DB.length)return; // keshdan bo'sh: mahalliyni o'chirmaymiz
+    var map={},list=[];
+    qs.forEach(function(d){var x=d.data(),t=x._t||0;var it=Object.assign({},x);delete it.shopId;delete it.shopName;delete it._t;delete it._u;map[d.id]={js:JSON.stringify(it),t:t};list.push({t:t,it:it});});
+    if(C.pend.parts)return; // mahalliy o'zgarish hali yuborilmagan
+    list.sort(function(a,b){return b.t-a.t;});
+    C.synced.parts=map;applyArr('parts',list.map(function(x){return x.it;}));rerender();
+    setState(qs.metadata.hasPendingWrites?'sync':(qs.metadata.fromCache&&navigator.onLine===false?'offline':'ok'));
+  },function(e){console.error(e);setState('offline');}));
+  C.unsub.push(F.onSnapshot(F.collection(C.db,'shops',u,'rows'),function(qs){
+    if(qs.empty&&qs.metadata.fromCache)return;
+    var by={};Object.keys(GET).forEach(function(n){if(n!=='parts')by[n]=[];});
+    var maps={};
+    var objs={};
+    qs.forEach(function(d){var x=d.data();if(!by[x.k])return;if(x.obj){objs[x.k]=x.v;return;}by[x.k].push({t:x.t||0,it:x.v});(maps[x.k]=maps[x.k]||{})[keyOf(x.v)]={js:JSON.stringify(x.v),t:x.t||0};});
+    Object.keys(by).forEach(function(n){
+      if(C.pend[n])return;
+      if(!Array.isArray(GET[n]())){if(objs[n]!==undefined){C.synced[n]={__obj:{js:JSON.stringify(objs[n]),t:0}};applyArr(n,objs[n]);}return;}
+      var list=by[n].sort(function(a,b){return b.t-a.t;}).map(function(x){return x.it;});
+      C.synced[n]=maps[n]||{};applyArr(n,list);
+    });
+    rerender();
+  },function(e){console.error(e);}));
+  C.unsub.push(F.onSnapshot(F.doc(C.db,'shops',u),function(ds){
+    if(!ds.exists()||C.pend.__shop)return;
+    var x=ds.data();delete x.ownerId;delete x.updatedAt;delete x.partsCount;
+    C._applying=true;try{SHOP=Object.assign({},SHOP,x);_save('zp_shop',SHOP);}finally{C._applying=false;}
+    rerender();
+  }));
+}
+function stopListen(){C.unsub.forEach(function(f){try{f();}catch(e){}});C.unsub=[];}
+
+/* ---------- birinchi kirish: mahalliy ma'lumotni ko'chirish ---------- */
+function firstSync(){
+  var u=C.uid;
+  return Promise.all([F.getDocs(F.collection(C.db,'shops',u,'parts')),F.getDocs(F.collection(C.db,'shops',u,'rows')),F.getDoc(F.doc(C.db,'shops',u))]).then(function(r){
+    var remoteEmpty=r[0].empty&&r[1].empty;
+    var marker=localStorage.getItem('zp_cloud_uid');
+    if(remoteEmpty){
+      // server bo'sh: telefondagi hamma narsani yuklaymiz
+      C.synced={};Object.keys(GET).forEach(function(n){C.pend[n]=1;});C.pend.__shop=1;
+      return flush().then(function(){
+        if(DB.length||SALES.length)toast('Ma\'lumotlaringiz serverga ko\'chirildi ✓');
+      });
+    }
+    if(marker!==u&&(DB.length||SALES.length)){
+      // boshqa hisob yoki yangi qurilma: eski mahalliy ma'lumotni zaxiraga olib qo'yamiz
+      try{localStorage.setItem('zp_local_backup',JSON.stringify({at:Date.now(),parts:DB,sales:SALES,orders:ORDERS,customers:CUSTOMERS,staff:STAFF,reviews:REVIEWS,expenses:EXPENSES,debts:DEBTS,moves:MOVES,shop:SHOP}));}catch(e){}
+    }
+    if(!r[2].exists()){C.pend.__shop=1;return flush();}
+  }).then(function(){localStorage.setItem('zp_cloud_uid',u);});
+}
+var _syncing=false;
+function startSync(){
+  if(_syncing||!C.uid)return;_syncing=true;
+  setState('sync');
+  firstSync().catch(function(e){console.error('firstSync',e);}).then(function(){listen();});
+}
+C.startSync=startSync;
+C.flush=flush;
+
+/* ---------- KIRISH EKRANI ---------- */
+var EYE='<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+var BACK=(document.querySelector('#shopForm .lf-back')||{}).outerHTML||'';
+var mode='login';
+function buildShopForm(){
+  var f=document.getElementById('shopForm');if(!f)return;
+  f.innerHTML='<h2 id="shopFormTitle"></h2><div class="lf-hint" id="shopFormHint"></div>'+
+    '<div class="lf-tabs"><button type="button" id="lfTabIn" onclick="cloudMode(\'login\')">Kirish</button><button type="button" id="lfTabUp" onclick="cloudMode(\'reg\')">Ro\'yxatdan o\'tish</button></div>'+
+    '<input id="cShopName" type="text" placeholder="Do\'kon nomi" autocomplete="organization">'+
+    '<input id="cPhone" type="tel" inputmode="tel" placeholder="Telefon: 90 123 45 67" autocomplete="tel">'+
+    '<div class="pass-wrap"><input id="cPass" type="password" placeholder="Parol (kamida 6 belgi)" autocomplete="current-password" onkeydown="if(event.key===\'Enter\')doShopLogin()"><button class="pass-eye" onclick="togglePass(\'cPass\',this)" type="button">'+EYE+'</button></div>'+
+    '<div class="pass-wrap" id="cPass2Wrap"><input id="cPass2" type="password" placeholder="Parolni takrorlang" autocomplete="new-password" onkeydown="if(event.key===\'Enter\')doShopLogin()"><button class="pass-eye" onclick="togglePass(\'cPass2\',this)" type="button">'+EYE+'</button></div>'+
+    '<div class="lf-error" id="shopError"></div>'+
+    '<button class="lf-btn" id="cBtn" onclick="doShopLogin()">Kirish</button>'+
+    '<div class="lf-note" id="cNote">Ma\'lumotlaringiz serverda saqlanadi: telefon almashsa ham yo\'qolmaydi.</div>'+BACK;
+  cloudMode(mode);
+}
+window.cloudMode=function(m){
+  mode=m;var reg=m==='reg';
+  var g=function(i){return document.getElementById(i);};
+  if(!g('cPhone'))return;
+  g('shopFormTitle').textContent=reg?'Yangi do\'kon':'Do\'kon kirishi';
+  g('shopFormHint').textContent=reg?'Telefon raqam va parol bilan hisob oching':'Telefon raqam va parolingizni kiriting';
+  g('cShopName').style.display=reg?'block':'none';
+  g('cPass2Wrap').style.display=reg?'block':'none';
+  g('cBtn').textContent=reg?'Ro\'yxatdan o\'tish':'Kirish';
+  g('lfTabIn').className=reg?'':'on';g('lfTabUp').className=reg?'on':'';
+  g('cPass').setAttribute('autocomplete',reg?'new-password':'current-password');
+  clearLoginError('shopError','cPhone');
+  if(typeof ruTranslate==='function'&&SHOP&&SHOP.lang==='ru')ruTranslate(document.getElementById('shopForm'));
+};
+var _showLogin=showLogin;
+showLogin=function(role){
+  if(role==='shop'&&C.ok){
+    document.getElementById('roleCards').style.display='none';
+    document.getElementById('shopForm').style.display='flex';
+    if(!document.getElementById('cPhone'))buildShopForm();
+    // telefonda eski ma'lumot bo'lsa: ro'yxatdan o'tishni taklif qilamiz
+    if(!localStorage.getItem('zp_cloud_uid'))cloudMode((DB.length||SALES.length)&&!localStorage.getItem('zp_cloud_seen')?'reg':'login');
+    setTimeout(function(){var p=document.getElementById(mode==='reg'?'cShopName':'cPhone');if(p)p.focus();},150);
+    return;
+  }
+  return _showLogin(role);
+};
+var _back=backToRoles;
+backToRoles=function(){
+  ['cPhone','cPass','cPass2','cShopName'].forEach(function(i){var e=document.getElementById(i);if(e)e.value='';});
+  try{return _back();}catch(e){document.getElementById('roleCards').style.display='flex';document.getElementById('shopForm').style.display='none';document.getElementById('custForm').style.display='none';}
+};
+var ERR={'auth/invalid-credential':'Telefon yoki parol noto\'g\'ri','auth/wrong-password':'Parol noto\'g\'ri','auth/user-not-found':'Bu raqam bilan do\'kon topilmadi. "Ro\'yxatdan o\'tish"ni bosing','auth/email-already-in-use':'Bu raqam allaqachon ro\'yxatdan o\'tgan. "Kirish"ni bosing','auth/weak-password':'Parol kamida 6 belgi bo\'lsin','auth/network-request-failed':'Internet yo\'q. Birinchi kirish uchun internet kerak','auth/too-many-requests':'Juda ko\'p urinish. Birozdan keyin qayta urining','auth/operation-not-allowed':'Serverda kirish yoqilmagan (Email/Password). Administratorga ayting'};
+var _doShop=doShopLogin;
+doShopLogin=function(){
+  if(!C.ok||!document.getElementById('cPhone'))return _doShop();
+  var reg=mode==='reg',phone=val('cPhone'),pass=val('cPass'),d=phoneDigits(phone);
+  clearLoginError('shopError','cPhone');
+  if(reg&&!val('cShopName').trim()){showLoginError('shopError','cShopName','Do\'kon nomini yozing');return;}
+  if(d.length<12){showLoginError('shopError','cPhone','Telefon raqamni to\'liq yozing');return;}
+  if(pass.length<6){showLoginError('shopError','cPass','Parol kamida 6 belgi bo\'lsin');return;}
+  if(reg&&pass!==val('cPass2')){showLoginError('shopError','cPass2','Parollar bir xil emas');return;}
+  var btn=document.getElementById('cBtn');btn.disabled=true;var bt=btn.textContent;btn.textContent='Kuting…';
+  var p=reg?F.createUserWithEmailAndPassword(C.auth,emailOf(phone),pass):F.signInWithEmailAndPassword(C.auth,emailOf(phone),pass);
+  p.then(function(cred){
+    var u=cred.user;C.user=u;C.uid=u.uid;
+    var nm=reg?val('cShopName').trim():null;
+    if(reg){SHOP.name=nm;SHOP.phone='+'+d;_save('zp_shop',SHOP);}
+    return F.setDoc(F.doc(C.db,'users',u.uid),clean({phone:'+'+d,role:'seller',status:'active',name:nm||SHOP.name||'',updatedAt:Date.now()}),{merge:true}).catch(function(e){console.warn('users doc',e);}).then(function(){return u;});
+  }).then(function(u){
+    localStorage.setItem('zp_cloud_seen','1');
+    session={role:'shop',name:SHOP.name||'Do\'kon',uid:u.uid,phone:'+'+d};save('zp_session',session);
+    _syncing=false;startSync();
+    enterApp();
+  }).catch(function(e){
+    var code=e&&e.code||'';
+    showLoginError('shopError',code.indexOf('password')>=0||code.indexOf('credential')>=0?'cPass':'cPhone',ERR[code]||('Xatolik: '+(e&&e.message||code)));
+    if((code==='auth/network-request-failed'||code==='auth/operation-not-allowed')&&(DB.length||SALES.length)&&!document.getElementById('cLocal')){
+      document.getElementById('shopError').insertAdjacentHTML('afterend','<button class="lf-local" id="cLocal" onclick="cloudLocal()">Hozircha serversiz davom etish</button>');
+    }
+  }).then(function(){btn.disabled=false;btn.textContent=bt;});
+};
+var _logout=logout;
+logout=function(){
+  var go=function(){stopListen();_syncing=false;C.synced={};C.pend={};setState('off');try{if(C.auth)F.signOut(C.auth);}catch(e){}_logout();};
+  if(C.uid&&C.pendCount()){flush().then(go,go);}else go();
+};
+
+/* ---------- start ---------- */
+if(init()){
+  buildShopForm();
+  // eski sessiya (bulutsiz) bo'lsa: do'kon egasini bir marta qayta kirishga yuboramiz
+  if(typeof session!=='undefined'&&session&&session.role==='shop'&&!session.uid){
+    var lb=document.getElementById('cloudBanner');
+    if(!lb){
+      var b=document.createElement('div');b.id='cloudBanner';b.className='cloud-banner';
+      b.innerHTML='<div><b>Ma\'lumotni serverga saqlang</b><span>Telefon yo\'qolsa ham ombor saqlanib qoladi</span></div><button onclick="cloudUpgrade()">Ulash</button>';
+      var sw=document.getElementById('s-catalog');if(sw)sw.insertBefore(b,sw.firstChild);
+    }
+  }
+}
+window.cloudLocal=function(){session={role:'shop',name:SHOP.name||'Do\'kon'};save('zp_session',session);enterApp();};
+window.cloudUpgrade=function(){
+  var b=document.getElementById('cloudBanner');if(b)b.remove();
+  _logoutNoClear();
+};
+function _logoutNoClear(){save('zp_session',null);session=null;document.getElementById('app').style.display='none';document.getElementById('loginScreen').classList.remove('hide');showLogin('shop');cloudMode('reg');}
+})();
+
 </script>
 <script id="premium-js">
 /* ===================== PREMIUM QATLAM: JS ===================== */
