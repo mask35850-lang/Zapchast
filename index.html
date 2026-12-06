@@ -1254,6 +1254,21 @@ body{min-height:100%;}
 .db-ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 .db-c{display:flex;align-items:center;justify-content:center;min-height:48px;border:none;border-radius:12px;background:var(--amber);color:#fff!important;text-decoration:none;font:inherit;font-weight:700;font-size:15px;cursor:pointer;}
 
+/* ===== OVOZ ===== */
+.v-box{padding:14px;border-radius:16px;background:#eef4ff;margin-bottom:16px;display:flex;flex-direction:column;gap:10px;}
+html:not([data-theme="light"]) .v-box{background:rgba(10,102,229,.12);}
+.v-top{display:flex;flex-direction:column;gap:2px;}.v-top b{font-size:15px;}.v-top span{font-size:12.5px;color:var(--smoke);line-height:1.4;}
+.v-row{display:flex;gap:8px;align-items:stretch;}
+.v-row textarea{flex:1;min-height:56px;border:none;border-radius:12px;background:var(--steel);color:var(--chrome);padding:10px 12px;font:inherit;font-size:16px;resize:none;}
+.v-mic{width:56px;flex:none;border:none;border-radius:14px;background:var(--amber);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.v-mic.rec{background:#d92d2d;animation:vpulse 1.2s ease-out infinite;}
+@keyframes vpulse{0%{box-shadow:0 0 0 0 rgba(217,45,45,.5)}100%{box-shadow:0 0 0 16px rgba(217,45,45,0)}}
+.v-go{min-height:44px;border:none;border-radius:12px;background:var(--steel);color:var(--amber);font:inherit;font-weight:700;font-size:15px;cursor:pointer;}
+.v-fill{animation:vfill 1.2s ease;}
+@keyframes vfill{0%{box-shadow:0 0 0 3px rgba(16,163,106,.6)}100%{box-shadow:0 0 0 0 rgba(16,163,106,0)}}
+html[data-theme="light"] .toast,.toast{background:#10202f!important;color:#fff!important;}
+.v-row textarea:focus{outline:none;box-shadow:0 0 0 2px var(--amber);}
+
 </style>
 </head>
 <body>
@@ -1674,7 +1689,7 @@ const I18N={
 function t(key){const lang=(SHOP&&SHOP.lang==='ru')?'ru':'uz';return (I18N[lang]&&I18N[lang][key])||I18N.uz[key]||key;}
 
 /* ===== To'liq avtomatik uz→ru tarjima (butun matnlar) ===== */
-const RU_DICT={"Qarzlar":"Долги","+ Qarz":"+ Долг","Hammasi yopilgan":"Все закрыты","Hozircha qarz yo'q":"Пока нет долгов","Ochiq qarz yo'q ✓":"Открытых долгов нет ✓","Eslatish":"Напомнить","To'ladi":"Оплатил","Yangi qarz":"Новый долг","Eslatma yuborish":"Отправить напоминание","Qancha to'ladi?":"Сколько оплатил?","Nusxa olish":"Копировать","Qo'ng'iroq":"Позвонить","Asosiy":"Основное","Narx va soni":"Цена и количество","Tovar rasmi":"Фото товара","Rasmli tovar tezroq sotiladi":"Товар с фото продаётся быстрее","Almashtirish":"Заменить","Shtrix-kod":"Штрих-код","Skanerlang":"Сканируйте","Mos mashinalar":"Подходит для машин","Vergul bilan ajrating":"Через запятую","Sotuv narxi":"Цена продажи","Tan narx":"Себестоимость","Soni":"Количество","dona":"шт","Har donadan foyda":"Прибыль с единицы","Ikkala narxni yozsangiz, foyda shu yerda chiqadi":"Введите обе цены, и здесь появится прибыль","Tovarni o'chirish":"Удалить товар","Aniqmi? Yana bir bosing":"Точно? Нажмите ещё раз","Avto ehtiyot qismlar: do'kon va xaridor":"Автозапчасти: магазин и покупатель","Mashina: Hammasi":"Машина: Все","O'zgartirish":"Изменить","Filtr":"Фильтр","tovar":"товаров","Tovar rasmi":"Фото товара","Mashinani tanlang":"Выберите машину","Hammasi":"Все","Tugagan":"Нет","Narxsiz":"Без цены","Sotuvlar":"Продажи","Tovarlarga mashina yozilsa, shu yerda chiqadi.":"Появится, когда у товаров указаны машины.","Statistika":"Статистика","Savdo va statistika":"Продажи и статистика","Baholar va sharhlar":"Оценки и отзывы","Umumiy ko'rsatkichlar":"Общие показатели","Do'kon":"Магазин","Do'kon ma'lumotlari":"Данные магазина","Manzil va aloqa":"Адрес и контакты","Ish jadvali":"График работы","Yetkazib berish":"Доставка","To'lov usullari":"Способы оплаты","Xodimlar (sotuvchilar)":"Сотрудники (продавцы)","Sozlamalar":"Настройки","Xavfsizlik va zaxira":"Безопасность и резерв","Parolni o'zgartirish":"Сменить пароль","Ma'lumotni saqlash (backup)":"Сохранить данные (backup)","Fayldan tiklash":"Восстановить из файла","Avtomat zaxiradan tiklash":"Восстановить из автокопии","Hammasini tozalash":"Очистить всё","Hisobdan chiqish":"Выйти из аккаунта","Mening":"Моё","Mening mashinalarim":"Мои машины","Manzillarim":"Мои адреса","Sevimli zapchastlar":"Избранные запчасти","Xarid tarixim":"История покупок","Mening ma'lumotlarim":"Мои данные","Do'kon haqida":"О магазине","Bor":"Есть","Yo'q":"Нет","Saralash":"Сортировка","Katak":"Плитка","Ro'yxat":"Список","Yangi qo'shilgan":"Новые","Arzon → qimmat":"Дешёвые → дорогие","Qimmat → arzon":"Дорогие → дешёвые","Ko'p qolgan":"Много осталось","Alifbo (A→Z)":"Алфавит (А→Я)","Xabarlar":"Сообщения","Sotuvchiga yozish":"Написать продавцу","💬 Sotuvchiga yozish":"💬 Написать продавцу","Xabar yozing...":"Напишите сообщение...","Hozircha xabarlar yo'q":"Пока нет сообщений","Birinchi bo'lib yozing":"Напишите первым","Yangi xabar":"Новое сообщение","Xabar yuborilmadi. Internetni tekshiring":"Сообщение не отправлено. Проверьте интернет","Sotuvchi":"Продавец","Ulash":"Подключить","Chat serveri":"Сервер чата","Chat serveri ulandi ✓":"Сервер чата подключён ✓","Chat serveri o'chirildi":"Сервер чата отключён","Siz: ":"Вы: ","Haqiqiy chat uchun server ulanmagan. Hozir xabarlar faqat shu telefonda saqlanadi.":"Сервер для настоящего чата не подключён. Сейчас сообщения хранятся только на этом телефоне.","Katalog tez orada. Hozircha sotuvchiga yozing":"Каталог скоро появится. Пока напишите продавцу","Hali xabar yo'q.":"Сообщений пока нет.","Xush kelibsiz!":"Добро пожаловать!","Jami tovar":"Всего товаров","Bugungi savdo":"Продажи сегодня","Yangi buyurtma":"Новые заказы","Ombor holati":"Состояние склада","Bor":"В наличии","Kam qolgan":"Заканчивается","Tugagan":"Нет в наличии",
+const RU_DICT={"Ovoz bilan":"Голосом","Shablonni to'ldirish":"Заполнить","Gapiring yoki yozing…":"Говорите или пишите…","Qarzlar":"Долги","+ Qarz":"+ Долг","Hammasi yopilgan":"Все закрыты","Hozircha qarz yo'q":"Пока нет долгов","Ochiq qarz yo'q ✓":"Открытых долгов нет ✓","Eslatish":"Напомнить","To'ladi":"Оплатил","Yangi qarz":"Новый долг","Eslatma yuborish":"Отправить напоминание","Qancha to'ladi?":"Сколько оплатил?","Nusxa olish":"Копировать","Qo'ng'iroq":"Позвонить","Asosiy":"Основное","Narx va soni":"Цена и количество","Tovar rasmi":"Фото товара","Rasmli tovar tezroq sotiladi":"Товар с фото продаётся быстрее","Almashtirish":"Заменить","Shtrix-kod":"Штрих-код","Skanerlang":"Сканируйте","Mos mashinalar":"Подходит для машин","Vergul bilan ajrating":"Через запятую","Sotuv narxi":"Цена продажи","Tan narx":"Себестоимость","Soni":"Количество","dona":"шт","Har donadan foyda":"Прибыль с единицы","Ikkala narxni yozsangiz, foyda shu yerda chiqadi":"Введите обе цены, и здесь появится прибыль","Tovarni o'chirish":"Удалить товар","Aniqmi? Yana bir bosing":"Точно? Нажмите ещё раз","Avto ehtiyot qismlar: do'kon va xaridor":"Автозапчасти: магазин и покупатель","Mashina: Hammasi":"Машина: Все","O'zgartirish":"Изменить","Filtr":"Фильтр","tovar":"товаров","Tovar rasmi":"Фото товара","Mashinani tanlang":"Выберите машину","Hammasi":"Все","Tugagan":"Нет","Narxsiz":"Без цены","Sotuvlar":"Продажи","Tovarlarga mashina yozilsa, shu yerda chiqadi.":"Появится, когда у товаров указаны машины.","Statistika":"Статистика","Savdo va statistika":"Продажи и статистика","Baholar va sharhlar":"Оценки и отзывы","Umumiy ko'rsatkichlar":"Общие показатели","Do'kon":"Магазин","Do'kon ma'lumotlari":"Данные магазина","Manzil va aloqa":"Адрес и контакты","Ish jadvali":"График работы","Yetkazib berish":"Доставка","To'lov usullari":"Способы оплаты","Xodimlar (sotuvchilar)":"Сотрудники (продавцы)","Sozlamalar":"Настройки","Xavfsizlik va zaxira":"Безопасность и резерв","Parolni o'zgartirish":"Сменить пароль","Ma'lumotni saqlash (backup)":"Сохранить данные (backup)","Fayldan tiklash":"Восстановить из файла","Avtomat zaxiradan tiklash":"Восстановить из автокопии","Hammasini tozalash":"Очистить всё","Hisobdan chiqish":"Выйти из аккаунта","Mening":"Моё","Mening mashinalarim":"Мои машины","Manzillarim":"Мои адреса","Sevimli zapchastlar":"Избранные запчасти","Xarid tarixim":"История покупок","Mening ma'lumotlarim":"Мои данные","Do'kon haqida":"О магазине","Bor":"Есть","Yo'q":"Нет","Saralash":"Сортировка","Katak":"Плитка","Ro'yxat":"Список","Yangi qo'shilgan":"Новые","Arzon → qimmat":"Дешёвые → дорогие","Qimmat → arzon":"Дорогие → дешёвые","Ko'p qolgan":"Много осталось","Alifbo (A→Z)":"Алфавит (А→Я)","Xabarlar":"Сообщения","Sotuvchiga yozish":"Написать продавцу","💬 Sotuvchiga yozish":"💬 Написать продавцу","Xabar yozing...":"Напишите сообщение...","Hozircha xabarlar yo'q":"Пока нет сообщений","Birinchi bo'lib yozing":"Напишите первым","Yangi xabar":"Новое сообщение","Xabar yuborilmadi. Internetni tekshiring":"Сообщение не отправлено. Проверьте интернет","Sotuvchi":"Продавец","Ulash":"Подключить","Chat serveri":"Сервер чата","Chat serveri ulandi ✓":"Сервер чата подключён ✓","Chat serveri o'chirildi":"Сервер чата отключён","Siz: ":"Вы: ","Haqiqiy chat uchun server ulanmagan. Hozir xabarlar faqat shu telefonda saqlanadi.":"Сервер для настоящего чата не подключён. Сейчас сообщения хранятся только на этом телефоне.","Katalog tez orada. Hozircha sotuvchiga yozing":"Каталог скоро появится. Пока напишите продавцу","Hali xabar yo'q.":"Сообщений пока нет.","Xush kelibsiz!":"Добро пожаловать!","Jami tovar":"Всего товаров","Bugungi savdo":"Продажи сегодня","Yangi buyurtma":"Новые заказы","Ombor holati":"Состояние склада","Bor":"В наличии","Kam qolgan":"Заканчивается","Tugagan":"Нет в наличии",
 "Do'kon ma'lumotlari":"Данные магазина","Do'kon nomi":"Название магазина","Do'kon haqida":"О магазине",
 "Do'kon haqida (mijoz ko'radi)":"О магазине (видит клиент)","Do'kon joylashuvi (xaritada belgilang)":"Локация магазина (отметьте на карте)",
 "Ish vaqti":"Время работы","Ish jadvali":"График работы","🕐 Ish jadvali":"🕐 График работы",
@@ -4334,6 +4349,75 @@ function saveExpense(){
   save('zp_expenses',EXPENSES);closeModal();renderReport();toast('Xarajat qo\'shildi ✓');
 }
 function delExpense(eid){EXPENSES=EXPENSES.filter(x=>x.id!==eid);save('zp_expenses',EXPENSES);renderReport();toast('O\'chirildi');}
+
+/* ===== OVOZ BILAN TO'LDIRISH ===== */
+const VW_UZ={'nol':0,'bir':1,'ikki':2,'uch':3,"to'rt":4,'tort':4,'besh':5,'olti':6,'yetti':7,'sakkiz':8,"to'qqiz":9,'toqqiz':9,"o'n":10,'on':10,'yigirma':20,"o'ttiz":30,'ottiz':30,'qirq':40,'ellik':50,'oltmish':60,'yetmish':70,'sakson':80,"to'qson":90,'toqson':90};
+const VW_RU={'ноль':0,'один':1,'одна':1,'два':2,'две':2,'три':3,'четыре':4,'пять':5,'шесть':6,'семь':7,'восемь':8,'девять':9,'десять':10,'одиннадцать':11,'двенадцать':12,'пятнадцать':15,'двадцать':20,'тридцать':30,'сорок':40,'пятьдесят':50,'шестьдесят':60,'семьдесят':70,'восемьдесят':80,'девяносто':90,'сто':100,'двести':200,'триста':300,'четыреста':400,'пятьсот':500,'шестьсот':600,'семьсот':700,'восемьсот':800,'девятьсот':900};
+function vNorm(t){return String(t||'').toLowerCase().replace(/(\d),(\d)/g,'$1.$2').replace(/[‘’ʻʼ`]/g,"'").replace(/[;!?]+/g,' ').replace(/(^|[^\d])[.,]|[.,](?!\d)/g,'$1 ').replace(/\s+/g,' ').trim();}
+// "450 ming", "1,5 mln", "to'rt yuz ellik ming", "450 тысяч" -> son
+function vAmount(t){
+  const w=vNorm(t).replace(/(\d)\s+(?=\d{3}\b)/g,'$1').split(' ');let best=0,cur=0,acc=0,seen=false;
+  const flush=()=>{const v=acc+cur;if(v>best)best=v;acc=0;cur=0;seen=false;};
+  for(let i=0;i<w.length;i++){
+    let x=w[i];if(VW_UZ[x]===undefined&&VW_RU[x]===undefined&&!/^(ming|yuz)$/.test(x))x=x.replace(/(ga|dan|ni)$/,'');
+    if(/^\d+([.,]\d+)?$/.test(x)){if(seen&&cur)flush();cur=parseFloat(x.replace(',','.'));seen=true;continue;}
+    if(/^\d+k$/.test(x)){cur=parseInt(x)*1000;acc+=cur;cur=0;seen=true;continue;}
+    if(VW_UZ[x]!==undefined||VW_RU[x]!==undefined){cur+=VW_UZ[x]!==undefined?VW_UZ[x]:VW_RU[x];seen=true;continue;}
+    if(x==='yuz'){cur=(cur||1)*100;seen=true;continue;}
+    if(/^(ming|minglik|тысяч|тысячи|тысяча|тыс|k)$/.test(x)){acc+=(cur||1)*1000;cur=0;seen=true;continue;}
+    if(/^(million|mln|миллион|миллиона|миллионов|млн)$/.test(x)){acc+=(cur||1)*1e6;cur=0;seen=true;continue;}
+    if(/^(yarim|половина)$/.test(x)&&acc){acc+=acc>=1e6?5e5:500;continue;}
+    if(seen)flush();
+  }
+  flush();return Math.round(best);
+}
+const V_PH=/(?:\+?998[ -]?)?\(?\d{2}\)?[ -]?\d{3}[ -]?\d{2}[ -]?\d{2}(?!\d)/g;
+function vPhone(t){
+  const m=String(t).replace(/\s+/g,' ').match(V_PH)||[];
+  for(const s of m){const d=s.replace(/\D/g,'');if(d.length===9)return '+998'+d;if(d.length===12&&d.startsWith('998'))return '+'+d;}
+  return '';
+}
+function vParseDebt(raw){
+  let t=vNorm(raw),out={};
+  out.phone=vPhone(raw);
+  let t2=t.replace(V_PH,' ');
+  out.amount=vAmount(t2);
+  // ism: boshidagi so'zlar, son yoki kalit so'zgacha
+  const stop=/^(\d|qarz|qarzi|qarzdor|telefon|tel|raqam|nomer|номер|телефон|долг|должен|dan|uchun|за|summa|сумма|so'm|сум)/;
+  const words=t2.split(' ');const nm=[];
+  for(const w of words){if(stop.test(w)||VW_UZ[w]!==undefined||VW_RU[w]!==undefined||/^(ming|тысяч|million|mln|yuz)$/.test(w))break;nm.push(w);if(nm.length>=3)break;}
+  out.name=nm.join(' ').replace(/(ga|dan|ning|га)$/,'').replace(/^./,c=>c.toUpperCase());
+  // izoh: "uchun"/"за"/"note" dan keyingi qism, yoki oxirgi so'zlar
+  const bu=t.replace(V_PH,' ').match(/((?:[a-zа-яё'ʼ]+ ){1,3})uchun\b/);
+  if(bu){const ws=bu[1].trim().split(' ').filter(w=>!/^(telefon|tel|raqam|qarz|ming|so'm|million|mln)$/.test(w)&&VW_UZ[w]===undefined);if(ws.length){out.note=ws.join(' ');return out;}}
+  const nt=t.match(/(?:uchun|за|izoh|tovar)\s+(.+)$/)||t.match(/(?:ming|тысяч|so'm|сум|mln|million)\s+(?:so'm\s+)?(.+)$/);
+  if(nt){out.note=nt[1].replace(/\b(telefon|tel|raqam|номер|телефон)\b.*$/,'').replace(V_PH,'').replace(/\b(qarz|qarzi|долг)\b/g,'').trim();}
+  return out;
+}
+let _vRec=null;
+function vMic(btn,target,lang){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const ta=document.getElementById(target);
+  if(!SR){ta.focus();toast('Klaviaturadagi 🎤 tugmasini bosib gapiring');return;}
+  if(_vRec){try{_vRec.stop();}catch(e){}_vRec=null;btn.classList.remove('rec');return;}
+  const r=new SR();_vRec=r;r.lang=lang||(SHOP.lang==='ru'?'ru-RU':'uz-UZ');r.interimResults=true;r.continuous=false;
+  const base=ta.value?ta.value+' ':'';
+  r.onresult=e=>{let s='';for(let i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;ta.value=base+s;};
+  r.onerror=e=>{btn.classList.remove('rec');_vRec=null;if(e.error==='not-allowed')toast('Mikrofonga ruxsat bering');else if(e.error==='language-not-supported'&&r.lang==='uz-UZ'){vMic(btn,target,'ru-RU');}else if(e.error!=='aborted'&&e.error!=='no-speech')toast('Ovoz tanilmadi. Klaviatura 🎤 ni sinab ko\'ring');};
+  r.onend=()=>{btn.classList.remove('rec');_vRec=null;if(ta.value.trim()&&ta.dataset.auto)window[ta.dataset.auto]();};
+  try{r.start();btn.classList.add('rec');}catch(e){_vRec=null;ta.focus();}
+}
+function vFillDebt(){
+  const t=val('db_voice');if(!t.trim()){toast('Avval gapiring yoki yozing');return;}
+  const o=vParseDebt(t);
+  if(o.name)document.getElementById('db_n').value=o.name;
+  if(o.phone)document.getElementById('db_p').value=o.phone;
+  if(o.amount)document.getElementById('db_a').value=o.amount;
+  if(o.note)document.getElementById('db_note').value=o.note;
+  ['db_n','db_p','db_a','db_note'].forEach(i=>{const e=document.getElementById(i);if(e&&e.value){e.classList.add('v-fill');setTimeout(()=>e.classList.remove('v-fill'),1200);}});
+  toast(o.amount||o.name?'To\'ldirildi, tekshirib saqlang':'Tushunolmadim, qayta urinib ko\'ring');
+}
+
 function debtDays(d){const a=new Date(d.date+'T00:00:00'),b=new Date(today()+'T00:00:00');return Math.max(0,Math.round((b-a)/864e5));}
 function debtsHtml(){
   const unpaid=DEBTS.filter(d=>!d.paid).sort((a,b)=>debtDays(b)-debtDays(a));
@@ -4346,7 +4430,10 @@ function debtsHtml(){
 }
 function openDebtForm(){
   document.getElementById('modalBox').innerHTML=`<h3>Yangi qarz</h3>
-    <div class="field"><label>Ism</label><input id="db_n" placeholder="masalan: Akmal aka"></div>
+    <div class="v-box"><div class="v-top"><b>Ovoz bilan</b><span>Masalan: "Akmal aka 450 ming, telefon 90 111 22 33, tormoz kolodka uchun"</span></div>
+    <div class="v-row"><textarea id="db_voice" data-auto="vFillDebt" rows="2" placeholder="Gapiring yoki yozing…"></textarea><button class="v-mic" aria-label="Gapirish" onclick="vMic(this,'db_voice')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
+    <button class="v-go" onclick="vFillDebt()">Shablonni to'ldirish</button></div>
+        <div class="field"><label>Ism</label><input id="db_n" placeholder="masalan: Akmal aka"></div>
     <div class="field"><label>Telefon</label><input id="db_p" type="tel" inputmode="tel" placeholder="+998 90 123 45 67"></div>
     <div class="field"><label>Summa (so'm)</label><input id="db_a" type="number" inputmode="numeric" placeholder="150000"></div>
     <div class="field"><label>Izoh</label><input id="db_note" placeholder="masalan: tormoz kolodka"></div>
