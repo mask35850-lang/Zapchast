@@ -1,0 +1,11 @@
+HAQIQIY CHAT UCHUN (bir marta, bepul, 5 daqiqa)
+
+1) console.firebase.google.com -> "Add project" -> nom: zapchast-bozor -> Analytics o'chiring -> Create
+2) Chap menyu: Build -> Firestore Database -> Create database -> "Start in test mode" -> joylashuv -> Enable
+3) Project settings (tishli g'ildirak) -> "Your apps" -> </> (Web) -> nom yozing -> Register app
+   Ekranda "projectId" va "apiKey" ko'rinadi. Shu ikkalasini menga yuboring.
+   (yoki ilovada: Do'kon -> yuqoridagi chat tugmasi -> ⚙ -> Project ID va API Key ni kiriting.
+    Bu holda har bir telefonda alohida kiritish kerak bo'ladi, shuning uchun menga yuborgan yaxshi.)
+
+ESLATMA: "test mode" 30 kundan keyin yopiladi va hamma ma'lumotni ochiq qoldiradi.
+Ishga tushirishdan oldin xavfsizlik qoidalarini sozlaymiz.
