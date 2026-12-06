@@ -1198,6 +1198,38 @@ html:not([data-theme="light"]) .pf-profit.bad{background:rgba(255,123,123,.14);}
 .cloud-banner button{flex:none;min-height:44px;padding:0 16px;border:none;border-radius:12px;background:var(--amber);color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer;}
 .lf-local{min-height:44px;border:none;background:none;color:var(--amber);font:inherit;font-size:14px;font-weight:700;cursor:pointer;}
 
+/* ===== TOP va ADMIN ===== */
+.cp-wrap{display:flex;flex-direction:column;gap:10px;margin:4px 0 16px;}
+.cp-top,.cp-admin{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 14px;border:none;border-radius:16px;background:var(--steel);box-shadow:var(--gl-sh);color:var(--chrome);font:inherit;text-align:left;cursor:pointer;transition:transform .2s var(--spring);}
+.cp-top:active,.cp-admin:active{transform:scale(.97);}
+.cp-top .cp-ic{background:#fff4cc;color:#a85400;}.cp-admin .cp-ic{background:#e1eeff;color:var(--amber);}
+.cp-top.on{background:linear-gradient(110deg,#ffcf3d,#ffe27a);}.cp-top.on .cp-ic{background:rgba(255,255,255,.6);}
+.cp-ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;}
+.cp-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;}.cp-t b{font-size:15px;}.cp-t small{font-size:12.5px;color:var(--smoke);}
+.cp-top.on .cp-t small{color:#5c4a10;}
+.cp-go{font-size:22px;color:var(--smoke);}
+.cp-id{font-size:12px;color:var(--smoke);display:flex;align-items:center;gap:6px;flex-wrap:wrap;}.cp-id code{font-size:11px;background:var(--fld);padding:3px 6px;border-radius:6px;word-break:break-all;}
+.cp-id button{border:none;background:none;color:var(--amber);font:inherit;font-weight:700;font-size:12px;min-height:32px;cursor:pointer;}
+.top-hero{padding:18px;border-radius:16px;background:linear-gradient(120deg,#ffcf3d,#ffe27a);color:#2b1f00;}
+.th-p{font-size:30px;font-weight:800;letter-spacing:-.5px;}.th-p small{font-size:15px;font-weight:700;}.th-d{font-size:14px;line-height:1.45;margin-top:4px;}
+.top-on{margin-top:12px;padding:12px 14px;border-radius:12px;background:#e3f6ec;color:#0b7a53;font-size:14px;}
+.top-pay{font-size:14px;line-height:1.55;}
+.adm-seg{display:grid!important;grid-template-columns:repeat(3,1fr);margin-bottom:14px;}
+.adm-seg button{min-height:42px;border:none;background:none;font:inherit;font-weight:700;font-size:14px;color:var(--smoke);cursor:pointer;}
+.adm-seg button.on{background:var(--steel)!important;color:var(--chrome);box-shadow:0 1px 3px rgba(0,0,0,.12);}
+.adm-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
+.adm-sum div{padding:12px;border-radius:14px;background:var(--fld);display:flex;flex-direction:column;}.adm-sum b{font-size:17px;}.adm-sum span{font-size:12px;color:var(--smoke);}
+.adm-row{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line);}
+.adm-row.bl{opacity:.6;}
+.ar-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}.ar-m b{font-size:15px;}.ar-m small{font-size:12.5px;color:var(--smoke);}
+.ar-b{display:flex;gap:6px;flex:none;}
+.ar-b button{min-height:40px;padding:0 12px;border:none;border-radius:10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;}
+.ab-ok{background:var(--amber);color:#fff;}.ab-no{background:var(--fld);color:var(--red);}
+.ar-s{font-size:12px;font-weight:700;padding:4px 8px;border-radius:8px;}.ar-s.ok{background:#e3f6ec;color:#0b7a53;}.ar-s.no{background:#fde5e6;color:#c0262d;}
+.adm-load{padding:24px 0;text-align:center;color:var(--smoke);font-size:14px;}
+.store-top{background:#ffcf3d!important;color:#2b1f00!important;border:none!important;}
+.adm-seg button.on{color:var(--chrome)!important;}
+
 </style>
 </head>
 <body>
@@ -5034,6 +5066,7 @@ function flush(){
 function shopDoc(){
   var s=clean(SHOP||{});
   s.ownerId=C.uid;s.updatedAt=Date.now();s.phone=s.phone||(session&&session.phone)||'';
+  delete s.status;delete s.topUntil;delete s.blockedReason;
   return s;
 }
 
@@ -5075,7 +5108,7 @@ function listen(){
     if(!ds.exists()||C.pend.__shop)return;
     var x=ds.data();delete x.ownerId;delete x.updatedAt;delete x.partsCount;
     C._applying=true;try{SHOP=Object.assign({},SHOP,x);_save('zp_shop',SHOP);}finally{C._applying=false;}
-    rerender();
+    rerender();try{if(document.getElementById('cloudProf'))injectProfile();}catch(e){}
   }));
 }
 function stopListen(){C.unsub.forEach(function(f){try{f();}catch(e){}});C.unsub=[];}
@@ -5105,7 +5138,7 @@ function startSync(){
   if(_syncing||!C.uid)return;_syncing=true;
   if(SHOP&&SHOP.id!==C.uid){SHOP.id=C.uid;_save('zp_shop',SHOP);}
   setState('sync');
-  firstSync().catch(function(e){console.error('firstSync',e);}).then(function(){listen();});
+  firstSync().catch(function(e){console.error('firstSync',e);}).then(function(){listen();loadMeta();});
 }
 C.startSync=startSync;
 C.flush=flush;
@@ -5285,6 +5318,103 @@ renderCustOrders=function(){
   if(!mine.length)return;
   Promise.all(mine.map(function(o){return F.getDoc(F.doc(C.db,'shops',o.shopId,'rows','orders~'+o.id)).then(function(d){if(d.exists()){var v=d.data().v;if(v&&v.status!==o.status){o.status=v.status;o.paid=v.paid;return 1;}}return 0;}).catch(function(){return 0;});}))
   .then(function(r){if(r.some(Boolean)){C._applying=true;try{_save('zp_orders',ORDERS);}finally{C._applying=false;}_rco();}});
+};
+
+
+/* ---------- TOP REKLAMA va ADMIN ---------- */
+var TOP_PRICE=30000,TOP_DAYS=7;
+C.isAdmin=false;C.settings={payInfo:''};
+function loadMeta(){
+  if(!C.ok)return;
+  F.getDoc(F.doc(C.db,'settings','main')).then(function(d){if(d.exists())C.settings=Object.assign(C.settings,d.data());}).catch(function(){});
+  if(C.uid)F.getDoc(F.doc(C.db,'admins',C.uid)).then(function(d){C.isAdmin=d.exists();if(C.isAdmin)injectProfile();}).catch(function(){});
+}
+function fmt(n){return Number(n||0).toLocaleString('ru-RU');}
+function dleft(t){var d=Math.ceil((t-Date.now())/864e5);return d>0?d:0;}
+function injectProfile(){
+  var el=document.getElementById('shopProfileBody');if(!el||!C.uid)return;
+  var old=document.getElementById('cloudProf');if(old)old.remove();
+  var top=SHOP.topUntil&&SHOP.topUntil>Date.now();
+  var h='<div id="cloudProf" class="cp-wrap">';
+  h+='<button class="cp-top'+(top?' on':'')+'" onclick="openTop()"><span class="cp-ic">'+'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8-4.3-4.1 5.9-.9z"/></svg></span><span class="cp-t"><b>'+(top?'TOP faol: yana '+dleft(SHOP.topUntil)+' kun':'TOP reklama')+'</b><small>'+(top?'Do\'koningiz katalogda birinchi turadi':'Do\'konni katalog tepasiga chiqaring')+'</small></span><span class="cp-go">›</span></button>';
+  if(C.isAdmin)h+='<button class="cp-admin" onclick="openAdmin()"><span class="cp-ic">'+'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="cp-t"><b>Admin panel</b><small>Do\'konlar, TOP so\'rovlar, sozlamalar</small></span><span class="cp-go">›</span></button>';
+  h+='<div class="cp-id">Hisob ID: <code>'+C.uid+'</code> <button onclick="cloudCopyId()">Nusxa</button></div></div>';
+  el.insertAdjacentHTML('afterbegin',h);
+}
+window.cloudCopyId=function(){try{navigator.clipboard.writeText(C.uid);toast('ID nusxalandi');}catch(e){prompt('ID',C.uid);}};
+var _rsp=renderShopProfile;
+renderShopProfile=function(){_rsp.apply(this,arguments);try{injectProfile();}catch(e){}};
+
+window.openTop=function(){
+  var top=SHOP.topUntil&&SHOP.topUntil>Date.now();
+  var pay=C.settings.payInfo||'To\'lov ma\'lumoti tez orada qo\'shiladi. Administrator bilan bog\'laning.';
+  document.getElementById('modalBox').innerHTML='<h3>TOP reklama</h3>'+
+   '<div class="top-hero"><div class="th-p">'+fmt(TOP_PRICE)+' <small>so\'m</small></div><div class="th-d">'+TOP_DAYS+' kun davomida do\'koningiz katalogda <b>birinchi</b> turadi va <b>TOP</b> belgisi bilan ajralib turadi</div></div>'+
+   (top?'<div class="top-on">Hozir faol: yana <b>'+dleft(SHOP.topUntil)+' kun</b>. Uzaytirsangiz, muddat qo\'shiladi.</div>':'')+
+   '<div class="pf-sec">Qanday to\'lanadi</div><div class="pf-card top-pay">'+esc(pay).replace(/\n/g,'<br>')+'</div>'+
+   '<div class="pf-sec">To\'lov qilgach</div><div class="field"><label>Izoh (ixtiyoriy): chek raqami yoki vaqt</label><input id="top_note" placeholder="masalan: Click, 21:30"></div>'+
+   '<div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Yopish</button><button class="btn-save" id="topBtn" onclick="sendTopReq()">To\'ladim, so\'rov yuborish</button></div>';
+  openModal();
+};
+window.sendTopReq=function(){
+  if(!C.uid){toast('Avval serverga ulaning');return;}
+  var b=document.getElementById('topBtn');b.disabled=true;
+  var rid=C.uid+'_'+Date.now();
+  F.setDoc(F.doc(C.db,'topRequests',rid),{shopId:C.uid,shopName:SHOP.name||'',phone:(session&&session.phone)||SHOP.phone||'',amount:TOP_PRICE,days:TOP_DAYS,note:val('top_note').trim(),status:'pending',createdAt:Date.now()})
+  .then(function(){closeModal();toast('So\'rov yuborildi. Tasdiqlangach TOP yoqiladi ✓');})
+  .catch(function(e){console.error(e);b.disabled=false;toast('Yuborilmadi. Internetni tekshiring');});
+};
+
+/* --- Admin panel --- */
+var ADM={tab:'req',shops:[],reqs:[]};
+window.openAdmin=function(){
+  if(!C.isAdmin){toast('Ruxsat yo\'q');return;}
+  document.getElementById('modalBox').innerHTML='<h3>Admin panel</h3><div class="seg adm-seg"><button data-t="req" onclick="admTab(\'req\')">So\'rovlar</button><button data-t="shops" onclick="admTab(\'shops\')">Do\'konlar</button><button data-t="set" onclick="admTab(\'set\')">Sozlama</button></div><div id="admBody"><div class="adm-load">Yuklanmoqda…</div></div>';
+  openModal();admLoad();
+};
+function admLoad(){
+  Promise.all([F.getDocs(F.collection(C.db,'shops')),F.getDocs(F.collection(C.db,'topRequests'))]).then(function(r){
+    ADM.shops=[];r[0].forEach(function(d){var x=d.data();if(x&&x.ownerId)ADM.shops.push(Object.assign({id:d.id},x));});
+    ADM.shops.sort(function(a,b){return (b.updatedAt||0)-(a.updatedAt||0);});
+    ADM.reqs=[];r[1].forEach(function(d){ADM.reqs.push(Object.assign({id:d.id},d.data()));});
+    ADM.reqs.sort(function(a,b){return (a.status==='pending'?0:1)-(b.status==='pending'?0:1)||b.createdAt-a.createdAt;});
+    admTab(ADM.tab);
+  }).catch(function(e){console.error(e);var b=document.getElementById('admBody');if(b)b.innerHTML='<div class="adm-load">Yuklab bo\'lmadi: '+esc(e.code||e.message)+'</div>';});
+}
+window.admTab=function(t){
+  ADM.tab=t;var b=document.getElementById('admBody');if(!b)return;
+  document.querySelectorAll('.adm-seg button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-t')===t);});
+  if(t==='req'){
+    var pend=ADM.reqs.filter(function(r){return r.status==='pending';}).length;
+    b.innerHTML='<div class="adm-sum"><div><b>'+ADM.shops.length+'</b><span>do\'kon</span></div><div><b>'+pend+'</b><span>kutilmoqda</span></div><div><b>'+fmt(ADM.reqs.filter(function(r){return r.status==='ok';}).reduce(function(a,r){return a+(r.amount||0);},0))+'</b><span>so\'m tushum</span></div></div>'+
+      (ADM.reqs.length?ADM.reqs.map(function(r){return '<div class="adm-row"><div class="ar-m"><b>'+esc(r.shopName||'—')+'</b><small>'+esc(r.phone||'')+' · '+new Date(r.createdAt).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+(r.note?' · '+esc(r.note):'')+'</small><small>'+fmt(r.amount)+' so\'m · '+(r.days||7)+' kun</small></div>'+
+        (r.status==='pending'?'<div class="ar-b"><button class="ab-ok" onclick="admReq(\''+r.id+'\',1)">Tasdiqlash</button><button class="ab-no" onclick="admReq(\''+r.id+'\',0)">Rad</button></div>':'<span class="ar-s '+(r.status==='ok'?'ok':'no')+'">'+(r.status==='ok'?'Tasdiqlangan':'Rad etilgan')+'</span>')+'</div>';}).join(''):'<div class="adm-load">Hozircha so\'rov yo\'q</div>');
+  }else if(t==='shops'){
+    b.innerHTML=ADM.shops.length?ADM.shops.map(function(s){var top=s.topUntil&&s.topUntil>Date.now(),bl=s.status==='blocked';
+      return '<div class="adm-row'+(bl?' bl':'')+'"><div class="ar-m"><b>'+esc(s.name||'Nomsiz')+(top?' <span class="store-badge store-top">TOP '+dleft(s.topUntil)+'k</span>':'')+(bl?' <span class="ar-s no">Bloklangan</span>':'')+'</b><small>'+esc(s.phone||'')+' · '+(s.partsCount||0)+' tovar</small></div>'+
+      '<div class="ar-b"><button class="ab-ok" onclick="admTop(\''+s.id+'\')">'+(top?'+7 kun':'TOP')+'</button><button class="ab-no" onclick="admBlock(\''+s.id+'\','+(bl?0:1)+')">'+(bl?'Ochish':'Blok')+'</button></div></div>';}).join(''):'<div class="adm-load">Do\'kon yo\'q</div>';
+  }else{
+    b.innerHTML='<div class="field"><label>TOP uchun to\'lov ma\'lumoti (sotuvchilar ko\'radi)</label><textarea id="adm_pay" rows="4" placeholder="masalan: Click/Payme: +998 90 123 45 67 (Ism)&#10;Karta: 8600 ...">'+esc(C.settings.payInfo||'')+'</textarea></div><button class="big-btn" onclick="admSaveSet()">Saqlash</button>';
+  }
+};
+function shopTopUntil(id){var s=ADM.shops.find(function(x){return x.id===id;});var base=s&&s.topUntil>Date.now()?s.topUntil:Date.now();return base+TOP_DAYS*864e5;}
+window.admTop=function(id,silent){
+  var t=shopTopUntil(id);
+  return F.setDoc(F.doc(C.db,'shops',id),{topUntil:t},{merge:true}).then(function(){var s=ADM.shops.find(function(x){return x.id===id;});if(s)s.topUntil=t;if(!silent){toast('TOP yoqildi: '+TOP_DAYS+' kun');admTab(ADM.tab);}}).catch(function(e){toast('Xato: '+(e.code||e.message));});
+};
+window.admBlock=function(id,on){
+  F.setDoc(F.doc(C.db,'shops',id),{status:on?'blocked':'active'},{merge:true}).then(function(){var s=ADM.shops.find(function(x){return x.id===id;});if(s)s.status=on?'blocked':'active';toast(on?'Do\'kon bloklandi':'Do\'kon ochildi');admTab('shops');}).catch(function(e){toast('Xato: '+(e.code||e.message));});
+};
+window.admReq=function(rid,ok){
+  var r=ADM.reqs.find(function(x){return x.id===rid;});if(!r)return;
+  var p=ok?window.admTop(r.shopId,true):Promise.resolve();
+  p.then(function(){return F.setDoc(F.doc(C.db,'topRequests',rid),{status:ok?'ok':'no',doneAt:Date.now()},{merge:true});})
+   .then(function(){r.status=ok?'ok':'no';toast(ok?'Tasdiqlandi, TOP yoqildi ✓':'Rad etildi');admTab('req');})
+   .catch(function(e){toast('Xato: '+(e.code||e.message));});
+};
+window.admSaveSet=function(){
+  var v=val('adm_pay');
+  F.setDoc(F.doc(C.db,'settings','main'),{payInfo:v,updatedAt:Date.now()},{merge:true}).then(function(){C.settings.payInfo=v;toast('Saqlandi ✓');}).catch(function(e){toast('Xato: '+(e.code||e.message));});
 };
 
 /* ---------- start ---------- */
