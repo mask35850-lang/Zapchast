@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signed() { return request.auth != null; }
+    function isAdmin() { return signed() && exists(/databases/$(db)/documents/admins/$(request.auth.uid)); }
+
+    // Sotuvchi hisoblari
+    match /users/{uid} {
+      allow read: if signed() && (request.auth.uid == uid || isAdmin());
+      allow create, update: if signed() && request.auth.uid == uid;
+    }
+
+    // Do'kon: hamma ko'radi, faqat egasi yozadi
+    match /shops/{sid} {
+      allow read: if true;
+      allow create, update: if (signed() && request.auth.uid == sid) || isAdmin();
+      allow delete: if isAdmin();
+
+      // Tovarlar: katalogda hamma ko'radi, faqat egasi o'zgartiradi
+      match /parts/{pid} {
+        allow read: if true;
+        allow write: if signed() && request.auth.uid == sid;
+      }
+      // Sotuv, qarz, xarajat va boshqalar: faqat egasi
+      match /rows/{rid} {
+        allow read, write: if signed() && request.auth.uid == sid;
+        // Haridor buyurtma yuboradi (faqat yangi zakaz) va o'z zakazining holatini ko'radi
+        allow create: if rid.matches('orders~.*')
+                      && request.resource.data.k == 'orders'
+                      && request.resource.data.v.status == 'new'
+                      && request.resource.data.v.shopId == sid;
+        allow get: if rid.matches('orders~.*');
+      }
+    }
+
+    // Sotuvchi <-> haridor chati
+    match /threads/{tid} {
+      allow read, write: if true;
+      match /messages/{mid} {
+        allow read, create: if true;
+      }
+    }
+
+    // Administratorlar ro'yxati (faqat konsoldan qo'shiladi)
+    match /admins/{uid} {
+      allow read: if signed() && request.auth.uid == uid;
+    }
+  }
+}

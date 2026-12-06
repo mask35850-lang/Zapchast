@@ -4369,6 +4369,7 @@ function renderCustCatalog(){
       </div>
     </div>`;}).join('')+'</div>';
 }
+function findCartPart(pid){return DB.find(x=>x.id===pid)||(window.CART_IDX&&window.CART_IDX[pid])||null;}
 function findCustPart(pid){
   // avval o'z do'kon (DB), keyin joriy demo do'kon items
   let p=DB.find(x=>x.id===pid);
@@ -4430,11 +4431,11 @@ function renderCustCart(){
   updateCustBadge();
   if(!ids.length){el.innerHTML=emptyBox('🛒','Savat bo\'sh.<br>Katalogdan zapchast tanlang.');return;}
   let total=0;
-  let html=ids.map(pid=>{const p=DB.find(x=>x.id===pid);const q=custCart[pid];total+=p.price*q;return `<div class="cart-line"><div class="nm"><b>${p.name}</b><small>${money(p.price)}</small></div><div class="qty"><button onclick="custQty('${pid}',-1)">−</button><span>${q}</span><button onclick="custQty('${pid}',1)">+</button></div></div>`;}).join('');
+  let html=ids.map(pid=>{const p=findCartPart(pid);const q=custCart[pid];total+=p.price*q;return `<div class="cart-line"><div class="nm"><b>${p.name}</b><small>${money(p.price)}</small></div><div class="qty"><button onclick="custQty('${pid}',-1)">−</button><span>${q}</span><button onclick="custQty('${pid}',1)">+</button></div></div>`;}).join('');
   html+=`<div class="cart-total"><div class="row big"><span>Jami</span><span>${money(total)}</span></div><button class="big-btn" onclick="openOrderModal()">${t('place_order')}</button></div>`;
   el.innerHTML=html;
 }
-function custQty(pid,d){const p=DB.find(x=>x.id===pid);custCart[pid]+=d;if(custCart[pid]>p.qty){custCart[pid]=p.qty;toast('Faqat '+p.qty+' bor');}if(custCart[pid]<=0)delete custCart[pid];renderCustCart();}
+function custQty(pid,d){const p=findCartPart(pid);custCart[pid]+=d;if(custCart[pid]>p.qty){custCart[pid]=p.qty;toast('Faqat '+p.qty+' bor');}if(custCart[pid]<=0)delete custCart[pid];renderCustCart();}
 function openOrderModal(){
   const delAvail=SHOP.delivery&&SHOP.delivery.on;
   const addrs=session.addresses||[];
@@ -4550,7 +4551,7 @@ function placeOrder(){
   if(!name||!phone){toast('Ism va telefon kerak');return;}
   const ids=Object.keys(custCart).filter(k=>custCart[k]>0);
   if(!ids.length){toast('Savat bo\'sh');return;}
-  let total=0;const items=ids.map(pid=>{const p=DB.find(x=>x.id===pid);total+=p.price*custCart[pid];return{pid,name:p.name,qty:custCart[pid],price:p.price};});
+  let total=0;const items=ids.map(pid=>{const p=findCartPart(pid);total+=p.price*custCart[pid];return{pid,name:p.name,qty:custCart[pid],price:p.price};});
   const order={id:id(),name,phone,note:val('o_note').trim(),items,total,status:'new',created:today(),paid:false};
   if(_tmpDel){
     order.delivery=true;order.deliveryPrice=(SHOP.delivery&&SHOP.delivery.price)||0;
@@ -5065,6 +5066,7 @@ function listen(){
       if(C.pend[n])return;
       if(!Array.isArray(GET[n]())){if(objs[n]!==undefined){C.synced[n]={__obj:{js:JSON.stringify(objs[n]),t:0}};applyArr(n,objs[n]);}return;}
       var list=by[n].sort(function(a,b){return b.t-a.t;}).map(function(x){return x.it;});
+      if(n==='orders'){var nb=list.filter(function(o){return o.status==='new';}).length,ob=(ORDERS||[]).filter(function(o){return o.status==='new';}).length;if(C._ordInit&&nb>ob){toast('Yangi zakaz keldi!');try{navigator.vibrate&&navigator.vibrate([80,60,80]);}catch(e){}}C._ordInit=true;}
       C.synced[n]=maps[n]||{};applyArr(n,list);
     });
     rerender();
@@ -5101,6 +5103,7 @@ function firstSync(){
 var _syncing=false;
 function startSync(){
   if(_syncing||!C.uid)return;_syncing=true;
+  if(SHOP&&SHOP.id!==C.uid){SHOP.id=C.uid;_save('zp_shop',SHOP);}
   setState('sync');
   firstSync().catch(function(e){console.error('firstSync',e);}).then(function(){listen();});
 }
@@ -5171,7 +5174,8 @@ doShopLogin=function(){
   p.then(function(cred){
     var u=cred.user;C.user=u;C.uid=u.uid;
     var nm=reg?val('cShopName').trim():null;
-    if(reg){SHOP.name=nm;SHOP.phone='+'+d;_save('zp_shop',SHOP);}
+    if(reg){SHOP.name=nm;SHOP.phone='+'+d;}
+    SHOP.id=u.uid;_save('zp_shop',SHOP);
     return F.setDoc(F.doc(C.db,'users',u.uid),clean({phone:'+'+d,role:'seller',status:'active',name:nm||SHOP.name||'',updatedAt:Date.now()}),{merge:true}).catch(function(e){console.warn('users doc',e);}).then(function(){return u;});
   }).then(function(u){
     localStorage.setItem('zp_cloud_seen','1');
@@ -5190,6 +5194,97 @@ var _logout=logout;
 logout=function(){
   var go=function(){stopListen();_syncing=false;C.synced={};C.pend={};setState('off');try{if(C.auth)F.signOut(C.auth);}catch(e){}_logout();};
   if(C.uid&&C.pendCount()){flush().then(go,go);}else go();
+};
+
+
+/* ---------- HARIDOR: haqiqiy do'konlar katalogi ---------- */
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+fetchRemoteShops=async function(){
+  if(!C.ok)return;
+  try{
+    var qs=await F.getDocs(F.collection(C.db,'shops'));var list=[];
+    qs.forEach(function(d){var o=d.data();if(!o||!o.ownerId||!o.name||d.id===C.uid||(SHOP&&d.id===SHOP.id))return;if(o.status==='blocked')return;
+      list.push({id:d.id,name:o.name,cat:o.cat||'Zapchast do\'koni',rating:0,reviews:0,addr:o.addr||'',phone:o.phone||'',telegram:o.telegram||'',instagram:o.instagram||'',logo:o.logo||'',emoji:'🏪',color:'#0a66e5',parts:[],items:[],cnt:o.partsCount||0,remote:true,cloud:true,top:o.topUntil&&o.topUntil>Date.now()});});
+    list.sort(function(a,b){return (b.top?1:0)-(a.top?1:0)||b.cnt-a.cnt;});
+    REMOTE_SHOPS=list;
+    if(list.length&&DEMO_STORES.length)DEMO_STORES.length=0;
+  }catch(e){console.warn('shops',e);}
+};
+var _openStore=openStore;
+openStore=function(id){
+  var s=REMOTE_SHOPS.find(function(x){return x.id===id;});
+  if(s&&s.cloud&&!s.loaded&&C.ok){
+    _openStore(id);
+    var cv=document.getElementById('custCatalog')||document.getElementById('custList');
+    F.getDocs(F.collection(C.db,'shops',id,'parts')).then(function(qs){
+      var items=[];qs.forEach(function(d){var x=d.data();if(!(x.price>0))return;delete x.shopId;delete x.shopName;delete x._u;x.cars=x.cars||[];items.push(x);});
+      items.sort(function(a,b){return (b._t||0)-(a._t||0);});
+      s.items=items;s.parts=items;s.loaded=true;
+      window.CART_IDX=window.CART_IDX||{};items.forEach(function(x){x._shop=id;x._shopName=s.name;window.CART_IDX[x.id]=x;});try{localStorage.setItem('zp_cartidx',JSON.stringify(window.CART_IDX));}catch(e){}
+      if(_currentStore&&_currentStore.id===id)openStore(id);
+    }).catch(function(e){console.warn(e);toast('Katalogni yuklab bo\'lmadi');});
+    patchStore(s);return;
+  }
+  _openStore(id);
+  if(s&&s.cloud)patchStore(s);
+};
+var _renderStores=renderStores;
+renderStores=function(){
+  _renderStores();
+  REMOTE_SHOPS.forEach(function(x){
+    if(!x.cloud)return;
+    var card=document.querySelector('.store-card[onclick="openStore(\''+x.id+'\')"]');if(!card)return;
+    var c=card.querySelector('.store-cnt');if(c)c.textContent=(x.loaded?x.items.length:x.cnt)+' tovar';
+    var a=card.querySelector('.store-ava');if(a&&x.logo)a.innerHTML='<img src="'+esc(x.logo)+'">';
+    if(x.top){var n=card.querySelector('.store-name');if(n&&!n.querySelector('.store-top'))n.insertAdjacentHTML('beforeend',' <span class="store-badge store-top">TOP</span>');}
+  });
+};
+function patchStore(s){
+  var prof=document.getElementById('storeProfile');if(!prof)return;
+  var dm=prof.querySelector('.sp-demo');if(dm)dm.remove();
+  var av=prof.querySelector('.sp-ava');if(av&&s.logo)av.innerHTML='<img src="'+esc(s.logo)+'">';
+  if(!s.loaded){var st=prof.querySelector('.sp-stat b');if(st)st.textContent=s.cnt||'…';}
+}
+
+
+/* ---------- HARIDOR: buyurtmani do'konga yuborish ---------- */
+try{window.CART_IDX=JSON.parse(localStorage.getItem('zp_cartidx')||'{}');}catch(e){window.CART_IDX={};}
+var _place=placeOrder;
+placeOrder=function(){
+  var ids=Object.keys(custCart).filter(function(k){return custCart[k]>0;});
+  var remote=ids.filter(function(pid){return !DB.find(function(x){return x.id===pid;})&&window.CART_IDX[pid];});
+  if(!remote.length||!C.ok)return _place();
+  var name=val('o_name').trim(),phone=val('o_phone').trim();
+  if(!name||!phone){toast('Ism va telefon kerak');return;}
+  var groups={};remote.forEach(function(pid){var p=window.CART_IDX[pid];(groups[p._shop]=groups[p._shop]||[]).push(p);});
+  var addr='';var sel=document.getElementById('o_addr');if(_tmpDel){if(sel&&sel.value!=='__new')addr=sel.value;else{var at=document.getElementById('o_addr_txt');addr=at?at.value.trim():'';}}
+  var note=val('o_note').trim(),jobs=[],mine=[];
+  Object.keys(groups).forEach(function(sid){
+    var total=0,items=groups[sid].map(function(p){total+=p.price*custCart[p.id];return {pid:p.id,name:p.name,qty:custCart[p.id],price:p.price};});
+    var o={id:id(),name:name,phone:phone,note:note,items:items,total:total,status:'new',created:today(),paid:false,shopId:sid,shopName:groups[sid][0]._shopName||'',online:true};
+    if(_tmpDel){o.delivery=true;o.deliveryPrice=0;o.addr=addr;if(_tmpAddrLat){o.lat=_tmpAddrLat;o.lng=_tmpAddrLng;}}
+    jobs.push(F.setDoc(F.doc(C.db,'shops',sid,'rows','orders~'+o.id),{k:'orders',v:clean(o),t:Date.now(),u:Date.now()}));
+    mine.push(o);
+  });
+  var btn=document.querySelector('#modalBox .big-btn,#modalBox .btn-save');if(btn){btn.disabled=true;}
+  Promise.all(jobs).then(function(){
+    mine.forEach(function(o){ORDERS.unshift(o);});
+    remote.forEach(function(pid){delete custCart[pid];});
+    C._applying=true;try{_save('zp_orders',ORDERS);}finally{C._applying=false;}
+    if(Object.keys(custCart).some(function(k){return custCart[k]>0;}))return _place();
+    _tmpDel=0;_tmpAddrLat=null;_tmpAddrLng=null;_tmpMapAddr='';closeModal();updateCustBadge();renderCustCart();
+    toast('Buyurtma do\'konga yuborildi ✓');
+  }).catch(function(e){console.error(e);if(btn)btn.disabled=false;toast('Yuborilmadi. Internetni tekshiring');});
+};
+// haridor: onlayn buyurtmalar holatini yangilash
+var _rco=renderCustOrders,_rcoT=0;
+renderCustOrders=function(){
+  _rco();
+  if(!C.ok||Date.now()-_rcoT<8000)return;_rcoT=Date.now();
+  var mine=ORDERS.filter(function(o){return o.online&&o.shopId&&o.phone===session.phone&&o.status!=='done'&&o.status!=='cancel';});
+  if(!mine.length)return;
+  Promise.all(mine.map(function(o){return F.getDoc(F.doc(C.db,'shops',o.shopId,'rows','orders~'+o.id)).then(function(d){if(d.exists()){var v=d.data().v;if(v&&v.status!==o.status){o.status=v.status;o.paid=v.paid;return 1;}}return 0;}).catch(function(){return 0;});}))
+  .then(function(r){if(r.some(Boolean)){C._applying=true;try{_save('zp_orders',ORDERS);}finally{C._applying=false;}_rco();}});
 };
 
 /* ---------- start ---------- */
