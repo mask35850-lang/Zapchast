@@ -5332,7 +5332,8 @@ C.isAdmin=false;C.settings={payInfo:''};
 function loadMeta(){
   if(!C.ok)return;
   F.getDoc(F.doc(C.db,'settings','main')).then(function(d){if(d.exists())C.settings=Object.assign(C.settings,d.data());}).catch(function(){});
-  if(C.uid)F.getDoc(F.doc(C.db,'admins',C.uid)).then(function(d){C.isAdmin=d.exists();if(C.isAdmin)injectProfile();}).catch(function(){});
+  try{injectProfile();}catch(e){}
+  if(C.uid)F.getDoc(F.doc(C.db,'admins',C.uid)).then(function(d){C.isAdmin=d.exists();injectProfile();}).catch(function(e){console.warn('admin check',e);});
 }
 function fmt(n){return Number(n||0).toLocaleString('ru-RU');}
 function dleft(t){var d=Math.ceil((t-Date.now())/864e5);return d>0?d:0;}
