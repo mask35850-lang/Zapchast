@@ -5457,11 +5457,18 @@ try{window.CART_IDX=JSON.parse(localStorage.getItem('zp_cartidx')||'{}');}catch(
 var _place=placeOrder;
 placeOrder=function(){
   var ids=Object.keys(custCart).filter(function(k){return custCart[k]>0;});
-  var remote=ids.filter(function(pid){return !DB.find(function(x){return x.id===pid;})&&window.CART_IDX[pid];});
+  // shu telefonda do'kon ham bo'lsa (sinov), uning tovarlari ham serverga zakaz bo'lib ketadi
+  var myShop=localStorage.getItem('zp_cloud_uid'),IDX={};
+  ids.forEach(function(pid){
+    var loc=DB.find(function(x){return x.id===pid;});
+    if(loc&&myShop)IDX[pid]=Object.assign({},loc,{_shop:myShop,_shopName:(SHOP&&SHOP.name)||''});
+    else if(!loc&&window.CART_IDX[pid])IDX[pid]=window.CART_IDX[pid];
+  });
+  var remote=ids.filter(function(pid){return !!IDX[pid];});
   if(!remote.length||!C.ok)return _place();
   var name=val('o_name').trim(),phone=val('o_phone').trim();
   if(!name||!phone){toast('Ism va telefon kerak');return;}
-  var groups={};remote.forEach(function(pid){var p=window.CART_IDX[pid];(groups[p._shop]=groups[p._shop]||[]).push(p);});
+  var groups={};remote.forEach(function(pid){var p=IDX[pid];(groups[p._shop]=groups[p._shop]||[]).push(p);});
   var addr='';var sel=document.getElementById('o_addr');if(_tmpDel){if(sel&&sel.value!=='__new')addr=sel.value;else{var at=document.getElementById('o_addr_txt');addr=at?at.value.trim():'';}}
   var note=val('o_note').trim(),jobs=[],mine=[];
   Object.keys(groups).forEach(function(sid){
