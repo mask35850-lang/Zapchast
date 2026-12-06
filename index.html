@@ -1132,6 +1132,12 @@ body::before,body::after{display:none;}
 .pass-wrap input{padding-right:52px!important;}
 .login-form .lf-back{position:fixed!important;top:calc(14px + env(safe-area-inset-top))!important;left:10px!important;background:none!important;border:none!important;box-shadow:none!important;color:var(--amber)!important;font-size:16px!important;font-weight:600!important;padding:10px 12px 10px 6px!important;min-height:44px;}
 .login-form .lf-btn{margin-top:6px;}
+.lg-mark{background:#ffcf3d!important;}
+.lg-mark svg{animation:bob 2.6s ease-in-out infinite!important;}
+.wm-row{display:flex;align-items:center;gap:10px;}
+.wm-ic{width:38px;height:38px;border-radius:11px;background:#ffcf3d;display:flex;align-items:center;justify-content:center;flex:none;animation:pop .6s var(--spring) both;}
+.brand .wm{white-space:nowrap!important;font-size:20px!important;}.brand{min-width:0;}
+.topbar .user-chip .uc-nm{display:none!important;}.topbar .user-chip{padding:4px!important;}.brand .wm{font-size:21px!important;}
 
 </style>
 </head>
@@ -1139,7 +1145,7 @@ body::before,body::after{display:none;}
 
 <!-- ============ LOGIN ============ -->
 <div class="login-screen" id="loginScreen">
-  <div class="lg-mark"><svg viewBox="0 0 24 24" width="36" height="36" fill="none"><path d="M19.4 13a7.5 7.5 0 000-2l2-1.6-2-3.5-2.4 1a7.5 7.5 0 00-1.7-1L14.9 2h-4l-.4 2.9a7.5 7.5 0 00-1.7 1l-2.4-1-2 3.5L6.6 11a7.5 7.5 0 000 2l-2 1.6 2 3.5 2.4-1a7.5 7.5 0 001.7 1l.4 2.9h4l.4-2.9a7.5 7.5 0 001.7-1l2.4 1 2-3.5-2-1.6z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="#fff" stroke-width="1.8"/></svg></div>
+  <div class="lg-mark"><svg viewBox="0 0 88 88" width="58" height="58" aria-hidden="true"><path d="M22 34h44l-4 36H26z" fill="#10202f"/><path d="M33 34v-6a11 11 0 0 1 22 0v6" fill="none" stroke="#10202f" stroke-width="5" stroke-linecap="round"/><path d="M36 44h16L36 60h16" fill="none" stroke="#ffcf3d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <h1 class="lg-wm">Zapchast <span>Bozor</span></h1>
   <div class="sub lg-sub">Avto ehtiyot qismlar: do'kon va xaridor</div>
 
@@ -1188,7 +1194,7 @@ body::before,body::after{display:none;}
 <div id="app" style="display:none;">
   <div class="topbar">
     <div class="brand">
-      <div><h1 class="wm">Zapchast <span>Bozor</span></h1><span id="roleLabel" style="display:none">DO'KON</span></div>
+      <div class="wm-row"><span class="wm-ic"><svg viewBox="0 0 88 88" width="26" height="26" aria-hidden="true"><path d="M22 34h44l-4 36H26z" fill="#10202f"/><path d="M33 34v-6a11 11 0 0 1 22 0v6" fill="none" stroke="#10202f" stroke-width="6" stroke-linecap="round"/><path d="M36 44h16L36 60h16" fill="none" stroke="#ffcf3d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h1 class="wm">Zapchast <span>Bozor</span></h1><span id="roleLabel" style="display:none">DO'KON</span></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;"><button class="chat-btn" id="chatBtn" onclick="openInbox()" aria-label="Xabarlar"><svg viewBox="0 0 24 24" fill="none"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><i id="chatDot"></i></button><div class="user-chip" onclick="openProfile()">
       <div class="uc-av" id="userAv">?</div>
