@@ -1236,6 +1236,24 @@ body{min-height:100%;}
 .modal-bg{bottom:-40px!important;padding-bottom:40px!important;}
 .adm-err{padding:12px 14px;border-radius:12px;background:#fde5e6;color:#c0262d;font-size:13px;margin-bottom:12px;}
 
+/* ===== QARZLAR ===== */
+.db-wrap h4{margin:0!important;}
+.db-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
+.db-head h4{font-size:17px;font-weight:800;}.db-head span{font-size:13px;color:var(--smoke);}
+.db-add{min-height:40px;padding:0 14px;border:none;border-radius:10px;background:var(--amber);color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer;}
+.db-empty{padding:14px 0;color:var(--smoke);font-size:14px;}
+.db-row{display:flex;gap:10px;padding:12px 0;border-top:1px solid var(--line);}
+.db-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}.db-m b{font-size:15px;}.db-m small{font-size:12.5px;color:var(--smoke);}
+.db-row.warn .db-d{color:#a85400;font-weight:700;}.db-row.late .db-d{color:#c0262d;font-weight:700;}
+.db-r{display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+.db-amt{font-size:16px;font-weight:800;color:var(--red);white-space:nowrap;}
+.db-b{display:flex;gap:6px;}.db-b button{min-height:36px;padding:0 10px;border:none;border-radius:9px;background:var(--fld);color:var(--chrome);font:inherit;font-size:13px;font-weight:700;cursor:pointer;}
+.db-b button.ok{background:#e3f6ec;color:#0b7a53;}
+.db-left{padding:12px 14px;border-radius:12px;background:var(--fld);margin-bottom:12px;font-size:14px;}
+.db-msg{padding:14px;border-radius:12px;background:var(--fld);font-size:14px;line-height:1.5;margin-bottom:12px;}
+.db-ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.db-c{display:flex;align-items:center;justify-content:center;min-height:48px;border:none;border-radius:12px;background:var(--amber);color:#fff!important;text-decoration:none;font:inherit;font-weight:700;font-size:15px;cursor:pointer;}
+
 </style>
 </head>
 <body>
@@ -1656,7 +1674,7 @@ const I18N={
 function t(key){const lang=(SHOP&&SHOP.lang==='ru')?'ru':'uz';return (I18N[lang]&&I18N[lang][key])||I18N.uz[key]||key;}
 
 /* ===== To'liq avtomatik uz→ru tarjima (butun matnlar) ===== */
-const RU_DICT={"Asosiy":"Основное","Narx va soni":"Цена и количество","Tovar rasmi":"Фото товара","Rasmli tovar tezroq sotiladi":"Товар с фото продаётся быстрее","Almashtirish":"Заменить","Shtrix-kod":"Штрих-код","Skanerlang":"Сканируйте","Mos mashinalar":"Подходит для машин","Vergul bilan ajrating":"Через запятую","Sotuv narxi":"Цена продажи","Tan narx":"Себестоимость","Soni":"Количество","dona":"шт","Har donadan foyda":"Прибыль с единицы","Ikkala narxni yozsangiz, foyda shu yerda chiqadi":"Введите обе цены, и здесь появится прибыль","Tovarni o'chirish":"Удалить товар","Aniqmi? Yana bir bosing":"Точно? Нажмите ещё раз","Avto ehtiyot qismlar: do'kon va xaridor":"Автозапчасти: магазин и покупатель","Mashina: Hammasi":"Машина: Все","O'zgartirish":"Изменить","Filtr":"Фильтр","tovar":"товаров","Tovar rasmi":"Фото товара","Mashinani tanlang":"Выберите машину","Hammasi":"Все","Tugagan":"Нет","Narxsiz":"Без цены","Sotuvlar":"Продажи","Tovarlarga mashina yozilsa, shu yerda chiqadi.":"Появится, когда у товаров указаны машины.","Statistika":"Статистика","Savdo va statistika":"Продажи и статистика","Baholar va sharhlar":"Оценки и отзывы","Umumiy ko'rsatkichlar":"Общие показатели","Do'kon":"Магазин","Do'kon ma'lumotlari":"Данные магазина","Manzil va aloqa":"Адрес и контакты","Ish jadvali":"График работы","Yetkazib berish":"Доставка","To'lov usullari":"Способы оплаты","Xodimlar (sotuvchilar)":"Сотрудники (продавцы)","Sozlamalar":"Настройки","Xavfsizlik va zaxira":"Безопасность и резерв","Parolni o'zgartirish":"Сменить пароль","Ma'lumotni saqlash (backup)":"Сохранить данные (backup)","Fayldan tiklash":"Восстановить из файла","Avtomat zaxiradan tiklash":"Восстановить из автокопии","Hammasini tozalash":"Очистить всё","Hisobdan chiqish":"Выйти из аккаунта","Mening":"Моё","Mening mashinalarim":"Мои машины","Manzillarim":"Мои адреса","Sevimli zapchastlar":"Избранные запчасти","Xarid tarixim":"История покупок","Mening ma'lumotlarim":"Мои данные","Do'kon haqida":"О магазине","Bor":"Есть","Yo'q":"Нет","Saralash":"Сортировка","Katak":"Плитка","Ro'yxat":"Список","Yangi qo'shilgan":"Новые","Arzon → qimmat":"Дешёвые → дорогие","Qimmat → arzon":"Дорогие → дешёвые","Ko'p qolgan":"Много осталось","Alifbo (A→Z)":"Алфавит (А→Я)","Xabarlar":"Сообщения","Sotuvchiga yozish":"Написать продавцу","💬 Sotuvchiga yozish":"💬 Написать продавцу","Xabar yozing...":"Напишите сообщение...","Hozircha xabarlar yo'q":"Пока нет сообщений","Birinchi bo'lib yozing":"Напишите первым","Yangi xabar":"Новое сообщение","Xabar yuborilmadi. Internetni tekshiring":"Сообщение не отправлено. Проверьте интернет","Sotuvchi":"Продавец","Ulash":"Подключить","Chat serveri":"Сервер чата","Chat serveri ulandi ✓":"Сервер чата подключён ✓","Chat serveri o'chirildi":"Сервер чата отключён","Siz: ":"Вы: ","Haqiqiy chat uchun server ulanmagan. Hozir xabarlar faqat shu telefonda saqlanadi.":"Сервер для настоящего чата не подключён. Сейчас сообщения хранятся только на этом телефоне.","Katalog tez orada. Hozircha sotuvchiga yozing":"Каталог скоро появится. Пока напишите продавцу","Hali xabar yo'q.":"Сообщений пока нет.","Xush kelibsiz!":"Добро пожаловать!","Jami tovar":"Всего товаров","Bugungi savdo":"Продажи сегодня","Yangi buyurtma":"Новые заказы","Ombor holati":"Состояние склада","Bor":"В наличии","Kam qolgan":"Заканчивается","Tugagan":"Нет в наличии",
+const RU_DICT={"Qarzlar":"Долги","+ Qarz":"+ Долг","Hammasi yopilgan":"Все закрыты","Hozircha qarz yo'q":"Пока нет долгов","Ochiq qarz yo'q ✓":"Открытых долгов нет ✓","Eslatish":"Напомнить","To'ladi":"Оплатил","Yangi qarz":"Новый долг","Eslatma yuborish":"Отправить напоминание","Qancha to'ladi?":"Сколько оплатил?","Nusxa olish":"Копировать","Qo'ng'iroq":"Позвонить","Asosiy":"Основное","Narx va soni":"Цена и количество","Tovar rasmi":"Фото товара","Rasmli tovar tezroq sotiladi":"Товар с фото продаётся быстрее","Almashtirish":"Заменить","Shtrix-kod":"Штрих-код","Skanerlang":"Сканируйте","Mos mashinalar":"Подходит для машин","Vergul bilan ajrating":"Через запятую","Sotuv narxi":"Цена продажи","Tan narx":"Себестоимость","Soni":"Количество","dona":"шт","Har donadan foyda":"Прибыль с единицы","Ikkala narxni yozsangiz, foyda shu yerda chiqadi":"Введите обе цены, и здесь появится прибыль","Tovarni o'chirish":"Удалить товар","Aniqmi? Yana bir bosing":"Точно? Нажмите ещё раз","Avto ehtiyot qismlar: do'kon va xaridor":"Автозапчасти: магазин и покупатель","Mashina: Hammasi":"Машина: Все","O'zgartirish":"Изменить","Filtr":"Фильтр","tovar":"товаров","Tovar rasmi":"Фото товара","Mashinani tanlang":"Выберите машину","Hammasi":"Все","Tugagan":"Нет","Narxsiz":"Без цены","Sotuvlar":"Продажи","Tovarlarga mashina yozilsa, shu yerda chiqadi.":"Появится, когда у товаров указаны машины.","Statistika":"Статистика","Savdo va statistika":"Продажи и статистика","Baholar va sharhlar":"Оценки и отзывы","Umumiy ko'rsatkichlar":"Общие показатели","Do'kon":"Магазин","Do'kon ma'lumotlari":"Данные магазина","Manzil va aloqa":"Адрес и контакты","Ish jadvali":"График работы","Yetkazib berish":"Доставка","To'lov usullari":"Способы оплаты","Xodimlar (sotuvchilar)":"Сотрудники (продавцы)","Sozlamalar":"Настройки","Xavfsizlik va zaxira":"Безопасность и резерв","Parolni o'zgartirish":"Сменить пароль","Ma'lumotni saqlash (backup)":"Сохранить данные (backup)","Fayldan tiklash":"Восстановить из файла","Avtomat zaxiradan tiklash":"Восстановить из автокопии","Hammasini tozalash":"Очистить всё","Hisobdan chiqish":"Выйти из аккаунта","Mening":"Моё","Mening mashinalarim":"Мои машины","Manzillarim":"Мои адреса","Sevimli zapchastlar":"Избранные запчасти","Xarid tarixim":"История покупок","Mening ma'lumotlarim":"Мои данные","Do'kon haqida":"О магазине","Bor":"Есть","Yo'q":"Нет","Saralash":"Сортировка","Katak":"Плитка","Ro'yxat":"Список","Yangi qo'shilgan":"Новые","Arzon → qimmat":"Дешёвые → дорогие","Qimmat → arzon":"Дорогие → дешёвые","Ko'p qolgan":"Много осталось","Alifbo (A→Z)":"Алфавит (А→Я)","Xabarlar":"Сообщения","Sotuvchiga yozish":"Написать продавцу","💬 Sotuvchiga yozish":"💬 Написать продавцу","Xabar yozing...":"Напишите сообщение...","Hozircha xabarlar yo'q":"Пока нет сообщений","Birinchi bo'lib yozing":"Напишите первым","Yangi xabar":"Новое сообщение","Xabar yuborilmadi. Internetni tekshiring":"Сообщение не отправлено. Проверьте интернет","Sotuvchi":"Продавец","Ulash":"Подключить","Chat serveri":"Сервер чата","Chat serveri ulandi ✓":"Сервер чата подключён ✓","Chat serveri o'chirildi":"Сервер чата отключён","Siz: ":"Вы: ","Haqiqiy chat uchun server ulanmagan. Hozir xabarlar faqat shu telefonda saqlanadi.":"Сервер для настоящего чата не подключён. Сейчас сообщения хранятся только на этом телефоне.","Katalog tez orada. Hozircha sotuvchiga yozing":"Каталог скоро появится. Пока напишите продавцу","Hali xabar yo'q.":"Сообщений пока нет.","Xush kelibsiz!":"Добро пожаловать!","Jami tovar":"Всего товаров","Bugungi savdo":"Продажи сегодня","Yangi buyurtma":"Новые заказы","Ombor holati":"Состояние склада","Bor":"В наличии","Kam qolgan":"Заканчивается","Tugagan":"Нет в наличии",
 "Do'kon ma'lumotlari":"Данные магазина","Do'kon nomi":"Название магазина","Do'kon haqida":"О магазине",
 "Do'kon haqida (mijoz ko'radi)":"О магазине (видит клиент)","Do'kon joylashuvi (xaritada belgilang)":"Локация магазина (отметьте на карте)",
 "Ish vaqti":"Время работы","Ish jadvali":"График работы","🕐 Ish jadvali":"🕐 График работы",
@@ -4316,18 +4334,61 @@ function saveExpense(){
   save('zp_expenses',EXPENSES);closeModal();renderReport();toast('Xarajat qo\'shildi ✓');
 }
 function delExpense(eid){EXPENSES=EXPENSES.filter(x=>x.id!==eid);save('zp_expenses',EXPENSES);renderReport();toast('O\'chirildi');}
+function debtDays(d){const a=new Date(d.date+'T00:00:00'),b=new Date(today()+'T00:00:00');return Math.max(0,Math.round((b-a)/864e5));}
 function debtsHtml(){
-  const unpaid=DEBTS.filter(d=>!d.paid);
-  const totalDebt=unpaid.reduce((a,d)=>a+d.amount,0);
-  if(!DEBTS.length)return '';
-  return `<div class="prof-section" ${unpaid.length?'style="border-color:var(--amber-dim);"':''}>
-    <h4>📋 ${t('debts')}${unpaid.length?' ('+money(totalDebt)+')':''}</h4>
-    ${unpaid.length?unpaid.map(d=>`<div class="prof-row"><span class="pk">${d.name}${d.phone?' · '+d.phone:''}<br><span style="font-size:10px;color:var(--smoke);">${d.date}</span></span><span class="pv" style="color:var(--red)">${money(d.amount)} <button class="mini-btn" style="padding:4px 8px;font-size:10px;margin-left:4px;" onclick="payDebt('${d.id}')">To'ladi</button></span></div>`).join(''):'<div style="font-size:12px;color:var(--green);padding:6px 0;">✓ Qarzlar yo\'q</div>'}
-  </div>`;
+  const unpaid=DEBTS.filter(d=>!d.paid).sort((a,b)=>debtDays(b)-debtDays(a));
+  const totalDebt=unpaid.reduce((a,d)=>a+(d.amount-(d.paidPart||0)),0);
+  const head=`<div class="db-head"><div><h4>Qarzlar</h4><span>${unpaid.length?unpaid.length+' kishi · '+money(totalDebt):'Hammasi yopilgan'}</span></div><button class="db-add" onclick="openDebtForm()">+ Qarz</button></div>`;
+  if(!DEBTS.length)return '<div class="prof-section db-wrap">'+head+'<div class="db-empty">Hozircha qarz yo\'q</div></div>';
+  return '<div class="prof-section db-wrap">'+head+(unpaid.length?unpaid.map(d=>{const dd=debtDays(d),left=d.amount-(d.paidPart||0),cls=dd>=30?'late':dd>=7?'warn':'';
+    return `<div class="db-row ${cls}"><div class="db-m"><b>${chEsc(d.name)}</b><small>${d.phone?chEsc(d.phone)+' · ':''}${d.date} · <span class="db-d">${dd?dd+' kun':'bugun'}</span></small>${d.paidPart?'<small>To\'langan: '+money(d.paidPart)+'</small>':''}</div>
+      <div class="db-r"><div class="db-amt">${money(left)}</div><div class="db-b"><button onclick="remindDebt('${d.id}')">Eslatish</button><button class="ok" onclick="openPayDebt('${d.id}')">To'ladi</button></div></div></div>`;}).join(''):'<div class="db-empty">Ochiq qarz yo\'q ✓</div>')+'</div>';
 }
-function payDebt(did){
-  const d=DEBTS.find(x=>x.id===did);d.paid=true;d.paidDate=today();save('zp_debts',DEBTS);renderReport();toast('Qarz yopildi ✓ '+d.name);
+function openDebtForm(){
+  document.getElementById('modalBox').innerHTML=`<h3>Yangi qarz</h3>
+    <div class="field"><label>Ism</label><input id="db_n" placeholder="masalan: Akmal aka"></div>
+    <div class="field"><label>Telefon</label><input id="db_p" type="tel" inputmode="tel" placeholder="+998 90 123 45 67"></div>
+    <div class="field"><label>Summa (so'm)</label><input id="db_a" type="number" inputmode="numeric" placeholder="150000"></div>
+    <div class="field"><label>Izoh</label><input id="db_note" placeholder="masalan: tormoz kolodka"></div>
+    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Bekor</button><button class="btn-save" onclick="saveDebtForm()">Saqlash</button></div>`;
+  openModal();
 }
+function saveDebtForm(){
+  const n=val('db_n').trim(),a=+val('db_a')||0;if(!n||a<=0){toast('Ism va summani yozing');return;}
+  DEBTS.unshift({id:id(),name:n,phone:val('db_p').trim(),amount:a,date:today(),note:val('db_note').trim(),paid:false});
+  save('zp_debts',DEBTS);closeModal();renderReport();toast('Qarz yozildi');
+}
+function openPayDebt(did){
+  const d=DEBTS.find(x=>x.id===did);if(!d)return;const left=d.amount-(d.paidPart||0);
+  document.getElementById('modalBox').innerHTML=`<h3>${chEsc(d.name)}: to'lov</h3>
+    <div class="db-left">Qolgan qarz: <b>${money(left)}</b></div>
+    <div class="field"><label>Qancha to'ladi?</label><input id="db_pay" type="number" inputmode="numeric" value="${left}"></div>
+    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Bekor</button><button class="btn-save" onclick="payDebtAmt('${did}')">Saqlash</button></div>`;
+  openModal();
+}
+function payDebtAmt(did){
+  const d=DEBTS.find(x=>x.id===did);if(!d)return;const left=d.amount-(d.paidPart||0);let v=+val('db_pay')||0;
+  if(v<=0){toast('Summani yozing');return;}if(v>left)v=left;
+  d.paidPart=(d.paidPart||0)+v;(d.pays=d.pays||[]).push({d:today(),a:v});
+  if(d.paidPart>=d.amount){d.paid=true;d.paidDate=today();}
+  save('zp_debts',DEBTS);closeModal();renderReport();toast(d.paid?'Qarz to\'liq yopildi ✓':'To\'lov yozildi, qoldi: '+money(d.amount-d.paidPart));
+}
+function remindDebt(did){
+  const d=DEBTS.find(x=>x.id===did);if(!d)return;const left=d.amount-(d.paidPart||0);
+  const txt='Assalomu alaykum, '+d.name+'! '+(SHOP.name?SHOP.name+' do\'konidan ':'Do\'konimizdan ')+d.date+' kungi '+left.toLocaleString('ru-RU')+' so\'m qarzingizni eslatib qo\'yamiz. Rahmat!'+(SHOP.phone?' Tel: '+SHOP.phone:'');
+  const ph=(d.phone||'').replace(/[^\d+]/g,''),wa=ph.replace(/\D/g,'');
+  document.getElementById('modalBox').innerHTML=`<h3>Eslatma yuborish</h3><div class="db-msg">${chEsc(txt)}</div>
+    <div class="db-ch">
+      ${ph?'<a class="db-c" href="sms:'+ph+'?&body='+encodeURIComponent(txt)+'">SMS</a>':''}
+      <a class="db-c" target="_blank" href="https://t.me/share/url?url=%20&text=${encodeURIComponent(txt)}">Telegram</a>
+      ${wa?'<a class="db-c" target="_blank" href="https://wa.me/'+wa+'?text='+encodeURIComponent(txt)+'">WhatsApp</a>':''}
+      ${ph?'<a class="db-c" href="tel:'+ph+'">Qo\'ng\'iroq</a>':''}
+      <button class="db-c" onclick="navigator.clipboard&&navigator.clipboard.writeText(${JSON.stringify(txt).replace(/"/g,'&quot;')}).then(()=>toast('Nusxalandi'))">Nusxa olish</button>
+    </div>
+    <button class="prof-btn" style="margin-top:12px" onclick="closeModal()">Yopish</button>`;
+  openModal();
+}
+function payDebt(did){openPayDebt(did);}
 /* --- Hisobotni chiqarish (CSV) --- */
 function exportReport(){
   let csv='Sana,Vaqt,Tovarlar,Tushum,TanNarx,Foyda\n';
