@@ -5391,6 +5391,7 @@ function init(){
     if(window.__FB_EMU){try{F.connectAuthEmulator(C.auth,window.__FB_EMU.auth,{disableWarnings:true});}catch(e){} if(window.__FB_EMU.fs){try{F.connectFirestoreEmulator(C.db,'127.0.0.1',window.__FB_EMU.fs);}catch(e){}}}
     C.ok=true;
     F.onAuthStateChanged(C.auth,function(u){
+      C.authReady=true;
       if(u&&u.isAnonymous){C.anonUid=u.uid;C.user=null;C.uid=null;return;} // haridor (faqat chat uchun)
       C.user=u;C.uid=u?u.uid:null;
       if(u&&typeof session!=='undefined'&&session&&session.role==='shop'&&session.uid===u.uid)startSync();
@@ -5893,8 +5894,11 @@ chMsgs=function(tid){
 chThreads=function(role){
   var go=function(field,val){return F.getDocs(F.query(F.collection(C.db,'threads'),F.where(field,'==',val),F.limit(200)))
     .then(function(qs){return qs.docs.map(function(d){var o=d.data();o.tid=d.id;return o;}).sort(function(a,b){return (b.t||0)-(a.t||0);});})
-    .catch(function(){return [];});};
-  if(role==='shop')return C.uid?go('shopId',C.uid):Promise.resolve([]);
+    .catch(function(e){var c=(e&&(e.code||e.message))||'?';if(!C._chErrShown){C._chErrShown=1;toast('Chat ro\'yxati xatosi: '+c);}console.error(e);return [];});};
+  if(role==='shop'){
+    if(!C.uid){if(!C._reauthShown&&C.authReady){C._reauthShown=1;toast('Chat uchun do\'kon hisobiga qayta kiring (Profil → Chiqish → Kirish)');}return Promise.resolve([]);}
+    return go('shopId',C.uid);
+  }
   var used=false;try{used=!!localStorage.getItem('zp_chat_used');}catch(e){}
   if(!used&&!C.anonUid)return Promise.resolve([]);
   return custAuth().then(function(u){return go('custUid',u.uid);}).catch(function(){return [];});
