@@ -1231,8 +1231,10 @@ html:not([data-theme="light"]) .pf-profit.bad{background:rgba(255,123,123,.14);}
 /* iPhone: ekran tagidagi kulrang chiziq o'rniga oq */
 html{background:var(--steel)!important;}
 body{min-height:100%;}
-.nav{bottom:-40px!important;padding-bottom:calc(40px + env(safe-area-inset-bottom))!important;}
-.modal-bg{bottom:-40px!important;padding-bottom:40px!important;}
+.nav{bottom:0!important;padding-bottom:env(safe-area-inset-bottom)!important;box-shadow:0 120px 0 0 var(--steel)!important;}
+.modal-bg{bottom:0!important;padding-bottom:0!important;}
+.modal{box-shadow:0 120px 0 0 var(--steel)!important;}
+html[data-theme="light"] .modal{box-shadow:0 120px 0 0 #f4f6f9!important;}
 .adm-err{padding:12px 14px;border-radius:12px;background:#fde5e6;color:#c0262d;font-size:13px;margin-bottom:12px;}
 
 /* ===== QARZLAR ===== */
@@ -1267,8 +1269,6 @@ html:not([data-theme="light"]) .v-box{background:rgba(10,102,229,.12);}
 @keyframes vfill{0%{box-shadow:0 0 0 3px rgba(16,163,106,.6)}100%{box-shadow:0 0 0 0 rgba(16,163,106,0)}}
 html[data-theme="light"] .toast,.toast{background:#10202f!important;color:#fff!important;}
 .v-row textarea:focus{outline:none;box-shadow:0 0 0 2px var(--amber);}
-.modal-bg.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:var(--steel);pointer-events:none;}
-html[data-theme="light"] .modal-bg.on::after{background:#fff;}
 .v-hint{display:none;gap:6px;padding:10px 12px;border-radius:10px;background:#fff7d6;color:#5c4a10;font-size:13px;line-height:1.45;}
 /* Telegram */
 .cp-tg{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 14px;border:none;border-radius:16px;background:var(--steel);box-shadow:var(--gl-sh);color:var(--chrome);font:inherit;text-align:left;cursor:pointer;transition:transform .2s var(--spring);}
@@ -4993,7 +4993,7 @@ function renderStores(){
     rating:shopAvgRating(),reviews:(REVIEWS.shop||[]).length,addr:SHOP.addr||'',
     emoji:'🏪',color:'#3dd9a0',parts:[],real:true};
   if(chatCfg()&&!_rsBusy&&Date.now()-_rsT>20000){_rsBusy=true;fetchRemoteShops().then(function(){_rsT=Date.now();_rsBusy=false;renderStores();});}
-  let stores=[myStore,...REMOTE_SHOPS,...DEMO_STORES];
+  let stores=[...(DB.some(p=>p.price>0)?[myStore]:[]),...REMOTE_SHOPS,...DEMO_STORES];
   if(ql){
     stores=stores.filter(s=>s.name.toLowerCase().includes(ql)||s.cat.toLowerCase().includes(ql)||
       (s.parts||[]).some(p=>p.toLowerCase().includes(ql)));
@@ -5429,7 +5429,7 @@ fetchRemoteShops=async function(){
       list.push({id:d.id,name:o.name,cat:o.cat||'Zapchast do\'koni',rating:0,reviews:0,addr:o.addr||'',phone:o.phone||'',telegram:o.telegram||'',instagram:o.instagram||'',logo:o.logo||'',emoji:'🏪',color:'#0a66e5',parts:[],items:[],cnt:o.partsCount||0,remote:true,cloud:true,top:o.topUntil&&o.topUntil>Date.now()});});
     list.sort(function(a,b){return (b.top?1:0)-(a.top?1:0)||b.cnt-a.cnt;});
     REMOTE_SHOPS=list;
-    if(list.length&&DEMO_STORES.length)DEMO_STORES.length=0;
+    if(DEMO_STORES.length)DEMO_STORES.length=0; // namuna do'konlar endi kerak emas
   }catch(e){console.warn('shops',e);}
 };
 var _openStore=openStore;
@@ -5644,6 +5644,7 @@ window.admSaveSet=function(){
 
 /* ---------- start ---------- */
 if(init()){
+  try{if(DEMO_STORES.length)DEMO_STORES.length=0;}catch(e){}
   buildShopForm();
   // eski sessiya (bulutsiz) bo'lsa: do'kon egasini bir marta qayta kirishga yuboramiz
   if(typeof session!=='undefined'&&session&&session.role==='shop'&&!session.uid){
