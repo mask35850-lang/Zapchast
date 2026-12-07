@@ -5161,6 +5161,7 @@ function openStore(id){
       ${socialPill(SHOP,true)}
       ${SHOP.addr?'<div class="sp-addr" onclick="openMap()">📍 '+SHOP.addr+' <span style="color:var(--violet);">xaritada →</span></div>':''}
       ${SHOP.about?'<div class="sp-about">'+SHOP.about+'</div>':''}
+      ${localStorage.getItem('zp_cloud_uid')?`<button class="sp-review-btn" style="background:var(--g-primary);color:#06231a;border:none;margin-bottom:8px;" onclick="openChat('${localStorage.getItem('zp_cloud_uid')}')">💬 Sotuvchiga yozish</button>`:''}
       <button class="sp-review-btn" onclick="openShopReviews()">⭐ Do'konni baholash</button>
     </div>`;
     renderCustCatalog();
@@ -5782,6 +5783,7 @@ function custAuth(){
 function tdoc(tid){return F.doc(C.db,'threads',tid);}
 window.openChat=function(storeId){
   var st=(typeof DEMO_STORES!=='undefined'?DEMO_STORES:[]).find(function(x){return x.id===storeId;})||REMOTE_SHOPS.find(function(x){return x.id===storeId;});
+  if(!st&&storeId&&storeId===localStorage.getItem('zp_cloud_uid'))st={id:storeId,name:(SHOP&&SHOP.name)||'Do\'kon',addr:(SHOP&&SHOP.addr)||''};
   if(!st||!session||session.role!=='cust')return;
   custAuth().then(function(u){
     try{localStorage.setItem('zp_chat_used','1');}catch(e){}
