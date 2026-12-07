@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signed() { return request.auth != null; }
+    function isAdmin() { return signed() && (request.auth.token.email == '998999980585@zapchast.app' || exists(/databases/$(db)/documents/admins/$(request.auth.uid))); }
+    function owner(sid) { return signed() && request.auth.uid == sid; }
+    function party(d) { return signed() && (request.auth.uid == d.shopId || request.auth.uid == d.custUid); }
+    match /users/{uid} { allow read: if owner(uid) || isAdmin(); allow create, update: if owner(uid); }
+    match /shops/{sid} {
+      allow read: if true;
+      allow create: if (owner(sid) && !request.resource.data.keys().hasAny(['status', 'topUntil'])) || isAdmin();
+      allow update: if (owner(sid) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['status', 'topUntil'])) || isAdmin();
+      allow delete: if isAdmin();
+      match /parts/{pid} { allow read: if true; allow write: if owner(sid); }
+      match /rows/{rid} {
+        allow read, write: if owner(sid);
+        allow create: if rid.matches('orders~.*') && request.resource.data.k == 'orders' && request.resource.data.v.status == 'new' && request.resource.data.v.shopId == sid;
+        allow get: if rid.matches('orders~.*');
+      }
+    }
+    match /threads/{tid} {
+      allow get: if resource == null || party(resource.data);
+      allow list: if party(resource.data);
+      allow create: if signed() && request.resource.data.custUid == request.auth.uid && tid == request.resource.data.shopId + '__' + request.auth.uid;
+      allow update: if party(resource.data) && request.resource.data.shopId == resource.data.shopId && request.resource.data.custUid == resource.data.custUid;
+      match /messages/{mid} {
+        allow read: if party(get(/databases/$(db)/documents/threads/$(tid)).data);
+        allow create: if party(get(/databases/$(db)/documents/threads/$(tid)).data) && request.resource.data.from in ['shop', 'cust'] && request.resource.data.text is string && request.resource.data.text.size() <= 2000;
+      }
+    }
+    match /topRequests/{rid} {
+      allow create: if signed() && request.resource.data.shopId == request.auth.uid && request.resource.data.status == 'pending';
+      allow read: if signed() && (resource.data.shopId == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+    match /settings/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /admins/{uid} { allow read: if owner(uid); }
+  }
+}
