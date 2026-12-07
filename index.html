@@ -5263,7 +5263,7 @@ function setNavText(btn,txt){
 /* ============ INIT ============ */
 if(session){enterApp();}
 </script>
-<script src="fb.js"></script>
+<script src="fb.js?v=52"></script>
 <script id="cloud-js">
 /* ===================== BULUT (Firebase): kirish + sinxronlash ===================== */
 (function(){
@@ -5786,7 +5786,7 @@ window.openChat=function(storeId){
   custAuth().then(function(u){
     try{localStorage.setItem('zp_chat_used','1');}catch(e){}
     showChat({tid:st.id+'__'+u.uid,shopId:st.id,shopName:st.name,custUid:u.uid,custPhone:String(session.phone||''),custName:session.name||'Mijoz',addr:st.addr||''},'cust');
-  }).catch(function(e){console.error(e);toast('Chat hozircha ishlamayapti. Keyinroq urinib ko\'ring');});
+  }).catch(function(e){console.error(e);var c=(e&&(e.code||e.message))||'?';toast(!F.signInAnonymously?'Ilovani yopib qayta oching (yangilanish)':'Chat xatosi: '+c);});
 };
 chSend=function(th,from,text){
   var t=Date.now();
