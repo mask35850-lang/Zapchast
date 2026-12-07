@@ -3206,7 +3206,7 @@ function toggleView(){
 
 /* ============ CHAT (sotuvchi <-> haridor) ============ */
 const CHAT_CFG={projectId:'zapchast-81dfc',apiKey:'AIzaSyAqS5EDh4ZZ4N0v3b3p_MvLuteuHyhDLIc'}; // Firebase qiymatlari shu yerga yoki Chat serveri oynasiga yoziladi
-function L(x){return (SHOP&&SHOP.lang==='ru'&&typeof RU_DICT!=='undefined'&&RU_DICT[x])||x;}
+function tL(x){return (SHOP&&SHOP.lang==='ru'&&typeof RU_DICT!=='undefined'&&RU_DICT[x])||x;}
 function chatCfg(){const c=load('zp_chatcfg',null);const p=(c&&c.projectId)||CHAT_CFG.projectId,k=(c&&c.apiKey)||CHAT_CFG.apiKey;return p&&k?{p:p,k:k}:null;}
 function chEsc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function myShopId(){if(!SHOP.id){SHOP.id='s'+Date.now().toString(36)+id().toLowerCase();save('zp_shop',SHOP);}return SHOP.id;}
@@ -3273,9 +3273,9 @@ function showChat(th,role){
   _chat={th:th,role:role,n:-1,busy:false};
   const other=role==='shop'?(th.custName||th.custPhone):th.shopName;
   const ov=document.getElementById('chatView');
-  ov.innerHTML='<div class="ch-head"><button class="ch-back" onclick="closeChat()">←</button><div class="ch-ava">'+chEsc((other||'?').trim().charAt(0).toUpperCase())+'</div><div class="ch-tt"><b>'+chEsc(other)+'</b><span>'+(role==='shop'?chEsc(th.custPhone):L('Sotuvchi'))+'</span></div></div>'
+  ov.innerHTML='<div class="ch-head"><button class="ch-back" onclick="closeChat()">←</button><div class="ch-ava">'+chEsc((other||'?').trim().charAt(0).toUpperCase())+'</div><div class="ch-tt"><b>'+chEsc(other)+'</b><span>'+(role==='shop'?chEsc(th.custPhone):tL('Sotuvchi'))+'</span></div></div>'
    +'<div class="ch-body" id="chBody"></div>'
-   +'<div class="ch-in"><textarea id="chInput" rows="1" placeholder="'+chEsc(L('Xabar yozing...'))+'" onkeydown="if(event.key===\'Enter\'&&!event.shiftKey){event.preventDefault();sendChat();}"></textarea><button class="ch-send" id="chSendBtn" onclick="sendChat()" aria-label="Yuborish"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l14-7-5 15-3-6-6-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>';
+   +'<div class="ch-in"><textarea id="chInput" rows="1" placeholder="'+chEsc(tL('Xabar yozing...'))+'" onkeydown="if(event.key===\'Enter\'&&!event.shiftKey){event.preventDefault();sendChat();}"></textarea><button class="ch-send" id="chSendBtn" onclick="sendChat()" aria-label="Yuborish"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l14-7-5 15-3-6-6-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>';
   ov.classList.add('on');
   loadChat();clearInterval(_chatTimer);_chatTimer=setInterval(loadChat,3000);
   setTimeout(function(){const i=document.getElementById('chInput');if(i)i.focus();},150);
@@ -3287,7 +3287,7 @@ async function loadChat(){
     if(!_chat||ms.length===_chat.n)return;
     _chat.n=ms.length;
     const b=document.getElementById('chBody');if(!b)return;
-    b.innerHTML=ms.length?ms.map(function(m){return '<div class="bub '+(m.from===_chat.role?'me':'th')+'">'+chEsc(m.text)+'<time>'+chTime(m.t)+'</time></div>';}).join(''):'<div class="ch-empty">'+chEsc(L('Hozircha xabarlar yo\'q'))+'<br>'+chEsc(L('Birinchi bo\'lib yozing'))+'</div>';
+    b.innerHTML=ms.length?ms.map(function(m){return '<div class="bub '+(m.from===_chat.role?'me':'th')+'">'+chEsc(m.text)+'<time>'+chTime(m.t)+'</time></div>';}).join(''):'<div class="ch-empty">'+chEsc(tL('Hozircha xabarlar yo\'q'))+'<br>'+chEsc(tL('Birinchi bo\'lib yozing'))+'</div>';
     b.scrollTop=b.scrollHeight;
     if(ms.length)chMarkSeen(_chat.th.tid,ms[ms.length-1].t);
   }catch(e){}
@@ -3303,7 +3303,7 @@ async function sendChat(){
     if(role==='cust'&&th.shopId.indexOf('demo')===0){
       setTimeout(async function(){try{await chSend(th,'shop',chBot(text,th));if(_chat&&_chat.th.tid===th.tid)loadChat();}catch(e){}},1400);
     }
-  }catch(e){toast(L('Xabar yuborilmadi. Internetni tekshiring'));}
+  }catch(e){toast(tL('Xabar yuborilmadi. Internetni tekshiring'));}
   if(_chat){_chat.busy=false;btn.disabled=false;inp.focus();}
 }
 function closeChat(){clearInterval(_chatTimer);_chat=null;document.getElementById('chatView').classList.remove('on');chatTick(true);}
@@ -3312,12 +3312,12 @@ async function openInbox(){
   if(!session)return;
   const role=session.role==='shop'?'shop':'cust';
   const ov=document.getElementById('chatInbox');
-  ov.innerHTML='<div class="ch-head"><button class="ch-back" onclick="closeInboxView()">←</button><div class="ch-tt"><b>'+chEsc(L('Xabarlar'))+'</b></div>'+(role==='shop'?'<button class="ch-back" onclick="openChatCfg()" title="Chat serveri">⚙</button>':'')+'</div><div class="ib-list" id="ibList"></div>';
+  ov.innerHTML='<div class="ch-head"><button class="ch-back" onclick="closeInboxView()">←</button><div class="ch-tt"><b>'+chEsc(tL('Xabarlar'))+'</b></div>'+(role==='shop'?'<button class="ch-back" onclick="openChatCfg()" title="Chat serveri">⚙</button>':'')+'</div><div class="ib-list" id="ibList"></div>';
   ov.classList.add('on');ruTranslate(ov);
   const list=document.getElementById('ibList');
   let ths=[];try{ths=await chThreads(role);}catch(e){}
   let html='';
-  if(role==='shop'&&!chatCfg())html+='<div class="ib-hint">'+chEsc(L('Haqiqiy chat uchun server ulanmagan. Hozir xabarlar faqat shu telefonda saqlanadi.'))+' <b style="color:var(--amber);cursor:pointer;" onclick="openChatCfg()">⚙ '+chEsc(L('Ulash'))+'</b></div>';
+  if(role==='shop'&&!chatCfg())html+='<div class="ib-hint">'+chEsc(tL('Haqiqiy chat uchun server ulanmagan. Hozir xabarlar faqat shu telefonda saqlanadi.'))+' <b style="color:var(--amber);cursor:pointer;" onclick="openChatCfg()">⚙ '+chEsc(tL('Ulash'))+'</b></div>';
   if(!ths.length)html+=emptyBox('💬',role==='shop'?'Hali xabar yo\'q.<br>Haridorlar yozganda shu yerda ko\'rinadi.':'Hali xabar yo\'q.<br>Do\'kon sahifasidan "Sotuvchiga yozish" ni bosing.');
   else html+=ths.map(function(th){
     const un=chUnread(th,role);const nm=role==='shop'?(th.custName||th.custPhone):th.shopName;
@@ -3337,7 +3337,7 @@ async function chatTick(force){
     const ths=await chThreads(role);
     const n=ths.filter(function(th){return chUnread(th,role);}).length;
     const dot=document.getElementById('chatDot');if(dot)dot.classList.toggle('on',n>0);
-    if(n>_chatLastUn&&!force&&!_chat)toast('💬 '+L('Yangi xabar'));
+    if(n>_chatLastUn&&!force&&!_chat)toast('💬 '+tL('Yangi xabar'));
     _chatLastUn=n;
   }catch(e){}
 }
