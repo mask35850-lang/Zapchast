@@ -1403,6 +1403,8 @@ background-size:240px 240px;animation:lgDrift 60s linear infinite;}
 .login-screen>*{position:relative;z-index:1;}
 @keyframes lgDrift{from{transform:translate(0,0)}to{transform:translate(240px,240px)}}
 
+#chatInbox .ch-back[title="Chat serveri"]{display:none!important;}
+
 </style>
 </head>
 <body>
@@ -5300,6 +5302,7 @@ function init(){
     if(window.__FB_EMU){try{F.connectAuthEmulator(C.auth,window.__FB_EMU.auth,{disableWarnings:true});}catch(e){} if(window.__FB_EMU.fs){try{F.connectFirestoreEmulator(C.db,'127.0.0.1',window.__FB_EMU.fs);}catch(e){}}}
     C.ok=true;
     F.onAuthStateChanged(C.auth,function(u){
+      if(u&&u.isAnonymous){C.anonUid=u.uid;C.user=null;C.uid=null;return;} // haridor (faqat chat uchun)
       C.user=u;C.uid=u?u.uid:null;
       if(u&&typeof session!=='undefined'&&session&&session.role==='shop'&&session.uid===u.uid)startSync();
     });
@@ -5764,6 +5767,49 @@ window.cloudUpgrade=function(){
   _logoutNoClear();
 };
 function _logoutNoClear(){save('zp_session',null);session=null;document.getElementById('app').style.display='none';document.getElementById('loginScreen').classList.remove('hide');showLogin('shop');cloudMode('reg');}
+})();
+
+/* ===== XAVFSIZ CHAT: har bir yozishmani faqat o'sha do'kon va o'sha haridor ko'radi ===== */
+(function(){
+var C=window.CLOUD,F=window.FB;
+if(!C||!C.ok)return;
+C.anonP=null;
+function custAuth(){
+  var cu=C.auth.currentUser;if(cu)return Promise.resolve(cu);
+  if(!C.anonP)C.anonP=F.signInAnonymously(C.auth).then(function(r){return r.user;}).catch(function(e){C.anonP=null;throw e;});
+  return C.anonP;
+}
+function tdoc(tid){return F.doc(C.db,'threads',tid);}
+window.openChat=function(storeId){
+  var st=(typeof DEMO_STORES!=='undefined'?DEMO_STORES:[]).find(function(x){return x.id===storeId;})||REMOTE_SHOPS.find(function(x){return x.id===storeId;});
+  if(!st||!session||session.role!=='cust')return;
+  custAuth().then(function(u){
+    try{localStorage.setItem('zp_chat_used','1');}catch(e){}
+    showChat({tid:st.id+'__'+u.uid,shopId:st.id,shopName:st.name,custUid:u.uid,custPhone:String(session.phone||''),custName:session.name||'Mijoz',addr:st.addr||''},'cust');
+  }).catch(function(e){console.error(e);toast('Chat hozircha ishlamayapti. Keyinroq urinib ko\'ring');});
+};
+chSend=function(th,from,text){
+  var t=Date.now();
+  var head={shopId:th.shopId,shopName:th.shopName||'',custUid:th.custUid,custPhone:String(th.custPhone||''),custName:th.custName||'',last:String(text).slice(0,80),lastFrom:from,t:t};
+  return F.setDoc(tdoc(th.tid),head,{merge:true}).then(function(){
+    return F.setDoc(F.doc(F.collection(C.db,'threads',th.tid,'messages')),{from:from,text:String(text).slice(0,2000),t:t});
+  });
+};
+chMsgs=function(tid){
+  return F.getDocs(F.query(F.collection(C.db,'threads',tid,'messages'),F.orderBy('t'),F.limit(300)))
+    .then(function(qs){return qs.docs.map(function(d){var o=d.data();o._id=d.id;return o;});})
+    .catch(function(){return [];});
+};
+chThreads=function(role){
+  var go=function(field,val){return F.getDocs(F.query(F.collection(C.db,'threads'),F.where(field,'==',val),F.limit(200)))
+    .then(function(qs){return qs.docs.map(function(d){var o=d.data();o.tid=d.id;return o;}).sort(function(a,b){return (b.t||0)-(a.t||0);});})
+    .catch(function(){return [];});};
+  if(role==='shop')return C.uid?go('shopId',C.uid):Promise.resolve([]);
+  var used=false;try{used=!!localStorage.getItem('zp_chat_used');}catch(e){}
+  if(!used&&!C.anonUid)return Promise.resolve([]);
+  return custAuth().then(function(u){return go('custUid',u.uid);}).catch(function(){return [];});
+};
+publishShop=function(){return Promise.resolve();};
 })();
 
 </script>
