@@ -1404,6 +1404,18 @@ background-size:240px 240px;animation:lgDrift 60s linear infinite;}
 @keyframes lgDrift{from{transform:translate(0,0)}to{transform:translate(240px,240px)}}
 
 #chatInbox .ch-back[title="Chat serveri"]{display:none!important;}
+/* chat: o'qilmagan soni va xabar bildirishnomasi */
+.chat-btn i{display:none!important;}
+.chat-btn i.on{display:flex!important;align-items:center;justify-content:center;top:-5px!important;right:-5px!important;min-width:20px;height:20px!important;width:auto!important;padding:0 5px;border-radius:10px!important;background:#e5333a!important;border:2px solid #fff!important;color:#fff;font:800 11px/1 -apple-system,system-ui,sans-serif;font-style:normal;box-shadow:0 3px 8px rgba(229,51,58,.4);}
+.chat-btn i.pop{animation:cbPop .5s var(--spring);}
+@keyframes cbPop{0%{transform:scale(.3)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.ch-ntf{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:2147480000;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 14px 36px rgba(16,32,47,.22);transform:translateY(-140%);transition:transform .45s var(--spring);cursor:pointer;}
+.ch-ntf.on{transform:none;}
+.ch-ntf .ch-ava{flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:var(--amber);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;}
+.ch-ntf .cn-m{flex:1;min-width:0;display:flex;flex-direction:column;}
+.ch-ntf .cn-m b{font-size:15px;color:#10202f;}
+.ch-ntf .cn-m span{font-size:13.5px;color:#5b6b7c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ch-ntf .cn-x{font-size:13px;font-weight:800;color:var(--amber);padding:6px 10px;border-radius:10px;background:#e8f0fe;}
 
 </style>
 </head>
@@ -2174,6 +2186,7 @@ function daysSinceBackup(){
   return Math.floor((Date.now()-last)/86400000);
 }
 function backupReminder(){
+  if(session&&session.uid)return; // serverda saqlanadi — eslatma kerak emas
   if(session&&session.role==='shop'&&DB.length>0){
     const d=daysSinceBackup();
     // hech qachon backup qilinmagan yoki 7 kundan oshgan
@@ -3336,13 +3349,37 @@ async function chatTick(force){
   try{
     const ths=await chThreads(role);
     const n=ths.filter(function(th){return chUnread(th,role);}).length;
-    const dot=document.getElementById('chatDot');if(dot)dot.classList.toggle('on',n>0);
-    if(n>_chatLastUn&&!force&&!_chat)toast('💬 '+tL('Yangi xabar'));
+    chBadge(n);
+    if(_chatNtf===null){_chatNtf={};ths.forEach(function(th){_chatNtf[th.tid]=th.t||0;});}
+    else ths.forEach(function(th){
+      if(chUnread(th,role)&&(th.t||0)>(_chatNtf[th.tid]||0)&&!(_chat&&_chat.th.tid===th.tid))chNotify(th,role);
+      _chatNtf[th.tid]=Math.max(_chatNtf[th.tid]||0,th.t||0);
+    });
     _chatLastUn=n;
   }catch(e){}
 }
-let _chatInit=false;
-function chatInit(){if(_chatInit)return;_chatInit=true;chatTick();setInterval(chatTick,8000);}
+let _chatInit=false,_chatNtf=null;
+function chatInit(){if(_chatInit)return;_chatInit=true;chatTick();setInterval(function(){chatTick();},5000);}
+function chBadge(n){
+  const dot=document.getElementById('chatDot');if(!dot)return;
+  const was=dot.textContent;dot.textContent=n>9?'9+':(n?String(n):'');dot.classList.toggle('on',n>0);
+  if(n>0&&was!==dot.textContent){dot.classList.remove('pop');void dot.offsetWidth;dot.classList.add('pop');}
+  try{if(navigator.setAppBadge){n?navigator.setAppBadge(n):navigator.clearAppBadge();}}catch(e){}
+}
+function chDing(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;window._chAc=window._chAc||new A();const c=window._chAc;if(c.state==='suspended')c.resume();
+  [[880,0],[1320,.12]].forEach(function(f){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f[0];o.connect(g);g.connect(c.destination);const t=c.currentTime+f[1];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.start(t);o.stop(t+.4);});}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate([60,40,60]);}catch(e){}}
+document.addEventListener('touchstart',function(){try{const A=window.AudioContext||window.webkitAudioContext;if(A&&!window._chAc){window._chAc=new A();}if(window._chAc&&window._chAc.state==='suspended')window._chAc.resume();}catch(e){}},{once:true,passive:true});
+function chNotify(th,role){
+  const nm=role==='shop'?(th.custName||th.custPhone||'Haridor'):(th.shopName||'Do\'kon');
+  let el=document.getElementById('chNtf');if(el)el.remove();
+  el=document.createElement('div');el.id='chNtf';el.className='ch-ntf';
+  el.innerHTML='<div class="ch-ava">'+chEsc((nm||'?').trim().charAt(0).toUpperCase())+'</div><div class="cn-m"><b>'+chEsc(nm)+'</b><span>'+chEsc(th.last||tL('Yangi xabar'))+'</span></div><div class="cn-x">'+tL('Ochish')+'</div>';
+  el.onclick=function(){el.remove();showChat(th,role);};
+  document.body.appendChild(el);requestAnimationFrame(function(){el.classList.add('on');});
+  chDing();
+  clearTimeout(window._chNtfT);window._chNtfT=setTimeout(function(){el.classList.remove('on');setTimeout(function(){el.remove();},400);},6000);
+}
 async function publishShop(){
   const c=chatCfg();if(!c||!SHOP.name)return;
   _chatPub=Date.now();
