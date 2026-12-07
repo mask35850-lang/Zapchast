@@ -807,7 +807,6 @@ button,a{-webkit-touch-callout:none;touch-action:manipulation;}
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"></noscript>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" async></script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" async></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" async></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap&subset=cyrillic,latin-ext" media="print" onload="this.media='all'">
 <style>button,input,select,textarea{font-family:inherit}h1,h2,h3,.brand h1,.mkt-hero-title,.rc-t{letter-spacing:-.01em}.brand h1{letter-spacing:2px}.part-meta b,.cart-line .nm small,.order-card .oid,.grid-body .g-art{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace!important;font-size:.92em}</style>
 <style id="premium">
@@ -1284,6 +1283,24 @@ html[data-theme="light"] .modal-bg.on::after{background:#fff;}
 .tg-ok{background:#e4f7ec;color:#138a52;font-weight:700;border-radius:12px;padding:10px 12px;margin-bottom:10px;text-align:center;}
 .tg-steps{margin:0 0 14px;padding-left:20px;font-size:14px;line-height:1.7;color:var(--chrome);}
 .tg-btn{display:flex!important;align-items:center;justify-content:center;text-decoration:none;background:#229ed9!important;color:#fff!important;margin-bottom:8px;}
+/* Excel */
+.xl-btn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:none;border-radius:12px;background:#e6f4ec;color:#127a46;font:inherit;font-weight:800;font-size:13px;cursor:pointer;transition:transform .2s var(--spring);}
+.xl-btn:active{transform:scale(.94);}
+.xl-hero{display:flex;gap:14px;align-items:center;background:#edf7f1;border-radius:16px;padding:14px;margin:4px 0 14px;}
+.xl-hero p{margin:0;font-size:14px;line-height:1.45;color:var(--chrome);}
+.xl-ic{flex:0 0 54px;height:54px;border-radius:16px;background:#1d8a4f;color:#fff;display:grid;place-items:center;animation:tgPop .6s var(--spring) both;}
+.xl-lbl{font-size:12px;font-weight:700;color:var(--smoke);margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em;}
+.xl-per{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
+.xl-per button{min-height:42px;border:none;border-radius:12px;background:var(--fld);color:var(--chrome);font:inherit;font-weight:700;font-size:13px;cursor:pointer;transition:all .2s var(--spring);}
+.xl-per button.on{background:var(--amber);color:#fff;box-shadow:0 6px 14px rgba(10,102,229,.25);}
+.xl-dates{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+.xl-dates label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--smoke);}
+.xl-dates input{min-height:44px;border:none;border-radius:12px;background:var(--fld);padding:0 10px;font:inherit;font-size:15px;color:var(--chrome);}
+.xl-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;}
+.xl-sum div{background:var(--steel);box-shadow:var(--gl-sh);border-radius:14px;padding:10px;text-align:center;}
+.xl-sum b{display:block;font-size:15px;color:var(--chrome);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.xl-sum span{font-size:11px;color:var(--smoke);}
+.xl-go{display:flex!important;align-items:center;justify-content:center;gap:8px;background:#1d8a4f!important;color:#fff!important;margin-bottom:8px;}
 
 </style>
 </head>
@@ -5645,6 +5662,238 @@ window.cloudUpgrade=function(){
 };
 function _logoutNoClear(){save('zp_session',null);session=null;document.getElementById('app').style.display='none';document.getElementById('loginScreen').classList.remove('hide');showLogin('shop');cloudMode('reg');}
 })();
+
+</script>
+<script id="xl-js">
+/* ===== EXCEL HISOBOT (bitta faylda hamma narsa) ===== */
+(function(){
+var XL=null,XLP=null;
+function loadXL(){
+  if(XL)return Promise.resolve(XL);
+  if(XLP)return XLP;
+  XLP=new Promise(function(res,rej){
+    var s=document.createElement('script');s.src='./xlsx.js?v=1';
+    s.onload=function(){XL=window.XLSX;res(XL);};
+    s.onerror=function(){XLP=null;if(window.XLSX){XL=window.XLSX;res(XL);}else rej(new Error('xlsx'));};
+    document.head.appendChild(s);
+  });
+  return XLP;
+}
+window.xlPreload=function(){loadXL().catch(function(){});};
+
+var PAY={naqd:'Naqd',karta:'Karta',payme:'Payme',click:'Click',qarz:'Qarzga'};
+var OST={new:'Yangi',prep:'Tayyorlanmoqda',ready:'Tayyor',done:'Berildi',cancel:'Bekor qilingan'};
+var XP={p:'month',from:'',to:''};
+
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function range(){
+  var n=new Date(),t=ymd(n);
+  if(XP.p==='today')return [t,t,'Bugun'];
+  if(XP.p==='week'){var w=new Date(n);w.setDate(n.getDate()-6);return [ymd(w),t,'Oxirgi 7 kun'];}
+  if(XP.p==='month'){return [ymd(new Date(n.getFullYear(),n.getMonth(),1)),t,'Shu oy'];}
+  if(XP.p==='prev'){var a=new Date(n.getFullYear(),n.getMonth()-1,1),b=new Date(n.getFullYear(),n.getMonth(),0);return [ymd(a),ymd(b),'O\'tgan oy'];}
+  if(XP.p==='custom'){var f=XP.from||'2000-01-01',to=XP.to||t;if(f>to){var x=f;f=to;to=x;}return [f,to,f+' — '+to];}
+  return ['0000-00-00','9999-99-99','Butun davr'];
+}
+function inR(d,r){d=String(d||'').slice(0,10);return d>=r[0]&&d<=r[1];}
+function dfmt(d){d=String(d||'');var m=d.match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+'.'+m[2]+'.'+m[1]:d;}
+
+/* ---- oyna ---- */
+window.exportReport=function(){
+  xlPreload();
+  var r=range();
+  var opts=[['today','Bugun'],['week','7 kun'],['month','Shu oy'],['prev','O\'tgan oy'],['all','Hammasi'],['custom','Sana bo\'yicha']];
+  var sales=SALES.filter(function(s){return inR(s.date,r);});
+  var rev=sales.reduce(function(a,s){return a+(s.total||0);},0);
+  document.getElementById('modalBox').innerHTML='<h3>Excel hisobot</h3>'+
+    '<div class="xl-hero"><div class="xl-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/><path d="M9 12l6 6M15 12l-6 6"/></svg></div>'+
+    '<p>Bitta faylda: umumiy hisobot, sotuvlar, ombor, zakazlar, qarzlar va xarajatlar. Buxgalterga yuborishga tayyor.</p></div>'+
+    '<div class="xl-lbl">Davr</div><div class="xl-per">'+opts.map(function(o){return '<button class="'+(XP.p===o[0]?'on':'')+'" onclick="xlPer(\''+o[0]+'\')">'+o[1]+'</button>';}).join('')+'</div>'+
+    (XP.p==='custom'?'<div class="xl-dates"><label>Dan<input type="date" id="xl_from" value="'+(XP.from||r[0])+'" onchange="XPset()"></label><label>Gacha<input type="date" id="xl_to" value="'+(XP.to||r[1])+'" onchange="XPset()"></label></div>':'')+
+    '<div class="xl-sum"><div><b>'+sales.length+'</b><span>sotuv</span></div><div><b>'+money(rev)+'</b><span>tushum</span></div><div><b>'+DB.length+'</b><span>tovar</span></div></div>'+
+    '<button class="big-btn xl-go" id="xlGo" onclick="xlMake()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Excel faylni olish</button>'+
+    '<button class="btn-cancel" onclick="closeModal()">Yopish</button>';
+  openModal();
+};
+window.xlPer=function(p){XP.p=p;if(p==='custom'&&!XP.from){var n=new Date();XP.from=ymd(new Date(n.getFullYear(),n.getMonth(),1));XP.to=ymd(n);}exportReport();};
+window.XPset=function(){var f=document.getElementById('xl_from'),t=document.getElementById('xl_to');XP.from=f?f.value:'';XP.to=t?t.value:'';var y=document.querySelector('#modalBox .xl-sum');if(y){var r=range();var s=SALES.filter(function(x){return inR(x.date,r);});y.children[0].firstChild.textContent=s.length;y.children[1].firstChild.textContent=money(s.reduce(function(a,x){return a+(x.total||0);},0));}};
+
+/* ---- uslublar ---- */
+var BLUE='0A66E5',INK='10202F',LINE='D7E1EC',ZEB='F4F8FD',YEL='FFCF3D';
+var bd={style:'thin',color:{rgb:LINE}},BOX={top:bd,bottom:bd,left:bd,right:bd};
+var S={
+  title:{font:{name:'Arial',sz:16,bold:true,color:{rgb:INK}}},
+  sub:{font:{name:'Arial',sz:10,color:{rgb:'5B6B7C'}}},
+  head:{font:{name:'Arial',sz:10,bold:true,color:{rgb:'FFFFFF'}},fill:{fgColor:{rgb:BLUE}},alignment:{vertical:'center',horizontal:'center',wrapText:true},border:BOX},
+  cell:{font:{name:'Arial',sz:10,color:{rgb:INK}},border:BOX,alignment:{vertical:'center'}},
+  zeb:{font:{name:'Arial',sz:10,color:{rgb:INK}},fill:{fgColor:{rgb:ZEB}},border:BOX,alignment:{vertical:'center'}},
+  tot:{font:{name:'Arial',sz:10,bold:true,color:{rgb:INK}},fill:{fgColor:{rgb:'FFF4CC'}},border:BOX},
+  sec:{font:{name:'Arial',sz:12,bold:true,color:{rgb:BLUE}}},
+  kpiK:{font:{name:'Arial',sz:10,color:{rgb:'5B6B7C'}},border:BOX,fill:{fgColor:{rgb:ZEB}}},
+  kpiV:{font:{name:'Arial',sz:12,bold:true,color:{rgb:INK}},border:BOX,numFmt:'#,##0'},
+  good:{font:{name:'Arial',sz:12,bold:true,color:{rgb:'138A52'}},border:BOX,numFmt:'#,##0'},
+  bad:{font:{name:'Arial',sz:12,bold:true,color:{rgb:'D23B3B'}},border:BOX,numFmt:'#,##0'},
+  warn:{font:{name:'Arial',sz:10,bold:true,color:{rgb:'B54708'}},fill:{fgColor:{rgb:'FFF1E0'}},border:BOX}
+};
+function cp(o){return JSON.parse(JSON.stringify(o));}
+
+/* jadval varag'i: sarlavha + qatorlar + jami (SUM formula) */
+function tableSheet(X,title,sub,cols,rows,sumCols,extra){
+  var aoa=[[title],[sub],[]],hr=3;
+  aoa.push(cols.map(function(c){return c.h;}));
+  rows.forEach(function(r){aoa.push(r);});
+  var first=hr+2,last=hr+1+rows.length;
+  var ws=X.utils.aoa_to_sheet(aoa);
+  ws['!cols']=cols.map(function(c){return {wch:c.w||12};});
+  ws['!rows']=[{hpt:24},{hpt:16},{hpt:6},{hpt:30}];
+  ws['A1'].s=S.title;ws['A2'].s=S.sub;
+  cols.forEach(function(c,ci){
+    var a=X.utils.encode_cell({r:hr,c:ci});ws[a].s=S.head;
+    rows.forEach(function(r,ri){
+      var ad=X.utils.encode_cell({r:hr+1+ri,c:ci});
+      if(!ws[ad])ws[ad]={t:'s',v:''};
+      var st=cp(ri%2?S.zeb:S.cell);
+      if(c.n){st.numFmt='#,##0';st.alignment={horizontal:'right',vertical:'center'};}
+      if(c.c)st.alignment={horizontal:'center',vertical:'center'};
+      if(extra&&extra(ri,ci,r))st=Object.assign(st,cp(S.warn),c.n?{numFmt:'#,##0'}:{});
+      ws[ad].s=st;
+    });
+  });
+  if(rows.length){
+    var tr=hr+1+rows.length;
+    cols.forEach(function(c,ci){
+      var a=X.utils.encode_cell({r:tr,c:ci});
+      if(ci===0)ws[a]={t:'s',v:'JAMI'};
+      else if(sumCols.indexOf(ci)>=0){var L=X.utils.encode_col(ci);ws[a]={t:'n',f:'SUM('+L+first+':'+L+last+')',v:rows.reduce(function(s,r){return s+(+r[ci]||0);},0)};}
+      else ws[a]={t:'s',v:''};
+      ws[a].s=Object.assign(cp(S.tot),c.n?{numFmt:'#,##0',alignment:{horizontal:'right'}}:{});
+    });
+    ws['!ref']=X.utils.encode_range({s:{r:0,c:0},e:{r:tr,c:cols.length-1}});
+    ws['!autofilter']={ref:X.utils.encode_range({s:{r:hr,c:0},e:{r:last-1,c:cols.length-1}})};
+  }else{
+    var ea=X.utils.encode_cell({r:hr+1,c:0});ws[ea]={t:'s',v:'Bu davrda ma\'lumot yo\'q',s:S.sub};
+    ws['!ref']=X.utils.encode_range({s:{r:0,c:0},e:{r:hr+1,c:cols.length-1}});
+  }
+  ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:Math.max(3,cols.length-1)}},{s:{r:1,c:0},e:{r:1,c:Math.max(3,cols.length-1)}}];
+  return ws;
+}
+
+function build(X){
+  var r=range(),shop=(SHOP&&SHOP.name)||'Do\'kon',per=r[2]+(XP.p==='all'?'':' ('+dfmt(r[0])+' — '+dfmt(r[1])+')');
+  var sub=shop+' · '+per+' · tuzildi: '+new Date().toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  var sales=SALES.filter(function(s){return inR(s.date,r);});
+  var exps=(EXPENSES||[]).filter(function(e){return inR(e.date,r);});
+  var ords=(ORDERS||[]).filter(function(o){return inR(o.created||o.date,r);});
+  var lim=(SHOP&&SHOP.lowStock)||5;
+  var wb=X.utils.book_new();
+
+  /* 1. Umumiy */
+  var rev=0,cost=0,disc=0,byPay={},top={};
+  sales.forEach(function(s){rev+=s.total||0;cost+=s.cost||0;disc+=s.discount||0;var k=PAY[s.pay]||s.pay||'Naqd';byPay[k]=(byPay[k]||0)+(s.total||0);
+    var its=s.items||[],sb=its.reduce(function(a,i){return a+(i.price||0)*(i.qty||0);},0)||1,kk=(s.total||0)/sb;its.forEach(function(i){var t=top[i.name]=top[i.name]||{q:0,s:0,p:0},sm=Math.round((i.price||0)*(i.qty||0)*kk);t.q+=i.qty||0;t.s+=sm;t.p+=sm-(i.cost||0)*(i.qty||0);});});
+  var expSum=exps.reduce(function(a,e){return a+(e.amount||0);},0);
+  var gross=rev-cost,net=gross-expSum;
+  var stockV=DB.reduce(function(a,p){return a+(p.price||0)*(p.qty||0);},0),stockC=DB.reduce(function(a,p){return a+(p.cost||0)*(p.qty||0);},0);
+  var debtLeft=(DEBTS||[]).filter(function(d){return !d.paid;}).reduce(function(a,d){return a+(d.amount||0)-(d.paidPart||0);},0);
+  var aoa=[['Hisobot — '+shop],[sub],[],['ASOSIY KO\'RSATKICHLAR'],
+    ['Tushum (sotuvlar)',rev],['Tan narx',cost],['Yalpi foyda',gross],['Xarajatlar',expSum],['Sof foyda',net],
+    ['Sotuvlar soni',sales.length],['O\'rtacha chek',sales.length?Math.round(rev/sales.length):0],['Berilgan chegirmalar',disc],
+    [],['TO\'LOV TURLARI'],['Tur','Summa']];
+  var payKeys=Object.keys(byPay);payKeys.forEach(function(k){aoa.push([k,byPay[k]]);});if(!payKeys.length)aoa.push(['—',0]);
+  aoa.push([],['OMBOR VA QARZLAR'],['Ombor qiymati (sotuv narxida)',stockV],['Ombor qiymati (tan narxda)',stockC],['Kutilayotgan foyda',stockV-stockC],['Mijozlar qarzi (qoldiq)',debtLeft],['Kam qolgan tovarlar',DB.filter(function(p){return (p.qty||0)<=lim;}).length]);
+  var topArr=Object.keys(top).map(function(k){return [k,top[k].q,top[k].s,top[k].p];}).sort(function(a,b){return b[2]-a[2];}).slice(0,10);
+  aoa.push([],['ENG KO\'P SOTILGAN 10 TA TOVAR'],['Tovar','Soni','Summa','Foyda']);
+  var topStart=aoa.length;topArr.forEach(function(t){aoa.push(t);});if(!topArr.length)aoa.push(['—','','','']);
+  var ws=X.utils.aoa_to_sheet(aoa);
+  ws['!cols']=[{wch:34},{wch:18},{wch:16},{wch:16}];
+  ws['A1'].s=S.title;ws['A2'].s=S.sub;
+  aoa.forEach(function(row,ri){
+    if(ri<3)return;
+    if(row.length===1){ws[X.utils.encode_cell({r:ri,c:0})].s=S.sec;return;}
+    if(row[0]==='Tur'||row[0]==='Tovar'){row.forEach(function(_,ci){ws[X.utils.encode_cell({r:ri,c:ci})].s=S.head;});return;}
+    if(ri>=topStart){row.forEach(function(_,ci){var a=X.utils.encode_cell({r:ri,c:ci});if(!ws[a])return;var st=cp((ri-topStart)%2?S.zeb:S.cell);if(ci>0){st.numFmt='#,##0';st.alignment={horizontal:'right'};}ws[a].s=st;});return;}
+    if(row.length===2){
+      ws[X.utils.encode_cell({r:ri,c:0})].s=S.kpiK;
+      var v=ws[X.utils.encode_cell({r:ri,c:1})];
+      v.s=row[0]==='Sof foyda'?(net>=0?S.good:S.bad):row[0]==='Yalpi foyda'||row[0]==='Kutilayotgan foyda'?S.good:row[0]==='Mijozlar qarzi (qoldiq)'&&debtLeft>0?S.bad:S.kpiV;
+    }
+  });
+  ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:3}},{s:{r:1,c:0},e:{r:1,c:3}}];
+  X.utils.book_append_sheet(wb,ws,'Umumiy');
+
+  /* 2. Sotuvlar (har bir tovar alohida qator) */
+  var sr=[];
+  sales.slice().sort(function(a,b){return (a.date+(a.time||''))<(b.date+(b.time||''))?-1:1;}).forEach(function(s){
+    var items=s.items||[],sub0=items.reduce(function(a,i){return a+(i.price||0)*(i.qty||0);},0)||1,k=(s.total||0)/sub0;
+    items.forEach(function(i){var sm=Math.round((i.price||0)*(i.qty||0)*k),cs=(i.cost||0)*(i.qty||0);
+      sr.push([dfmt(s.date),s.time||'',String(s.id||'').slice(-6),i.name,i.qty||0,i.price||0,sm,cs,sm-cs,PAY[s.pay]||s.pay||'Naqd',s.staffName||'']);});
+  });
+  X.utils.book_append_sheet(wb,tableSheet(X,'Sotuvlar',sub,[{h:'Sana',w:11,c:1},{h:'Vaqt',w:7,c:1},{h:'Chek №',w:9,c:1},{h:'Tovar',w:30},{h:'Soni',w:7,n:1},{h:'Narxi',w:12,n:1},{h:'Summa',w:13,n:1},{h:'Tan narx',w:13,n:1},{h:'Foyda',w:12,n:1},{h:'To\'lov',w:10,c:1},{h:'Sotuvchi',w:14}],sr,[4,6,7,8]),'Sotuvlar');
+
+  /* 3. Ombor (hozirgi holat) */
+  var orows=DB.slice().sort(function(a,b){return String(a.name).localeCompare(String(b.name));}).map(function(p){var q=p.qty||0;
+    return [p.name||'',p.art||'',p.cat||'',(p.cars||[]).join(', '),q,p.price||0,p.cost||0,(p.price||0)-(p.cost||0),(p.price||0)*q,(p.cost||0)*q,q<=0?'Tugagan':q<=lim?'Kam qoldi':'Bor'];});
+  X.utils.book_append_sheet(wb,tableSheet(X,'Ombor',shop+' · holat: '+dfmt(ymd(new Date())),[{h:'Nomi',w:30},{h:'Artikul',w:14},{h:'Kategoriya',w:13},{h:'Mos mashinalar',w:22},{h:'Soni',w:7,n:1},{h:'Sotuv narxi',w:13,n:1},{h:'Tan narx',w:13,n:1},{h:'Foyda (1 dona)',w:13,n:1},{h:'Qiymati (sotuv)',w:15,n:1},{h:'Qiymati (tan)',w:15,n:1},{h:'Holati',w:11,c:1}],orows,[4,8,9],function(ri,ci,row){return ci===10&&row[10]!=='Bor';}),'Ombor');
+
+  /* 4. Zakazlar */
+  var zr=ords.map(function(o){return [dfmt(o.created||o.date),String(o.id||'').slice(-6),o.name||'',o.phone||'',(o.items||[]).map(function(i){return i.name+' ×'+i.qty;}).join('; '),o.total||0,OST[o.status]||o.status||'',o.paid?'Ha':'Yo\'q',o.delivery?'Yetkazish':'Olib ketish',o.addr||'',o.online?'Onlayn':'Do\'konda'];});
+  X.utils.book_append_sheet(wb,tableSheet(X,'Zakazlar',sub,[{h:'Sana',w:11,c:1},{h:'№',w:9,c:1},{h:'Mijoz',w:16},{h:'Telefon',w:15},{h:'Tovarlar',w:36},{h:'Summa',w:13,n:1},{h:'Holati',w:14,c:1},{h:'To\'landi',w:9,c:1},{h:'Turi',w:12,c:1},{h:'Manzil',w:22},{h:'Manba',w:10,c:1}],zr,[5]),'Zakazlar');
+
+  /* 5. Qarzlar (hammasi — davrdan qat'i nazar) */
+  var now=Date.now();
+  var dr=(DEBTS||[]).slice().sort(function(a,b){return (a.paid?1:0)-(b.paid?1:0)||String(a.date).localeCompare(String(b.date));}).map(function(d){
+    var days=Math.max(0,Math.floor((now-new Date(d.date).getTime())/864e5)),pp=d.paid?(d.amount||0):(d.paidPart||0);
+    return [d.name||'',d.phone||'',dfmt(d.date),d.paid?'':days,d.amount||0,pp,(d.amount||0)-pp,d.paid?'To\'langan':days>=30?'Muddati o\'tgan':'Kutilmoqda',d.note||''];});
+  X.utils.book_append_sheet(wb,tableSheet(X,'Qarzlar',shop+' · barcha qarzlar · '+dfmt(ymd(new Date())),[{h:'Mijoz',w:20},{h:'Telefon',w:15},{h:'Sana',w:11,c:1},{h:'Kun',w:6,n:1},{h:'Qarz',w:13,n:1},{h:'To\'langan',w:13,n:1},{h:'Qoldiq',w:13,n:1},{h:'Holati',w:15,c:1},{h:'Izoh',w:24}],dr,[4,5,6],function(ri,ci,row){return ci===7&&row[7]==='Muddati o\'tgan';}),'Qarzlar');
+
+  /* 6. Xarajatlar */
+  var er=exps.slice().sort(function(a,b){return String(a.date).localeCompare(String(b.date));}).map(function(e){return [dfmt(e.date),e.name||'',e.amount||0];});
+  X.utils.book_append_sheet(wb,tableSheet(X,'Xarajatlar',sub,[{h:'Sana',w:11,c:1},{h:'Nomi',w:34},{h:'Summa',w:14,n:1}],er,[2]),'Xarajatlar');
+
+  wb.Props={Title:'Hisobot — '+shop,Author:'Zapchast Bozor',CreatedDate:new Date()};
+  return wb;
+}
+
+function fname(){var r=range(),n=((SHOP&&SHOP.name)||'dokon').replace(/[^A-Za-z0-9Ѐ-ӿ ._-]/g,'').trim().replace(/\s+/g,'_')||'dokon';
+  return 'Hisobot_'+n+'_'+(XP.p==='all'?'hammasi':r[0]===r[1]?r[0]:r[0]+'_'+r[1])+'.xlsx';}
+
+function deliver(X,wb,name){
+  var out=X.write(wb,{bookType:'xlsx',type:'array',compression:true});
+  var type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+  var blob=new Blob([out],{type:type});
+  var file=null;try{file=new File([blob],name,{type:type});}catch(e){}
+  var dl=function(){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u);},1500);toast('Excel tayyor ✓');};
+  var mobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  if(mobile&&file&&navigator.canShare&&navigator.canShare({files:[file]})){
+    navigator.share({files:[file],title:name}).then(function(){toast('Excel tayyor ✓');}).catch(function(e){if(e&&e.name==='AbortError')return;dl();});
+  }else dl();
+}
+
+window.xlMake=function(){
+  var btn=document.getElementById('xlGo');
+  var go=function(X){try{deliver(X,build(X),fname());}catch(e){console.error(e);toast('Xato: '+(e.message||e));}finally{if(btn){btn.disabled=false;}}};
+  if(XL)return go(XL);
+  if(btn)btn.disabled=true;toast('Tayyorlanmoqda…');
+  loadXL().then(go).catch(function(){if(btn)btn.disabled=false;toast('Internetni tekshiring');});
+};
+
+/* ombor eksporti ham shu chiroyli uslubda */
+window.exportStock=function(){
+  loadXL().then(function(X){
+    var wb=build(X),keep=X.utils.book_new();
+    X.utils.book_append_sheet(keep,wb.Sheets['Ombor'],'Ombor');
+    deliver(X,keep,'Ombor_'+ymd(new Date())+'.xlsx');
+  }).catch(function(){toast('Internetni tekshiring');});
+};
+window.__xlBuild=function(p){XP.p=p||'all';return loadXL().then(function(X){return build(X);});};
+})();
+(function(){
+  var _rr=renderReport;
+  renderReport=function(){_rr.apply(this,arguments);try{var b=document.querySelector('#reportBody .sec-head .add-btn');if(b&&!b.classList.contains('xl-btn')){b.className='xl-btn';b.removeAttribute('style');b.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Excel';}}catch(e){}xlPreload();};
+  setTimeout(function(){if('requestIdleCallback' in window)requestIdleCallback(xlPreload);else xlPreload();},4000);
+})();
+(function(){var _w=openWarehouseMenu;openWarehouseMenu=function(){xlPreload();return _w.apply(this,arguments);};
+var _i=openImport;openImport=function(){xlPreload();return _i.apply(this,arguments);};})();
 
 </script>
 <script id="premium-js">
