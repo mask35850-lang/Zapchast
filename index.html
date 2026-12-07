@@ -3263,8 +3263,9 @@ async function chThreads(role){
   Object.keys(d.threads).forEach(function(k){const th=d.threads[k];if(role==='shop'?th.shopId===key:String(th.custPhone)===key)out.push(th);});
   return out.sort(function(a,b){return b.t-a.t;});
 }
-function chSeen(){return load('zp_chatseen',{});}
-function chMarkSeen(tid,t){const o=chSeen();o[tid]=Math.max(o[tid]||0,t||Date.now());try{localStorage.setItem('zp_chatseen',JSON.stringify(o));}catch(e){}}
+function chSeenKey(){return 'zp_chatseen_'+((session&&session.role)||'x');}
+function chSeen(){return load(chSeenKey(),{});}
+function chMarkSeen(tid,t){const o=chSeen();o[tid]=Math.max(o[tid]||0,t||Date.now());try{localStorage.setItem(chSeenKey(),JSON.stringify(o));}catch(e){}}
 function chUnread(th,role){return th.lastFrom&&th.lastFrom!==role&&th.t>(chSeen()[th.tid]||0);}
 function chTime(t){const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
 function chBot(txt,s){
