@@ -1231,8 +1231,8 @@ html:not([data-theme="light"]) .pf-profit.bad{background:rgba(255,123,123,.14);}
 /* iPhone: ekran tagidagi kulrang chiziq o'rniga oq */
 html{background:var(--steel)!important;}
 body{min-height:100%;}
-.nav{bottom:0!important;padding-bottom:env(safe-area-inset-bottom)!important;box-shadow:0 120px 0 0 var(--steel)!important;}
-.modal-bg{bottom:0!important;padding-bottom:0!important;}
+.nav{bottom:calc(-1 * var(--navdrop,0px))!important;padding-bottom:env(safe-area-inset-bottom)!important;box-shadow:0 120px 0 0 var(--steel)!important;}
+.modal-bg{bottom:calc(-1 * var(--navdrop,0px))!important;padding-bottom:0!important;}
 .modal{box-shadow:0 120px 0 0 var(--steel)!important;}
 html[data-theme="light"] .modal{box-shadow:0 120px 0 0 #f4f6f9!important;}
 .adm-err{padding:12px 14px;border-radius:12px;background:#fde5e6;color:#c0262d;font-size:13px;margin-bottom:12px;}
@@ -5993,6 +5993,23 @@ function onErr(msg){
 }
 window.addEventListener('error',function(e){onErr(e.message||'error');});
 window.addEventListener('unhandledrejection',function(e){onErr((e.reason&&e.reason.message)||e.reason||'promise');});
+})();
+
+/* iPhone (ilova sifatida o'rnatilgan): qisqa sahifalarda pastki menyu tepaga ko'tarilib qolmasin */
+(function(){
+  var st=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+  if(!st||!/iPhone|iPod|iPad/.test(navigator.userAgent))return;
+  var root=document.documentElement,last=-1;
+  function fix(){
+    var land=innerWidth>innerHeight,full=land?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height);
+    var d=Math.round(full-innerHeight);if(d<0||d>100)d=0;
+    if(d!==last){last=d;root.style.setProperty('--navdrop',d+'px');}
+  }
+  fix();
+  ['resize','scroll','orientationchange','pageshow','focusout'].forEach(function(e){window.addEventListener(e,function(){requestAnimationFrame(fix);},{passive:true});});
+  if(window.visualViewport)visualViewport.addEventListener('resize',function(){requestAnimationFrame(fix);});
+  document.addEventListener('click',function(){setTimeout(fix,60);setTimeout(fix,400);},true);
+  setInterval(fix,1500);
 })();
 
 </script>
