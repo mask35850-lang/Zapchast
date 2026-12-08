@@ -1452,6 +1452,57 @@ body.kb-open .ch-in{padding-bottom:10px!important;}
 .v-mic.rec{background:#e5333a!important;animation:vPulse 1.1s infinite;}
 .modal-actions .btn-danger{flex:1;min-height:50px;border:none;border-radius:14px;background:#e5333a;color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;}
 .modal-actions .btn-danger:active{transform:scale(.97);}
+/* ===== Bozor bosh sahifasi ===== */
+.fd-cats{display:flex;gap:6px;overflow-x:auto;padding:14px 12px 6px;margin:0 -12px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.fd-cats::-webkit-scrollbar,.fd-shops::-webkit-scrollbar{display:none;}
+.fd-cat{flex:0 0 72px;display:flex;flex-direction:column;align-items:center;gap:6px;border:none;background:none;font:inherit;color:var(--chrome);cursor:pointer;padding:0;}
+.fd-cat span{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--cc);box-shadow:var(--gl-sh);transition:transform .25s var(--spring),background .2s;}
+.fd-cat em{font-style:normal;font-size:11.5px;font-weight:600;white-space:nowrap;}
+.fd-cat.on span{background:var(--cc);color:#fff;transform:scale(1.08);}
+.fd-cat.on em{font-weight:800;color:var(--amber);}
+.fd-cat:active span{transform:scale(.9);}
+.fd-h{display:flex;align-items:baseline;gap:8px;margin:18px 2px 10px;}
+.fd-h h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.01em;color:var(--chrome);}
+.fd-h span{font-size:13px;font-weight:700;color:var(--smoke);}
+.fd-shops{display:flex;gap:12px;overflow-x:auto;padding:4px 12px 6px;margin:0 -12px;scrollbar-width:none;}
+.fd-shop{flex:0 0 74px;display:flex;flex-direction:column;align-items:center;gap:6px;border:none;background:none;font:inherit;color:var(--chrome);cursor:pointer;padding:0;}
+.fd-sa{position:relative;width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#2f86ff,#0a55c4);color:#fff;display:grid;place-items:center;font-weight:800;font-size:24px;box-shadow:var(--gl-sh);}
+.fd-sa img{width:100%;height:100%;object-fit:cover;border-radius:20px;}
+.fd-sa.top{outline:3px solid #ffcf3d;outline-offset:2px;}
+.fd-sa i{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);background:#ffcf3d;color:#10202f;font:800 9px/1 -apple-system,system-ui,sans-serif;padding:3px 6px;border-radius:6px;font-style:normal;}
+.fd-shop em{font-style:normal;font-size:11.5px;font-weight:600;max-width:74px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fd-shop:active .fd-sa{transform:scale(.93);}
+.fd-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.fd-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--gl-sh);cursor:pointer;animation:fdIn .4s var(--spring) both;transition:transform .2s var(--spring);}
+.fd-card:active{transform:scale(.97);}
+@keyframes fdIn{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
+.fd-img{position:relative;aspect-ratio:1/1;background:#eef3f9;}
+.fd-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.fd-ph{width:100%;height:100%;display:grid;place-items:center;opacity:.55;}
+.fd-ph svg{width:54px;height:54px;}
+.fd-fav{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.92);display:grid;place-items:center;color:#8a99a8;box-shadow:0 2px 8px rgba(16,32,47,.15);}
+.fd-fav.on{color:#e5333a;}
+.fd-fav svg{width:18px;height:18px;}
+.fd-out{position:absolute;left:8px;bottom:8px;background:rgba(16,32,47,.8);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;}
+.fd-top{position:absolute;left:8px;top:8px;background:#ffcf3d;color:#10202f;font-size:10px;font-weight:800;padding:3px 7px;border-radius:7px;}
+.fd-b{padding:10px 11px 12px;}
+.fd-n{font-size:14px;font-weight:600;line-height:1.3;color:var(--chrome);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px;}
+.fd-car{font-size:11.5px;color:var(--smoke);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fd-p{font-size:16px;font-weight:800;color:var(--chrome);margin-top:6px;}
+.fd-s{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--smoke);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fd-card.sk{animation:none;pointer-events:none;}
+.fd-card.sk .fd-img,.fd-card.sk i{background:linear-gradient(90deg,#e9eff6 25%,#f6f9fc 50%,#e9eff6 75%);background-size:200% 100%;animation:fdSk 1.2s linear infinite;}
+.fd-card.sk i{display:block;height:12px;border-radius:6px;margin:6px 0;}
+.fd-card.sk i:last-child{width:55%;}
+@keyframes fdSk{to{background-position:-200% 0}}
+.fd-more{display:block;width:100%;margin:14px 0 4px;min-height:48px;border:none;border-radius:14px;background:var(--fld);color:var(--amber);font:inherit;font-weight:800;font-size:14px;}
+.fd-go{display:flex;justify-content:space-between;align-items:center;width:100%;margin:10px 0;padding:12px 14px;border:none;border-radius:14px;background:#eef4ff;font:inherit;font-size:14px;color:var(--chrome);cursor:pointer;}
+.fd-go b{color:var(--amber);font-weight:800;}
+#storesView .mkt-hero-title{display:none!important;}
+#storesView .mkt-hero{padding:14px 16px 18px!important;border-radius:0 0 22px 22px!important;}
+#storesView .mkt-hero-sub{font-size:13.5px!important;font-weight:600;}
+#storesView .mkt-hero .searchwrap{margin-top:10px!important;}
+.fd-car{min-height:15px;}
 
 </style>
 </head>
@@ -6107,6 +6158,115 @@ chSend=(function(orig){var known={};return function(th,from,text){
     F.setDoc(F.doc(dbFor(from),'threads',th.tid),{shopId:th.shopId,shopName:th.shopName||'',custUid:th.custUid,custPhone:String(th.custPhone||''),custName:th.custName||'',last:String(text).slice(0,80),lastFrom:from,t:t},{merge:true})
   ]).then(ping);
 };})(chSend);
+})();
+
+</script>
+<script id="mk-js">
+/* ===== BOZOR BOSH SAHIFASI: qidiruv, kategoriyalar, do'konlar, hamma do'konlardan tovarlar lentasi ===== */
+(function(){
+var C=window.CLOUD,F=window.FB;
+var FEED=[],FIDX={},loadedAt=0,loading=false,mCat='',shown=20;
+var CI={
+ '':'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+ Dvigatel:'<path d="M7 9V6h6v3M4 12h2v5H4zM6 10h10l3 3v5H6zM19 13h2v4h-2"/>',
+ Tormoz:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/>',
+ Podveska:'<path d="M12 3v3M12 18v3M8 6h8l-8 3h8l-8 3h8l-8 3h8"/>',
+ Elektrika:'<path d="M13 2L5 13h6l-1 9 8-11h-6z"/>',
+ Kuzov:'<path d="M4 15l2-6h12l2 6v3H4zM6 9l1-3h10l1 3"/><circle cx="8" cy="18" r="1.6"/><circle cx="16" cy="18" r="1.6"/>',
+ Filtr:'<path d="M4 5h16l-6 8v6l-4-2v-4z"/>',
+ Moy:'<path d="M12 3c3 4 6 7 6 11a6 6 0 01-12 0c0-4 3-7 6-11z"/>',
+ Salon:'<path d="M7 4h6v9H7zM5 13h12v4H5zM7 17v3M15 17v3"/>',
+ Boshqa:'<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>'
+};
+var CC={'':'#0a66e5',Dvigatel:'#e5733a',Tormoz:'#e5333a',Podveska:'#6b5bd6',Elektrika:'#e0a400',Kuzov:'#0a66e5',Filtr:'#12a37a',Moy:'#a0672b',Salon:'#c2479a',Boshqa:'#5b6b7c'};
+function e(x){return chEsc(x==null?'':String(x));}
+function ic(c){return '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(CI[c]||CI.Boshqa)+'</svg>';}
+
+function addOwn(){
+  var my=localStorage.getItem('zp_cloud_uid');if(!my)return [];
+  return DB.filter(function(p){return p.price>0;}).map(function(p){return Object.assign({},p,{_shop:my,_shopName:(SHOP&&SHOP.name)||'',cars:p.cars||[]});});
+}
+function loadFeed(force){
+  if(!C||!C.ok||loading)return;
+  if(!force&&Date.now()-loadedAt<5*60*1000&&FEED.length)return;
+  loading=true;
+  fetchRemoteShops().then(function(){
+    var shops=REMOTE_SHOPS.filter(function(s){return s.cloud;}).slice(0,25);
+    return Promise.all(shops.map(function(s){
+      if(s.loaded)return s;
+      return F.getDocs(F.collection(C.db,'shops',s.id,'parts')).then(function(qs){
+        var items=[];qs.forEach(function(d){var x=d.data();if(!(x.price>0))return;delete x.shopId;delete x.shopName;delete x._u;x.cars=x.cars||[];x._shop=s.id;x._shopName=s.name;items.push(x);});
+        items.sort(function(a,b){return (b._t||0)-(a._t||0);});s.items=items;s.parts=items;s.loaded=true;return s;
+      }).catch(function(){return s;});
+    }));
+  }).then(function(shops){
+    var all=[];(shops||[]).forEach(function(s){(s.items||[]).forEach(function(x){x._top=s.top?1:0;all.push(x);});});
+    var own=addOwn(),seen={};
+    all=own.concat(all).filter(function(x){var k=x._shop+'|'+x.id;if(seen[k])return false;seen[k]=1;return true;});
+    all.sort(function(a,b){return ((b.qty>0)-(a.qty>0))||((b.img?1:0)-(a.img?1:0))||(b._top-a._top)||((b._t||0)-(a._t||0));});
+    FEED=all;FIDX={};window.CART_IDX=window.CART_IDX||{};
+    all.forEach(function(x){FIDX[x.id]=x;if(!DB.find(function(p){return p.id===x.id;}))window.CART_IDX[x.id]=x;});
+    loadedAt=Date.now();loading=false;render();
+  }).catch(function(err){console.warn(err);loading=false;render();});
+}
+var _find=findCustPart;
+findCustPart=function(pid){return _find(pid)||FIDX[pid]||null;};
+
+function card(p){
+  var fav=FAVS.includes(p.id);
+  return '<div class="fd-card" onclick="mkOpen(\''+p.id+'\')">'+
+    '<div class="fd-img">'+(p.img?'<img loading="lazy" src="'+p.img+'" alt="">':'<div class="fd-ph" style="color:'+(CC[p.cat]||CC.Boshqa)+'">'+ic(p.cat)+'</div>')+
+      '<button class="fd-fav'+(fav?' on':'')+'" aria-label="Sevimli" onclick="event.stopPropagation();toggleFav(\''+p.id+'\');this.classList.toggle(\'on\')">'+heartIc(fav)+'</button>'+
+      (p.qty<=0?'<span class="fd-out">Tugadi</span>':'')+(p._top?'<span class="fd-top">TOP</span>':'')+'</div>'+
+    '<div class="fd-b"><div class="fd-n">'+e(p.name)+'</div>'+
+      '<div class="fd-car">'+(p.cars&&p.cars.length?e(p.cars.slice(0,2).join(', ')):e(p.cat||''))+'</div>'+
+      '<div class="fd-p">'+money(p.price)+'</div>'+
+      '<div class="fd-s"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9l1-5h14l1 5M5 9v11h14V9M4 9h16"/></svg>'+e(p._shopName||'')+'</div></div></div>';
+}
+window.mkOpen=function(pid){var p=FIDX[pid];if(!p)return;openCustPart(pid);
+  // tovar oynasiga "Do'konga o'tish" tugmasi
+  setTimeout(function(){var mb=document.getElementById('modalBox');if(!mb||mb.querySelector('.fd-go')||!p._shop)return;
+    var b=document.createElement('button');b.className='fd-go';b.innerHTML='<span>'+e(p._shopName||'Do\'kon')+'</span><b>Do\'konga o\'tish ›</b>';
+    b.onclick=function(){closeModal();openStore(p._shop===localStorage.getItem('zp_cloud_uid')&&DB.some(function(x){return x.price>0;})?'my':p._shop);};
+    var img=mb.querySelector('.cp-img');if(img)img.insertAdjacentElement('afterend',b);else mb.insertAdjacentElement('afterbegin',b);},30);
+};
+window.mkCat=function(c){mCat=c;shown=20;render();var el=document.getElementById('fdFeed');if(el){var y=el.getBoundingClientRect().top+window.scrollY-150;if(window.scrollY>y)window.scrollTo({top:y,behavior:'smooth'});}};
+window.mkMore=function(){shown+=20;render();};
+
+function render(){
+  var el=document.getElementById('storesList');if(!el)return;
+  var q=((document.getElementById('storeSearch')||{}).value||'').toLowerCase().trim();
+  var my={id:'my',name:SHOP.name||'Mening do\'konim',logo:SHOP.logo,real:true,top:SHOP.topUntil>Date.now()};
+  var stores=(DB.some(function(p){return p.price>0;})?[my]:[]).concat(REMOTE_SHOPS);
+  if(q)stores=stores.filter(function(s){return (s.name||'').toLowerCase().indexOf(q)>=0;});
+  var list=FEED.filter(function(p){return (!mCat||p.cat===mCat)&&(!q||matchPart(p,q)||(p._shopName||'').toLowerCase().indexOf(q)>=0);});
+  var cats=[''].concat(CATS);
+  var h='<div class="fd-cats">'+cats.map(function(c){return '<button class="fd-cat'+(mCat===c?' on':'')+'" onclick="mkCat(\''+c+'\')"><span style="--cc:'+CC[c]+'">'+ic(c)+'</span><em>'+(c||'Hammasi')+'</em></button>';}).join('')+'</div>';
+  if(stores.length){
+    h+='<div class="fd-h"><h3>Do\'konlar</h3><span>'+stores.length+'</span></div><div class="fd-shops">'+stores.map(function(s){
+      var L=(s.name||'?').trim().charAt(0).toUpperCase();
+      return '<button class="fd-shop" onclick="openStore(\''+s.id+'\')"><span class="fd-sa'+(s.top?' top':'')+'">'+(s.logo?'<img src="'+s.logo+'" alt="">':L)+(s.top?'<i>TOP</i>':'')+'</span><em>'+e(s.name)+'</em></button>';}).join('')+'</div>';
+  }
+  h+='<div class="fd-h" id="fdFeed"><h3>'+(q?'Topildi':mCat?e(mCat):'Siz uchun')+'</h3><span>'+list.length+'</span></div>';
+  if(loading&&!FEED.length)h+='<div class="fd-grid">'+Array(6).join('<div class="fd-card sk"><div class="fd-img"></div><div class="fd-b"><i></i><i></i></div></div>')+'</div>';
+  else if(!list.length)h+=emptyBox('🔍',q||mCat?'Bunday zapchast topilmadi':'Hozircha tovarlar yo\'q.<br>Tez orada qo\'shiladi.');
+  else{h+='<div class="fd-grid">'+list.slice(0,shown).map(card).join('')+'</div>';
+    if(list.length>shown)h+='<button class="fd-more" onclick="mkMore()">Yana ko\'rsatish ('+(list.length-shown)+')</button>';}
+  el.innerHTML=h;
+  if(SHOP.lang==='ru'&&typeof ruTranslate==='function')try{ruTranslate(el);}catch(x){}
+}
+var _rs=renderStores;
+renderStores=function(){
+  if(!C||!C.ok||!session||session.role!=='cust')return _rs.apply(this,arguments);
+  if(!FEED.length&&!loading){FEED=addOwn();FEED.forEach(function(x){FIDX[x.id]=x;});}
+  render();loadFeed();
+};
+var sub=document.querySelector('#storesView .mkt-hero-sub');if(sub)sub.textContent='Hamma do\'konlardan kerakli zapchastni toping';
+var si=document.getElementById('storeSearch');if(si)si.placeholder='Zapchast, mashina yoki do\'kon…';
+// pastga surganda avtomatik yuklash
+window.addEventListener('scroll',function(){if(!session||session.role!=='cust')return;var m=document.querySelector('.fd-more');if(m&&m.getBoundingClientRect().top<innerHeight+300)mkMore();},{passive:true});
+setTimeout(function(){try{if(session&&session.role==='cust')renderStores();}catch(x){}},50);
+window.__mk={reload:function(){loadFeed(true);},feed:function(){return FEED;}};
 })();
 
 </script>
