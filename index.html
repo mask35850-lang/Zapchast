@@ -6252,7 +6252,12 @@ function render(){
   else if(!list.length)h+=emptyBox('🔍',q||mCat?'Bunday zapchast topilmadi':'Hozircha tovarlar yo\'q.<br>Tez orada qo\'shiladi.');
   else{h+='<div class="fd-grid">'+list.slice(0,shown).map(card).join('')+'</div>';
     if(list.length>shown)h+='<button class="fd-more" onclick="mkMore()">Yana ko\'rsatish ('+(list.length-shown)+')</button>';}
+  var oc=el.querySelector('.fd-cats'),os=el.querySelector('.fd-shops'),sc=oc?oc.scrollLeft:0,ss=os?os.scrollLeft:0;
   el.innerHTML=h;
+  var nc=el.querySelector('.fd-cats'),ns=el.querySelector('.fd-shops');
+  if(nc){nc.scrollLeft=sc;var on=nc.querySelector('.fd-cat.on');
+    if(on){var l=on.offsetLeft-nc.offsetLeft,r=l+on.offsetWidth;if(l<nc.scrollLeft+8||r>nc.scrollLeft+nc.clientWidth-8)nc.scrollTo({left:Math.max(0,l-nc.clientWidth/2+on.offsetWidth/2),behavior:'smooth'});}}
+  if(ns)ns.scrollLeft=ss;
   if(SHOP.lang==='ru'&&typeof ruTranslate==='function')try{ruTranslate(el);}catch(x){}
 }
 var _rs=renderStores;
