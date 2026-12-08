@@ -5781,7 +5781,8 @@ fetchRemoteShops=async function(){
   if(!C.ok)return;
   try{
     var qs=await F.getDocs(F.collection(C.db,'shops'));var list=[];
-    qs.forEach(function(d){var o=d.data();if(!o||!o.ownerId||!o.name||d.id===C.uid||(SHOP&&d.id===SHOP.id))return;if(o.status==='blocked')return;
+    qs.forEach(function(d){var o=d.data();var own=(d.id===C.uid||(SHOP&&d.id===SHOP.id))&&DB.some(function(p){return p.price>0;}); // o'z do'koni tovarlari bilan alohida ko'rsatiladi
+      if(!o||!o.ownerId||!o.name||own)return;if(o.status==='blocked')return;
       list.push({id:d.id,name:o.name,cat:o.cat||'Zapchast do\'koni',rating:0,reviews:0,addr:o.addr||'',phone:o.phone||'',telegram:o.telegram||'',instagram:o.instagram||'',logo:o.logo||'',emoji:'🏪',color:'#0a66e5',parts:[],items:[],cnt:o.partsCount||0,remote:true,cloud:true,top:o.topUntil&&o.topUntil>Date.now()});});
     list.sort(function(a,b){return (b.top?1:0)-(a.top?1:0)||b.cnt-a.cnt;});
     REMOTE_SHOPS=list;
