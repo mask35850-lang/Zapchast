@@ -1725,9 +1725,11 @@ function socialPill(o,own){
   const tg=socUrl(o.telegram,'https://t.me/'),ig=socUrl(o.instagram,'https://instagram.com/');
   function btn(url,ic,label,cls,tel){
     if(url)return '<a class="soc-b '+cls+'" href="'+chEsc(url)+'"'+(tel?'':' target="_blank" rel="noopener"')+' aria-label="'+label+'"><svg viewBox="0 0 24 24" fill="none">'+ic+'</svg></a>';
-    return '<button class="soc-b off" onclick="'+(own?'editContacts()':'toast(\''+label+' hali qo\\\'shilmagan\')')+'" aria-label="'+label+'"><svg viewBox="0 0 24 24" fill="none">'+ic+'</svg></button>';
+    if(!own)return ''; // haridorga yo'q tugmani ko'rsatmaymiz
+    return '<button class="soc-b off" onclick="editContacts()" aria-label="'+label+'"><svg viewBox="0 0 24 24" fill="none">'+ic+'</svg></button>';
   }
-  return '<div class="soc-wrap"><div class="soc-pill">'+btn(ph?'tel:'+ph:'',SOC_IC.phone,'Telefon','ph',true)+btn(tg,SOC_IC.tg,'Telegram','',false)+btn(ig,SOC_IC.ig,'Instagram','',false)+'</div></div>';
+  const inner=btn(ph?'tel:'+ph:'',SOC_IC.phone,'Telefon','ph',true)+btn(tg,SOC_IC.tg,'Telegram','',false)+btn(ig,SOC_IC.ig,'Instagram','',false);
+  return inner?'<div class="soc-wrap"><div class="soc-pill">'+inner+'</div></div>':'';
 }
 
 
@@ -5497,9 +5499,8 @@ function openStore(id){
         <div class="sp-stat"><b>${s.reviews}</b><span>sharh</span></div>
       </div>
       ${socialPill(s)}
-      <div class="sp-addr">📍 ${s.addr}</div>
+      ${s.addr?'<div class="sp-addr">📍 '+chEsc(s.addr)+'</div>':''}
       <button class="sp-review-btn" style="background:var(--g-primary);color:#06231a;border:none;" onclick="openChat('${s.id}')">💬 Sotuvchiga yozish</button>
-      ${s.remote?'<div class="sp-demo">📦 Katalog tez orada. Hozircha sotuvchiga yozing</div>':'<div class="sp-demo">📦 Namuna do\'kon — server ulanganda haqiqiy bo\'ladi</div>'}
     </div>`;
     renderCustCatalog();
   }
