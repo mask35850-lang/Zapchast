@@ -1549,6 +1549,28 @@ body.kb-open .ch-in{padding-bottom:10px!important;}
 /* katta, kvadrat rasmlar (ombor kartalari) */
 .pcard .pc-img{height:auto!important;aspect-ratio:1/1;border-radius:14px!important;}
 .pgrid{gap:10px!important;}
+/* TOP tovar oynasi */
+.tp-head{display:flex;gap:14px;align-items:center;padding:12px;border-radius:18px;background:linear-gradient(135deg,#fff6d6,#ffe9a3);margin-bottom:14px;}
+.tp-img{position:relative;flex:0 0 76px;height:76px;border-radius:16px;overflow:visible;background:#fff;display:grid;place-items:center;color:#e0a400;}
+.tp-img img{width:100%;height:100%;object-fit:cover;border-radius:16px;}
+.tp-img i{position:absolute;right:-8px;top:-8px;width:30px;height:30px;border-radius:50%;background:#ffcf3d;color:#10202f;display:grid;place-items:center;box-shadow:0 4px 10px rgba(224,164,0,.45);animation:tgPop .6s var(--spring) both;}
+.tp-img i svg{width:17px;height:17px;}
+.tp-m{min-width:0;display:flex;flex-direction:column;gap:3px;}
+.tp-m b{font-size:17px;font-weight:800;color:#10202f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tp-m span{font-size:14px;font-weight:700;color:#7a5a00;}
+.tp-on{font-style:normal;font-size:12px;font-weight:800;color:#138a52;background:#e4f7ec;border-radius:8px;padding:3px 8px;align-self:flex-start;}
+.tp-ben{display:flex;flex-direction:column;gap:9px;margin:0 2px 14px;}
+.tp-ben div{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--chrome);}
+.tp-ben span{flex:0 0 24px;height:24px;border-radius:50%;background:#e4f7ec;color:#138a52;display:grid;place-items:center;}
+.tp-price{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+.tp-price div{background:var(--fld);border-radius:14px;padding:10px 14px;}
+.tp-price small,.tp-pay small{display:block;font-size:12px;color:var(--smoke);font-weight:600;}
+.tp-price b{font-size:18px;font-weight:900;color:var(--chrome);}
+.tp-pay{position:relative;border:1.5px dashed #c9d4e0;border-radius:14px;padding:10px 14px;margin-bottom:12px;}
+.tp-pv{font-size:15px;font-weight:700;color:var(--chrome);line-height:1.45;margin-top:2px;padding-right:90px;}
+.tp-pv.muted{color:var(--smoke);font-weight:500;padding-right:0;}
+.tp-copy{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:none;border-radius:10px;background:#e3eeff;color:var(--amber);font:inherit;font-weight:800;font-size:12.5px;padding:8px 10px;}
+.tp-note{text-align:center;font-size:12px;color:var(--smoke);margin-top:8px;}
 
 </style>
 </head>
@@ -6453,18 +6475,25 @@ var _rr=renderReport;renderReport=function(){_rr.apply(this,arguments);
   statsCard().then(function(h){var el=document.getElementById('reportBody');if(!el||!h||document.getElementById('growStats'))return;var sh=el.querySelector('.sec-head');if(sh)sh.insertAdjacentHTML('afterend',h);else el.insertAdjacentHTML('afterbegin',h);if(SHOP.lang==='ru')try{ruTranslate(document.getElementById('growStats'));}catch(x){}});};
 
 /* ---------- 5. TOP TOVAR + egasi uchun ulashish ---------- */
+function L(u,r){return SHOP.lang==='ru'?r:u;}
+var STAR='<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.7-4.9 4.5 1.4 6.5L12 16.9l-6 3.3 1.4-6.5L2.5 9.200l6.6-.7z"/></svg>';
+var CHK='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 window.openTopPart=function(pid){
   var p=DB.find(function(x){return x.id===pid;});if(!p||!C.uid)return;
-  var until=(SHOP.topParts||{})[pid],on=until>Date.now();
-  document.getElementById('modalBox').innerHTML='<h3>TOP tovar</h3>'+
-    '<div class="tg-hero" style="background:#fff7dc"><div class="tg-ic" style="background:#ffcf3d;color:#10202f"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.300l7-.8z"/></svg></div><p><b>'+e(p.name)+'</b> '+GROW.TOPP_DAYS+' kun davomida bosh sahifadagi lentaning <b>eng tepasida</b> turadi va TOP belgisi bilan ajralib turadi.</p></div>'+
-    (on?'<div class="tg-ok">Hozir faol: yana '+Math.ceil((until-Date.now())/864e5)+' kun</div>':'')+
-    '<div class="xl-sum" style="grid-template-columns:1fr 1fr"><div><b>'+GROW.TOPP_PRICE.toLocaleString('ru-RU')+' so\'m</b><span>narxi</span></div><div><b>'+GROW.TOPP_DAYS+' kun</b><span>muddat</span></div></div>'+
-    '<div class="field"><label>Qanday to\'lanadi</label><div class="top-pay">'+(C.settings.payInfo?e(C.settings.payInfo).replace(/\n/g,'<br>'):'To\'lov ma\'lumoti tez orada qo\'shiladi. Administrator bilan bog\'laning.')+'</div></div>'+
-    '<div class="field"><label>Izoh</label><input id="tpp_note" placeholder="Izoh (ixtiyoriy): chek raqami yoki vaqt"></div>'+
-    '<button class="big-btn" id="tppBtn" onclick="sendTopPart(\''+pid+'\')">To\'ladim, so\'rov yuborish</button><button class="btn-cancel" onclick="closeModal()">Yopish</button>';
+  var until=(SHOP.topParts||{})[pid],on=until>Date.now(),D=GROW.TOPP_DAYS,pay=(C.settings.payInfo||'').trim();
+  var ben=[L('Bosh sahifadagi lentaning eng tepasida turadi','Стоит в самом верху ленты на главной'),L('Sariq «TOP» belgisi bilan ajralib turadi','Выделяется жёлтым значком «TOP»'),L('Ko\'proq haridor ko\'radi va savatga soladi','Больше покупателей видят и добавляют в корзину')];
+  document.getElementById('modalBox').innerHTML='<h3>'+L('TOP tovar','TOP товар')+'</h3>'+
+    '<div class="tp-head"><div class="tp-img">'+(p.img?'<img src="'+p.img+'" alt="">':'<span>'+STAR+'</span>')+'<i>'+STAR+'</i></div>'+
+      '<div class="tp-m"><b>'+e(p.name)+'</b><span>'+money(p.price)+'</span>'+(on?'<em class="tp-on">'+L('Faol: yana ','Активен: ещё ')+Math.ceil((until-Date.now())/864e5)+L(' kun',' дн.')+'</em>':'')+'</div></div>'+
+    '<div class="tp-ben">'+ben.map(function(x){return '<div><span>'+CHK+'</span>'+x+'</div>';}).join('')+'</div>'+
+    '<div class="tp-price"><div><small>'+L('Narxi','Цена')+'</small><b>'+GROW.TOPP_PRICE.toLocaleString('ru-RU')+' '+L('so\'m','сум')+'</b></div><div><small>'+L('Muddat','Срок')+'</small><b>'+D+' '+L('kun','дня')+'</b></div></div>'+
+    '<div class="tp-pay"><small>'+L('To\'lov uchun','Для оплаты')+'</small>'+(pay?'<div class="tp-pv">'+e(pay).replace(/\n/g,'<br>')+'</div><button class="tp-copy" onclick="tpCopy()">'+L('Nusxalash','Копировать')+'</button>':'<div class="tp-pv muted">'+L('To\'lov ma\'lumoti tez orada qo\'shiladi','Реквизиты скоро появятся')+'</div>')+'</div>'+
+    '<div class="field"><input id="tpp_note" placeholder="'+L('Izoh: chek raqami yoki vaqt (ixtiyoriy)','Комментарий: номер чека или время (необязательно)')+'"></div>'+
+    '<button class="big-btn" id="tppBtn" onclick="sendTopPart(\''+pid+'\')">'+L('To\'ladim, so\'rov yuborish','Оплатил, отправить заявку')+'</button>'+
+    '<div class="tp-note">'+L('Administrator to\'lovni tekshirib, TOP\'ni yoqadi','Администратор проверит оплату и включит TOP')+'</div>';
   openModal();
 };
+window.tpCopy=function(){var t=(C.settings.payInfo||'').match(/\d[\d ]{11,}\d/);t=t?t[0].replace(/\s/g,''):(C.settings.payInfo||'');try{navigator.clipboard.writeText(t).then(function(){toast(L('Nusxalandi ✓','Скопировано ✓'));});}catch(x){}};
 window.sendTopPart=function(pid){
   var p=DB.find(function(x){return x.id===pid;});if(!p)return;var b=document.getElementById('tppBtn');b.disabled=true;
   F.setDoc(F.doc(C.db,'topRequests',C.uid+'_'+Date.now()),{shopId:C.uid,shopName:SHOP.name||'',phone:(session&&session.phone)||SHOP.phone||'',kind:'part',partId:pid,partName:p.name,amount:GROW.TOPP_PRICE,days:GROW.TOPP_DAYS,note:val('tpp_note').trim(),status:'pending',createdAt:Date.now()})
