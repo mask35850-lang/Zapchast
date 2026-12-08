@@ -1571,6 +1571,24 @@ body.kb-open .ch-in{padding-bottom:10px!important;}
 .tp-pv.muted{color:var(--smoke);font-weight:500;padding-right:0;}
 .tp-copy{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:none;border-radius:10px;background:#e3eeff;color:var(--amber);font:inherit;font-weight:800;font-size:12.5px;padding:8px 10px;}
 .tp-note{text-align:center;font-size:12px;color:var(--smoke);margin-top:8px;}
+/* ombor kartalari: toza, haridor lentasi uslubida */
+.pgrid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;}
+.pcard{padding:0!important;gap:0!important;border:none!important;background:#fff!important;border-radius:16px!important;overflow:hidden;box-shadow:var(--gl-sh)!important;min-width:0;}
+html:not([data-theme="light"]) .pcard{background:var(--gl-bg)!important;}
+.pcard .pc-img{position:relative;aspect-ratio:1/1;height:auto!important;border-radius:0!important;background:#eef3f9!important;}
+.pcard .pc-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.pc-ph{font-size:46px;opacity:.6;}
+.pc-q{position:absolute;left:8px;bottom:8px;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:9px;background:rgba(255,255,255,.94);color:#138a52;box-shadow:0 2px 8px rgba(16,32,47,.15);}
+.pc-q.low,.pc-q.warn{color:#b54708;}
+.pc-q.no,.pcard.out .pc-q{background:#e5333a;color:#fff;}
+.pc-top{position:absolute;left:8px;top:8px;background:#ffcf3d;color:#10202f;font-size:10px;font-weight:800;padding:3px 7px;border-radius:7px;}
+.pcard.out .pc-img img{filter:grayscale(.6) brightness(.92);}
+.pcard .pc-n{padding:10px 11px 0;font-size:14.5px;font-weight:700;line-height:1.3;color:var(--chrome);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.pcard .pc-c{padding:2px 11px 0;font-size:12px;color:var(--smoke);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:15px;}
+.pcard .pc-p{padding:6px 11px 12px;font-size:16px;font-weight:800;color:var(--chrome);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pcard .pc-p.unset{color:#b54708;font-size:14px;}
+/* sahifa foni pastgacha bir xil (oq bo'lak qolmasin) */
+html[data-theme="light"],html[data-theme="light"] body{background:#f0f4f9!important;background-image:none!important;}
 
 </style>
 </head>
@@ -3798,11 +3816,13 @@ function renderCatalog(){
   if(!sorted.length){el.innerHTML=emptyBox('🔧','Bunday tovar topilmadi');return;}
   if(catView==='grid'){
     el.innerHTML='<div class="pgrid">'+sorted.map(p=>`
-      <div class="pcard" onclick="openPartDetail('${p.id}')">
-        <div class="pc-img">${p.img?'<img src="'+p.img+'">':'<span>Tovar rasmi</span>'}</div>
-        <div class="pc-n">${p.name}</div>
-        <div class="pc-c">${(p.cars||[]).join(', ')||p.art||''}</div>
-        <div class="pc-b">${p.price>0?'<span class="pc-p">'+money(p.price)+'</span>':'<span class="pc-p unset">Narxsiz</span>'}<span class="pc-s ${stockClass(p.qty)}">${p.qty<=0?'Tugagan':p.qty+' dona'}</span></div>
+      <div class="pcard${p.qty<=0?' out':''}" onclick="openPartDetail('${p.id}')">
+        <div class="pc-img">${p.img?'<img loading="lazy" src="'+p.img+'">':'<span class="pc-ph">'+(CAT_ICON[p.cat]||'📦')+'</span>'}
+          <span class="pc-q ${stockClass(p.qty)}">${p.qty<=0?'Tugagan':p.qty+' dona'}</span>
+          ${(SHOP.topParts||{})[p.id]>Date.now()?'<span class="pc-top">TOP</span>':''}</div>
+        <div class="pc-n">${chEsc(p.name)}</div>
+        <div class="pc-c">${chEsc((p.cars||[]).join(', ')||p.cat||'')}</div>
+        <div class="pc-p${p.price>0?'':' unset'}">${p.price>0?money(p.price):'Narxsiz'}</div>
       </div>`).join('')+'</div>';
     return;
   }
