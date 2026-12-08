@@ -2394,7 +2394,7 @@ function ruTranslate(root){
          .replace(/(\d+)\s*dona/g,'$1 шт')
          .replace(/va yana (\d+) ta/g,'и ещё $1')
          .replace(/Tugadi/g,'Закончилось')
-         .replace(/· (Dvigatel|Tormoz|Podveska|Elektrika|Kuzov|Filtr|Moy|Salon|Boshqa)\b/g,function(m,c){return '· '+({Dvigatel:'Двигатель',Tormoz:'Тормоз',Podveska:'Подвеска',Elektrika:'Электрика',Kuzov:'Кузов',Filtr:'Фильтр',Moy:'Масло',Salon:'Салон',Boshqa:'Другое'})[c];}).replace(/TOP TOVAR:/g,'TOP ТОВАР:').replace(/(\d) kun\b/g,'$1 дн.')
+         .replace(/· (Dvigatel|Tormoz|Podveska|Elektrika|Kuzov|Filtr|Moy|Salon|Boshqa)\b/g,function(m,c){return '· '+({Dvigatel:'Двигатель',Tormoz:'Тормоз',Podveska:'Подвеска',Elektrika:'Электрика',Kuzov:'Кузов',Filtr:'Фильтр',Moy:'Масло',Salon:'Салон',Boshqa:'Другое'})[c];}).replace(/TOP TOVAR:/g,'TOP ТОВАР:').replace(/Savdo dinamikasi/gi,'Динамика продаж').replace(/(\d) kun\b/g,'$1 дн.')
          .replace(/· foyda /g,'· прибыль ').replace(/(\d+) kun\b/g,'$1 дн.').replace(/Hali belgilanmagan/g,'Пока не отмечено').replace(/Yetkazib berish/g,'Доставка').replace(/: to'lov$/,': оплата')
          .replace(/(\d[\d\s\u00a0]*)\s*so'm/g,'$1 сум')
          .replace(/ta sotuv/g,'продаж')
@@ -2598,7 +2598,7 @@ function money(n){return n.toLocaleString('ru-RU')+' '+(SHOP.currency||"so'm");}
 function toast(m){m=(typeof tL==='function')?tL(m):m;const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('on'),1800);}
 function stockClass(q){const lim=SHOP.lowStock||5;return q<=0?'no':q<=lim?'low':'ok';}
 function stockText(q){const lim=SHOP.lowStock||5;return q<=0?'Tugagan':q<=lim?'Oz qoldi: '+q:'Bor: '+q;}
-function today(){return new Date().toISOString().slice(0,10);}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function val(id){return document.getElementById(id).value;}
 function emptyBox(em,t,btn){return '<div class="empty"><div class="em">'+em+'</div><p>'+t+'</p>'+(btn||'')+'</div>';}
 
@@ -4668,7 +4668,13 @@ function advanceOrder(oid){
     o.stockCut=true;save('zp_parts',DB);
   }
   o.status=s.next;
-  if(o.status==='done')o.date=today();
+  if(o.status==='done'){o.date=today();
+    // berilgan zakaz hisobotga sotuv bo'lib tushadi
+    if(!o.saleId){let cost=0;const items=(o.items||[]).map(i=>{const p=DB.find(x=>x.id===i.pid)||{};const c=p.cost||0;cost+=c*(i.qty||0);return {pid:i.pid,name:i.name,qty:i.qty,price:i.price,cost:c};});
+      const sub=items.reduce((a,i)=>a+i.price*i.qty,0),total=o.total||sub;
+      const sale={id:id(),date:today(),time:new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}),items,subtotal:sub,discount:Math.max(0,sub-total),total,cost,profit:total-cost,pay:o.pay||'naqd',orderId:o.id,staffName:o.online?'Onlayn zakaz':'',given:0,change:0};
+      SALES.unshift(sale);o.saleId=sale.id;save('zp_sales',SALES);}
+  }
   save('zp_orders',ORDERS);openOrderDetail(oid);renderOrders();renderAll();
   toast(ostatLabel(o)+' ✓');
 }
