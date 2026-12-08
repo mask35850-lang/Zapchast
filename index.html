@@ -1432,6 +1432,14 @@ background-size:240px 240px;animation:lgDrift 60s linear infinite;}
 .ch-in textarea{transition:height .15s ease;}
 .ab-del{border:none;border-radius:10px;padding:8px 10px;font:inherit;font-weight:700;font-size:12.5px;background:#fde5e6;color:#c0262d;cursor:pointer;}
 .ar-b{flex-wrap:wrap;justify-content:flex-end;}
+/* chat oynasi: orqadagi sahifa qimirlamaydi, klaviatura bilan to'g'ri ishlaydi */
+.chat-ov{z-index:1200!important;overscroll-behavior:contain;touch-action:pan-y;background:#eef3f9!important;}
+.chat-ov.on{top:var(--vvt,0px)!important;bottom:auto!important;height:var(--vvh,100%)!important;}
+.ch-body,.ib-list{overscroll-behavior:contain;}
+.ib-list{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+body.chat-lock{position:fixed!important;left:0;right:0;overflow:hidden!important;}
+body.chat-lock .nav,body.chat-lock #shopNav,body.chat-lock #custNav{visibility:hidden!important;}
+body.kb-open .ch-in{padding-bottom:10px!important;}
 
 </style>
 </head>
@@ -6423,6 +6431,29 @@ window.addEventListener('unhandledrejection',function(e){onErr((e.reason&&e.reas
 (function(){var sp=document.getElementById('splash');if(!sp)return;var done=0,t0=window.__spT||Date.now();
 function hide(){if(done)return;done=1;var w=Math.max(0,1500-(Date.now()-t0));setTimeout(function(){sp.classList.add('out');setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp);},520);},w);}
 if(document.readyState==='complete')hide();else window.addEventListener('load',hide);setTimeout(hide,6000);})();
+/* chat-lock: chat ochiq paytda orqadagi sahifani qotiramiz, oynani klaviatura ustiga moslaymiz */
+(function(){
+  var root=document.documentElement,body=document.body,y=0,locked=false;
+  function ovs(){return [document.getElementById('chatView'),document.getElementById('chatInbox')].filter(Boolean);}
+  function anyOn(){return ovs().some(function(o){return o.classList.contains('on');});}
+  function fit(){
+    var vv=window.visualViewport;
+    if(!vv||!locked){root.style.removeProperty('--vvh');root.style.removeProperty('--vvt');body.classList.remove('kb-open');return;}
+    root.style.setProperty('--vvh',Math.round(vv.height)+'px');root.style.setProperty('--vvt',Math.round(vv.offsetTop)+'px');
+    body.classList.toggle('kb-open',window.innerHeight-vv.height>120);
+    var b=document.getElementById('chBody');if(b&&document.activeElement&&document.activeElement.id==='chInput')b.scrollTop=b.scrollHeight;
+  }
+  function lock(){if(locked)return;locked=true;y=window.scrollY||0;body.style.top=(-y)+'px';body.classList.add('chat-lock');fit();}
+  function unlock(){if(!locked)return;locked=false;body.classList.remove('chat-lock','kb-open');body.style.top='';window.scrollTo(0,y);fit();}
+  function check(){anyOn()?lock():unlock();}
+  var mo=new MutationObserver(check);
+  function attach(){ovs().forEach(function(o){if(!o._lk){o._lk=1;mo.observe(o,{attributes:true,attributeFilter:['class']});
+    // faqat ichidagi ro'yxat suriladi; boshqa joyni sursa — hech narsa qimirlamaydi
+    o.addEventListener('touchmove',function(e){var sc=e.target.closest('.ch-body,.ib-list,textarea');if(!sc||sc.scrollHeight<=sc.clientHeight+1)e.preventDefault();},{passive:false});
+  }});}
+  attach();setTimeout(attach,1500);
+  if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit);}
+})();
 
 </script>
 </body>
