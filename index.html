@@ -5629,6 +5629,14 @@ function firstSync(){
   return Promise.all([F.getDocs(F.collection(C.db,'shops',u,'parts')),F.getDocs(F.collection(C.db,'shops',u,'rows')),F.getDoc(F.doc(C.db,'shops',u))]).then(function(r){
     var remoteEmpty=r[0].empty&&r[1].empty;
     var marker=localStorage.getItem('zp_cloud_uid');
+    if(remoteEmpty&&marker&&marker!==u){
+      // YANGI hisob, lekin telefonda BOSHQA do'konning ma'lumoti turibdi — uni yangi do'konga ko'chirmaymiz
+      try{localStorage.setItem('zp_local_backup',JSON.stringify({at:Date.now(),of:marker,parts:DB,sales:SALES,orders:ORDERS,customers:CUSTOMERS,staff:STAFF,reviews:REVIEWS,expenses:EXPENSES,debts:DEBTS,moves:MOVES,shop:SHOP}));}catch(e){}
+      Object.keys(SET).forEach(function(n){var v=(n==='reviews')?{parts:{},shop:[]}:[];SET[n](v);_save(LSK[n],v);});
+      SHOP={id:u,name:C._regName||(session&&session.name)||'Do\'kon',phone:C._regPhone||(session&&session.phone)||'',lang:SHOP.lang,currency:SHOP.currency,lowStock:SHOP.lowStock||5};_save('zp_shop',SHOP);
+      ['zp_autobackup','zp_recent','zp_chatseen_shop'].forEach(function(k){localStorage.removeItem(k);});
+      try{renderAll();renderShopProfile();setTopAv&&setTopAv();}catch(e){}
+    }
     if(remoteEmpty){
       // server bo'sh: telefondagi hamma narsani yuklaymiz
       C.synced={};Object.keys(GET).forEach(function(n){C.pend[n]=1;});C.pend.__shop=1;
@@ -5713,6 +5721,7 @@ doShopLogin=function(){
   if(pass.length<6){showLoginError('shopError','cPass','Parol kamida 6 belgi bo\'lsin');return;}
   if(reg&&pass!==val('cPass2')){showLoginError('shopError','cPass2','Parollar bir xil emas');return;}
   var btn=document.getElementById('cBtn');btn.disabled=true;var bt=btn.textContent;btn.textContent='Kuting…';
+  if(reg){C._regName=val('cShopName').trim();C._regPhone='+'+d;}else{C._regName=C._regPhone=null;}
   var p=reg?F.createUserWithEmailAndPassword(C.auth,emailOf(phone),pass):F.signInWithEmailAndPassword(C.auth,emailOf(phone),pass);
   p.then(function(cred){
     var u=cred.user;C.user=u;C.uid=u.uid;
