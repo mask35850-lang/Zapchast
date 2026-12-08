@@ -1274,7 +1274,7 @@ body{min-height:100%;}
 .nav{bottom:0!important;padding-bottom:env(safe-area-inset-bottom)!important;box-shadow:0 120px 0 0 var(--steel)!important;}
 .modal-bg{bottom:0!important;padding-bottom:0!important;}
 .modal{box-shadow:0 120px 0 0 var(--steel)!important;}
-html[data-theme="light"] .modal{box-shadow:0 120px 0 0 #f4f6f9!important;}
+html[data-theme="light"] .modal{box-shadow:0 120px 0 0 #fff!important;}
 .adm-err{padding:12px 14px;border-radius:12px;background:#fde5e6;color:#c0262d;font-size:13px;margin-bottom:12px;}
 
 /* ===== QARZLAR ===== */
@@ -1450,6 +1450,8 @@ body.kb-open .ch-in{padding-bottom:10px!important;}
 @keyframes vSpin{to{transform:rotate(360deg)}}
 .v-stop{border:none;border-radius:10px;padding:8px 14px;background:#e5333a;color:#fff;font:inherit;font-weight:800;font-size:13px;}
 .v-mic.rec{background:#e5333a!important;animation:vPulse 1.1s infinite;}
+.modal-actions .btn-danger{flex:1;min-height:50px;border:none;border-radius:14px;background:#e5333a;color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;}
+.modal-actions .btn-danger:active{transform:scale(.97);}
 
 </style>
 </head>
@@ -2870,8 +2872,8 @@ function saveStaff(){
 function delStaff(sid){
   const s=STAFF.find(x=>x.id===sid);
   document.getElementById('modalBox').innerHTML=`<h3>Xodimni o'chirish</h3>
-    <div style="font-size:13px;color:#e6e8ee;margin-bottom:16px;">${s.name} ni o'chirasizmi? Uning sotuv tarixi saqlanib qoladi.</div>
-    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Bekor</button><button class="btn-cancel" style="color:#f0616d;" onclick="doDelStaff('${sid}')">O'chirish</button></div>`;
+    <div style="font-size:13px;color:var(--smoke);margin-bottom:16px;">${s.name} ni o'chirasizmi? Uning sotuv tarixi saqlanib qoladi.</div>
+    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Bekor</button><button class="btn-danger" onclick="doDelStaff('${sid}')">O'chirish</button></div>`;
   openModal();
 }
 function doDelStaff(sid){STAFF=STAFF.filter(x=>x.id!==sid);save('zp_staff',STAFF);closeModal();renderShopProfile();toast('O\'chirildi');}
@@ -3010,8 +3012,8 @@ function pickLogo(){
 }
 function confirmLogout(){
   document.getElementById('modalBox').innerHTML=`<h3>Chiqishni tasdiqlang</h3>
-    <div style="font-size:13px;color:#e6e8ee;margin-bottom:16px;line-height:1.6;">Hisobdan chiqasizmi? Ma'lumotlar telefonda saqlanib qoladi, qayta kirsangiz ko'rinadi.</div>
-    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Bekor</button><button class="btn-cancel" style="color:#f0616d;" onclick="logout();closeModal()">Chiqish</button></div>`;
+    <div style="font-size:13px;color:var(--smoke);margin-bottom:16px;line-height:1.6;">Hisobdan chiqasizmi? Ma'lumotlar telefonda saqlanib qoladi, qayta kirsangiz ko'rinadi.</div>
+    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Bekor</button><button class="btn-danger" onclick="logout();closeModal()">Chiqish</button></div>`;
   openModal();
 }
 
@@ -3249,7 +3251,7 @@ function importData(){
         if(d._app!=='ZAPCHAST_BOZOR'){toast('Bu ZAPCHAST fayli emas');return;}
         // tasdiqlash
         document.getElementById('modalBox').innerHTML=`<h3>Tiklashni tasdiqlang</h3>
-          <div style="font-size:13px;color:#e6e8ee;line-height:1.7;margin-bottom:16px;">
+          <div style="font-size:13px;color:var(--smoke);line-height:1.7;margin-bottom:16px;">
             Fayl sanasi: <b style="color:#5fe3b0;">${(d._date||'').slice(0,10)}</b><br>
             Tovarlar: <b style="color:#5fe3b0;">${(d.parts||[]).length}</b> ta<br>
             Buyurtmalar: <b style="color:#5fe3b0;">${(d.orders||[]).length}</b> ta<br>
@@ -5179,7 +5181,7 @@ function openReviewModal(type,pid){
   _pickStars=0;
   const title=type==='part'?DB.find(x=>x.id===pid).name:(SHOP.name||'Do\'kon');
   document.getElementById('modalBox').innerHTML=`<h3>Baho berish</h3>
-    <div style="font-size:14px;color:#e6e8ee;text-align:center;margin-bottom:4px;">${title}</div>
+    <div style="font-size:14px;color:var(--smoke);text-align:center;margin-bottom:4px;">${title}</div>
     <div class="star-pick" id="starPick">
       ${[1,2,3,4,5].map(i=>`<span class="sp" data-s="${i}" onclick="pickStar(${i})">★</span>`).join('')}
     </div>
