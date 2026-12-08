@@ -8,10 +8,11 @@ service cloud.firestore {
     match /users/{uid} { allow read: if owner(uid) || isAdmin(); allow create, update: if owner(uid); }
     match /shops/{sid} {
       allow read: if true;
-      allow create: if (owner(sid) && !request.resource.data.keys().hasAny(['status', 'topUntil'])) || isAdmin();
-      allow update: if (owner(sid) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['status', 'topUntil'])) || isAdmin();
+      allow create: if (owner(sid) && !request.resource.data.keys().hasAny(['status', 'topUntil', 'topParts'])) || isAdmin();
+      allow update: if (owner(sid) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['status', 'topUntil', 'topParts'])) || isAdmin();
       allow delete: if isAdmin();
       match /parts/{pid} { allow read: if true; allow write: if owner(sid); }
+      match /stats/{day} { allow read: if owner(sid) || isAdmin(); allow create, update: if signed(); }
       match /rows/{rid} {
         allow read, write: if owner(sid);
         allow create: if rid.matches('orders~.*') && request.resource.data.k == 'orders' && request.resource.data.v.status == 'new' && request.resource.data.v.shopId == sid;
