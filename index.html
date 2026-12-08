@@ -5631,12 +5631,17 @@ function firstSync(){
   return Promise.all([F.getDocs(F.collection(C.db,'shops',u,'parts')),F.getDocs(F.collection(C.db,'shops',u,'rows')),F.getDoc(F.doc(C.db,'shops',u))]).then(function(r){
     var remoteEmpty=r[0].empty&&r[1].empty;
     var marker=localStorage.getItem('zp_cloud_uid');
-    if(remoteEmpty&&marker&&marker!==u){
-      // YANGI hisob, lekin telefonda BOSHQA do'konning ma'lumoti turibdi — uni yangi do'konga ko'chirmaymiz
+    if(marker&&marker!==u){
+      // Telefonda BOSHQA do'konning ma'lumoti turibdi: zaxiraga olib, tozalaymiz — hisoblar aralashmasin
       try{localStorage.setItem('zp_local_backup',JSON.stringify({at:Date.now(),of:marker,parts:DB,sales:SALES,orders:ORDERS,customers:CUSTOMERS,staff:STAFF,reviews:REVIEWS,expenses:EXPENSES,debts:DEBTS,moves:MOVES,shop:SHOP}));}catch(e){}
       Object.keys(SET).forEach(function(n){var v=(n==='reviews')?{parts:{},shop:[]}:[];SET[n](v);_save(LSK[n],v);});
-      SHOP={id:u,name:C._regName||(session&&session.name)||'Do\'kon',phone:C._regPhone||(session&&session.phone)||'',lang:SHOP.lang,currency:SHOP.currency,lowStock:SHOP.lowStock||5};_save('zp_shop',SHOP);
+      var keep={lang:SHOP.lang,currency:SHOP.currency,lowStock:SHOP.lowStock||5};
+      if(r[2].exists()){var rs=r[2].data();delete rs.ownerId;delete rs.updatedAt;delete rs.partsCount;SHOP=Object.assign(keep,rs,{id:u});}
+      else SHOP=Object.assign(keep,{id:u,name:C._regName||'Do\'kon',phone:C._regPhone||(session&&session.phone)||''});
+      _save('zp_shop',SHOP);
+      if(session&&session.role==='shop'){session.name=SHOP.name||session.name;_save('zp_session',session);}
       ['zp_autobackup','zp_recent','zp_chatseen_shop'].forEach(function(k){localStorage.removeItem(k);});
+      C.synced={};C.pend={};
       try{renderAll();renderShopProfile();setTopAv&&setTopAv();}catch(e){}
     }
     if(remoteEmpty){
@@ -5646,8 +5651,7 @@ function firstSync(){
         if(DB.length||SALES.length)toast('Ma\'lumotlaringiz serverga ko\'chirildi ✓');
       });
     }
-    if(marker!==u&&(DB.length||SALES.length)){
-      // boshqa hisob yoki yangi qurilma: eski mahalliy ma'lumotni zaxiraga olib qo'yamiz
+    if(!marker&&(DB.length||SALES.length)){
       try{localStorage.setItem('zp_local_backup',JSON.stringify({at:Date.now(),parts:DB,sales:SALES,orders:ORDERS,customers:CUSTOMERS,staff:STAFF,reviews:REVIEWS,expenses:EXPENSES,debts:DEBTS,moves:MOVES,shop:SHOP}));}catch(e){}
     }
     if(!r[2].exists()){C.pend.__shop=1;return flush();}
@@ -5655,17 +5659,19 @@ function firstSync(){
 }
 // Bir martalik tuzatish: xato bilan boshqa do'kon nusxasi tushib qolgan hisoblarni tozalaydi
 var FIX_UIDS=(window.__FIXUIDS||[]).concat(['YRgNyumlwta0VQIZ5IyOel7c89m1']);
+var FIX_NAMES={'YRgNyumlwta0VQIZ5IyOel7c89m1':'GM'};
 function fixDup(){
   var u=C.uid;if(!u||FIX_UIDS.indexOf(u)<0)return;
   F.getDoc(F.doc(C.db,'shops',u)).then(function(d){
-    if(d.exists()&&d.data().fx1)return;
+    if(d.exists()&&d.data().fx2)return;
     setTimeout(function(){
       if(C.uid!==u)return;
       Object.keys(SET).forEach(function(n){var v=(n==='reviews')?{parts:{},shop:[]}:[];SET[n](v);save(LSK[n],v);});
-      SHOP={id:u,name:SHOP.name||'Do\'kon',phone:(session&&session.phone)||'',lang:SHOP.lang,currency:SHOP.currency,lowStock:SHOP.lowStock||5,fx1:true,logo:'',banner:'',addr:'',about:'',telegram:'',instagram:'',loc:null,lat:null,lng:null,schedule:null,delivery:null,topUntil:0};save('zp_shop',SHOP);
+      SHOP={id:u,name:FIX_NAMES[u]||SHOP.name||'Do\'kon',phone:(session&&session.phone)||'',lang:SHOP.lang,currency:SHOP.currency,lowStock:SHOP.lowStock||5,fx2:true,logo:'',banner:'',addr:'',about:'',telegram:'',instagram:'',loc:null,lat:null,lng:null,schedule:null,delivery:null,topUntil:0};save('zp_shop',SHOP);
       ['zp_autobackup','zp_recent'].forEach(function(k){localStorage.removeItem(k);});
       // eski rasm/manzil maydonlarini serverdan ham olib tashlaymiz
       F.setDoc(F.doc(C.db,'shops',u),Object.assign(shopDoc(),{partsCount:0})).catch(function(e){console.warn(e);});
+      if(session){session.name=SHOP.name;_save('zp_session',session);}
       try{renderAll();renderShopProfile();setTopAv&&setTopAv();loadMeta();}catch(e){}
       toast('Do\'kon tozalandi — yangidan boshlashingiz mumkin');
     },5000);
