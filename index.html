@@ -1546,6 +1546,9 @@ body.kb-open .ch-in{padding-bottom:10px!important;}
 .ar-kind{color:#7a5a00!important;font-weight:800;}
 .bulk-b{margin-bottom:10px!important;background:#eef4ff!important;color:var(--amber)!important;font-weight:700!important;}
 .fd-bn img{max-height:190px;object-fit:cover;}
+/* katta, kvadrat rasmlar (ombor kartalari) */
+.pcard .pc-img{height:auto!important;aspect-ratio:1/1;border-radius:14px!important;}
+.pgrid{gap:10px!important;}
 
 </style>
 </head>
@@ -2277,6 +2280,47 @@ const RU_DICT={"Ovoz bilan":"Голосом","Shablonni to'ldirish":"Запол�
 "Mashinangiz yoki zapchast nomini yozing...":"Введите машину или название запчасти...",
 "Xabar yozing...":"Напишите сообщение...",
 "Pastda ko'rinadi":"Видно ниже",
+"Havolani ulashish":"Поделиться ссылкой",
+"TOP'ga chiqarish":"Поднять в TOP",
+"TOP faol":"TOP активен",
+"TOP tovar":"TOP товар",
+"Haridorlar qiziqishi":"Интерес покупателей",
+"bugun ko'rildi":"просмотров сегодня",
+"7 kunda ko'rildi":"просмотров за 7 дней",
+"do'konga kirdi":"зашли в магазин",
+"savatga soldi":"добавили в корзину",
+"Eng ko'p ko'rilgan tovarlar":"Самые просматриваемые товары",
+"Hali ko'rishlar yo'q. Tovarlaringiz havolasini ulashing — haridorlar keladi.":"Пока нет просмотров. Делитесь ссылками на товары — придут покупатели.",
+"do'kon":"магазинов",
+"kutilmoqda":"ожидают",
+"so'm tushum":"сум выручки",
+"Rad":"Отклонить",
+"Tasdiqlangan":"Подтверждено",
+"Rad etilgan":"Отклонено",
+"Kutilmoqda":"Ожидает",
+"narxi":"цена",
+"muddat":"срок",
+"Bosh sahifa banneri (reklama)":"Баннер на главной (реклама)",
+"Rasm tanlash":"Выбрать фото",
+"Olib tashlash":"Убрать",
+"Bannerni saqlash":"Сохранить баннер",
+"Rasm tanlanmagan":"Фото не выбрано",
+"Reklama":"Реклама",
+"Siz uchun":"Для вас",
+"Sevimlilar":"Избранное",
+"Hamma shahar":"Все города",
+"Mashinangizni tanlang":"Выберите машину",
+"Topildi":"Найдено",
+"Yana ko'rsatish":"Показать ещё",
+"↓ Arzonladi":"↓ Дешевле",
+"Do'konga o'tish ›":"В магазин ›",
+"Hamma do'konlardan kerakli zapchastni toping":"Найдите нужную запчасть во всех магазинах",
+"Zapchast, mashina yoki do'kon…":"Запчасть, машина или магазин…",
+"🖼 Rasmlardan tovar qo'shish (bir nechta)":"🖼 Добавить товары из фото (несколько)",
+"Havola nusxalandi ✓":"Ссылка скопирована ✓",
+"So'rov yuborildi. Tasdiqlangach TOP yoqiladi ✓":"Заявка отправлена. После подтверждения TOP включится ✓",
+"Bosilganda ochiladigan do'kon (Hisob ID) yoki havola":"Магазин (ID аккаунта) или ссылка при нажатии",
+"TOP uchun to'lov ma'lumoti (sotuvchilar ko'radi)":"Реквизиты для оплаты TOP (видят продавцы)",
 "Avval hisobga kiring":"Сначала войдите в аккаунт"
 };
 // modal/sahifa ochilganda til rus bo'lsa matnlarni almashtiradi
@@ -2310,6 +2354,7 @@ function ruTranslate(root){
          .replace(/(\d+)\s*dona/g,'$1 шт')
          .replace(/va yana (\d+) ta/g,'и ещё $1')
          .replace(/Tugadi/g,'Закончилось')
+         .replace(/· (Dvigatel|Tormoz|Podveska|Elektrika|Kuzov|Filtr|Moy|Salon|Boshqa)\b/g,function(m,c){return '· '+({Dvigatel:'Двигатель',Tormoz:'Тормоз',Podveska:'Подвеска',Elektrika:'Электрика',Kuzov:'Кузов',Filtr:'Фильтр',Moy:'Масло',Salon:'Салон',Boshqa:'Другое'})[c];}).replace(/TOP TOVAR:/g,'TOP ТОВАР:').replace(/(\d) kun\b/g,'$1 дн.')
          .replace(/· foyda /g,'· прибыль ').replace(/(\d+) kun\b/g,'$1 дн.').replace(/Hali belgilanmagan/g,'Пока не отмечено').replace(/Yetkazib berish/g,'Доставка').replace(/: to'lov$/,': оплата')
          .replace(/(\d[\d\s\u00a0]*)\s*so'm/g,'$1 сум')
          .replace(/ta sotuv/g,'продаж')
@@ -3950,7 +3995,7 @@ function doPartImg(mode){
     r.onload=ev=>{
       const img=new Image();
       img.onload=()=>{
-        _tmpPartImg=sharpSquare(img,800,0.8);
+        _tmpPartImg=sharpSquare(img,1080,0.86);
         const pick=document.getElementById('partImgPick');
         if(pick){pick.innerHTML=`<img src="${_tmpPartImg}"><div class="pip-edit"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>`;
           if(!document.querySelector('.pip-remove')){
@@ -3976,7 +4021,7 @@ function pickPartImgOld(){
     r.onload=ev=>{
       const img=new Image();
       img.onload=()=>{
-        _tmpPartImg=sharpSquare(img,800,0.8);
+        _tmpPartImg=sharpSquare(img,1080,0.86);
         const pick=document.getElementById('partImgPick');
         pick.innerHTML=`<img src="${_tmpPartImg}"><div class="pip-edit"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>`;
         if(!document.querySelector('.pip-remove')){
@@ -6356,8 +6401,8 @@ window.GROW={TOPP_PRICE:10000,TOPP_DAYS:3};
 window.shareLink=function(kind,shop,pid,title){
   var url=BASE+(kind==='p'?'?p='+encodeURIComponent(shop+'~'+pid):'?s='+encodeURIComponent(shop));
   var txt=title||'Zapchast Bozor';
-  if(navigator.share)navigator.share({title:txt,text:txt,url:url}).catch(function(){});
-  else{try{navigator.clipboard.writeText(url);toast('Havola nusxalandi ✓');}catch(x){prompt('Havola:',url);}}
+  var cp=function(){try{navigator.clipboard.writeText(url).then(function(){toast('Havola nusxalandi ✓');},function(){prompt('Havola:',url);});}catch(x){prompt('Havola:',url);}};
+  if(navigator.share)navigator.share({title:txt,text:txt+'\n'+url}).catch(function(err){if(!err||err.name!=='AbortError')cp();});else cp();return;
 };
 try{var qs=new URLSearchParams(location.search),dl=qs.get('p')?'p:'+qs.get('p'):qs.get('s')?'s:'+qs.get('s'):'';
   if(dl){sessionStorage.setItem('zp_dl',dl);history.replaceState(null,'',location.pathname);}}catch(x){}
@@ -6429,9 +6474,11 @@ var _opd=openPartDetail;openPartDetail=function(pid){_opd.apply(this,arguments);
   var mb=document.getElementById('modalBox');if(!mb||!C.uid||mb.querySelector('.gr-row'))return;var p=DB.find(function(x){return x.id===pid;});if(!p)return;
   var on=(SHOP.topParts||{})[pid]>Date.now();
   var d=document.createElement('div');d.className='gr-row';
-  d.innerHTML='<button class="gr-b" onclick="shareLink(\'p\',\''+C.uid+'\',\''+pid+'\',\''+String(p.name).replace(/[\'"\\]/g,'')+' — '+money(p.price)+'\')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Havolani ulashish</button>'+
+  d.innerHTML='<button class="gr-b gr-share"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Havolani ulashish</button>'+
     '<button class="gr-b top'+(on?' on':'')+'" onclick="openTopPart(\''+pid+'\')"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/></svg>'+(on?'TOP faol':'TOP\'ga chiqarish')+'</button>';
+  d.querySelector('.gr-share').onclick=function(){shareLink('p',C.uid,pid,p.name+' — '+money(p.price));};
   var h=mb.querySelector('h3');(h||mb.firstElementChild).insertAdjacentElement('afterend',d);
+  if(SHOP.lang==='ru')try{ruTranslate(d);}catch(x){}
 };
 /* haridor tovar oynasida ulashish tugmasi */
 var _ocp=openCustPart;openCustPart=function(pid){_ocp.apply(this,arguments);
@@ -6445,12 +6492,13 @@ var _ocp=openCustPart;openCustPart=function(pid){_ocp.apply(this,arguments);
 
 /* ---------- 6. BANNER (admin) ---------- */
 var BN={img:null,link:''};
-var _at=window.admTab;window.admTab=function(t){_at.apply(this,arguments);if(t!=='set')return;
+var _at=window.admTab;window.admTab=function(t){_at.apply(this,arguments);var ab=document.getElementById('admBody');if(SHOP.lang==='ru'&&ab)setTimeout(function(){try{ruTranslate(ab.parentNode||ab);}catch(x){}},0);if(t!=='set')return;
   var b=document.getElementById('admBody');if(!b||document.getElementById('bnBox'))return;var cur=C.settings.banner||{};BN={img:cur.img||null,link:cur.link||''};
   b.insertAdjacentHTML('beforeend','<div id="bnBox" class="bn-box"><div class="xl-lbl">Bosh sahifa banneri (reklama)</div><div class="bn-prev" id="bnPrev">'+(BN.img?'<img src="'+BN.img+'">':'<span>Rasm tanlanmagan</span>')+'</div>'+
     '<div class="bn-acts"><button class="gr-b" onclick="bnPick()">Rasm tanlash</button><button class="gr-b" onclick="bnClear()">Olib tashlash</button></div>'+
     '<div class="field"><label>Bosilganda ochiladigan do\'kon (Hisob ID) yoki havola</label><input id="bn_link" autocapitalize="off" placeholder="Do\'kon ID yoki https://..." value="'+e(BN.link)+'"></div>'+
     '<button class="big-btn" onclick="bnSave()">Bannerni saqlash</button></div>');
+  if(SHOP.lang==='ru')try{ruTranslate(document.getElementById('bnBox'));}catch(x){}
 };
 window.bnPick=function(){var i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=function(){var f=i.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){
   var W=1200,H=Math.round(W*Math.min(.5,Math.max(.25,im.height/im.width))),c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),sc=Math.max(W/im.width,H/im.height),w=im.width*sc,h=im.height*sc;
