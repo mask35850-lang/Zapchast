@@ -2509,7 +2509,7 @@ function renderShopProfile(){
   P.settings=()=>`
     <div class="prof-section">
       <h4>Sozlamalar</h4>
-      <div class="prof-row"><span class="pk">Valyuta</span><span class="pv">${SHOP.currency}</span></div>
+      <div class="prof-row"><span class="pk">Valyuta</span><span class="pv">${SHOP.currency||"so'm"}</span></div>
       <div class="prof-row"><span class="pk">Kam qolgan ogohlantirish</span><span class="pv">${SHOP.lowStock} donadan kam</span></div>
       <div class="prof-row"><span class="pk">Til</span><span class="pv">${SHOP.lang==='ru'?'Русский':'O\'zbekcha'}</span></div>
       <button class="prof-btn" style="margin-top:12px;" onclick="editSettings()">⚙ Sozlamalarni o'zgartirish</button>
@@ -2553,7 +2553,7 @@ function renderShopProfile(){
     <div class="prof-section" style="border-color:var(--amber-dim);">
       <h4>📊 ${t('today_stat')}</h4>
       <div class="prof-mini-stats">
-        <div class="pms"><div class="n">${todaySum.toLocaleString('ru-RU')}</div><div class="l">${t('sales_word')} (${SHOP.currency})</div></div>
+        <div class="pms"><div class="n">${todaySum.toLocaleString('ru-RU')}</div><div class="l">${t('sales_word')} (${SHOP.currency||"so'm"})</div></div>
         <div class="pms"><div class="n">${todaySales.length}</div><div class="l">${t('sold')}</div></div>
         <div class="pms"><div class="n">${newOrders}</div><div class="l">${t('nav_zakaz')}</div></div>
       </div>
@@ -2763,8 +2763,8 @@ function doDelStaff(sid){STAFF=STAFF.filter(x=>x.id!==sid);save('zp_staff',STAFF
 /* --- Aloqa va lokatsiya --- */
 function editContacts(){
   document.getElementById('modalBox').innerHTML=`<h3>${t('contacts')}</h3>
-    <div class="field"><label>Telegram (@ yoki havola)</label><input id="ct_tg" value="${SHOP.telegram}" placeholder="@zapchast_dokon"></div>
-    <div class="field"><label>Instagram</label><input id="ct_ig" value="${SHOP.instagram}" placeholder="@zapchast_dokon"></div>
+    <div class="field"><label>Telegram (@ yoki havola)</label><input id="ct_tg" value="${chEsc(SHOP.telegram??'')}" placeholder="@zapchast_dokon"></div>
+    <div class="field"><label>Instagram</label><input id="ct_ig" value="${chEsc(SHOP.instagram??'')}" placeholder="@zapchast_dokon"></div>
     <div class="field"><label>Do'kon joylashuvi (xaritada belgilang)</label>
       <div class="map-hint">Xaritani suring yoki bosing — belgi o'sha joyga qo'yiladi</div>
       <div class="map-wrap">
@@ -2824,13 +2824,13 @@ function saveContacts(){
 }
 function editShopInfo(){
   document.getElementById('modalBox').innerHTML=`<h3>Do'kon ma'lumotlari</h3>
-    <div class="field"><label>Do'kon nomi</label><input id="sh_name" value="${SHOP.name}" placeholder="masalan: Avto Graff"></div>
-    <div class="field"><label>Manzil</label><input id="sh_addr" value="${SHOP.addr}" placeholder="Toshkent, ..."></div>
-    <div class="field"><label>Telefon</label><input id="sh_phone" type="tel" value="${SHOP.phone}" placeholder="+998 ..."></div>
+    <div class="field"><label>Do'kon nomi</label><input id="sh_name" value="${chEsc(SHOP.name??'')}" placeholder="masalan: Avto Graff"></div>
+    <div class="field"><label>Manzil</label><input id="sh_addr" value="${chEsc(SHOP.addr??'')}" placeholder="Toshkent, ..."></div>
+    <div class="field"><label>Telefon</label><input id="sh_phone" type="tel" value="${chEsc(SHOP.phone??'')}" placeholder="+998 ..."></div>
     <div class="field"><label>Ish vaqti</label>
       <button class="prof-btn" style="margin:0;text-align:left;" onclick="closeModal();editSchedule();">🕐 ${SHOP.schedule?'Ish jadvalini o\'zgartirish':'Ish jadvalini sozlash (kun/soat)'}</button>
     </div>
-    <div class="field"><label>Do'kon haqida (mijoz ko'radi)</label><textarea id="sh_about" rows="3" placeholder="Original zapchastlar, kafolat...">${SHOP.about}</textarea></div>
+    <div class="field"><label>Do'kon haqida (mijoz ko'radi)</label><textarea id="sh_about" rows="3" placeholder="Original zapchastlar, kafolat...">${chEsc(SHOP.about||'')}</textarea></div>
     <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Bekor</button><button class="btn-save" onclick="saveShopInfo()">Saqlash</button></div>`;
   openModal();
 }
@@ -2850,7 +2850,7 @@ function editSettings(){
         <button class="${c==='y.e.'?'on':''}" data-cur="y.e." onclick="pickCur(this)">y.e.</button>
       </div></div>
     <div class="field"><label>Kam qolgan ogohlantirish (necha donadan kam bo'lsa qizil bo'lsin)</label>
-      <input id="st_low" type="number" inputmode="numeric" value="${SHOP.lowStock}" placeholder="5"></div>
+      <input id="st_low" type="number" inputmode="numeric" value="${chEsc(SHOP.lowStock??'')}" placeholder="5"></div>
     <div class="field"><label>Interfeys tili</label>
       <div class="seg">
         <button class="${SHOP.lang!=='ru'?'on':''}" data-lang="uz" onclick="pickLang(this)">O'zbekcha</button>
@@ -3079,8 +3079,8 @@ function openMap(){
 function openExternalMap(){window.open('https://maps.google.com/?q='+SHOP.lat+','+SHOP.lng,'_blank');}
 function editCustInfo(){
   document.getElementById('modalBox').innerHTML=`<h3>Ismni o'zgartirish</h3>
-    <div class="field"><label>Ism</label><input id="pf_name" value="${session.name}"></div>
-    <div class="field"><label>Telefon (o'zgarmaydi)</label><input value="${session.phone}" disabled></div>
+    <div class="field"><label>Ism</label><input id="pf_name" value="${chEsc(session.name||"")}"></div>
+    <div class="field"><label>Telefon (o'zgarmaydi)</label><input value="${chEsc(session.phone||"")}" disabled></div>
     <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Bekor</button><button class="btn-save" onclick="saveProfile()">Saqlash</button></div>`;
   openModal();
 }
@@ -4227,7 +4227,7 @@ function showCheck(sid){
       ${s.items.map(i=>`<div class="check-item"><div class="ci-name">${i.name}</div><div class="ci-calc"><span>${i.qty} × ${i.price.toLocaleString('ru-RU')}</span><span>${(i.price*i.qty).toLocaleString('ru-RU')}</span></div></div>`).join('')}
       <div class="check-div"></div>
       ${s.discount>0?'<div class="check-row"><span>Chegirma</span><span>−'+s.discount.toLocaleString('ru-RU')+'</span></div>':''}
-      <div class="check-row total"><span>JAMI</span><span>${s.total.toLocaleString('ru-RU')} ${SHOP.currency}</span></div>
+      <div class="check-row total"><span>JAMI</span><span>${s.total.toLocaleString('ru-RU')} ${SHOP.currency||"so'm"}</span></div>
       <div class="check-row"><span>To'lov</span><span>${PAYLBL[s.pay]||'Naqd'}</span></div>
       ${s.given>0?'<div class="check-row"><span>Berdi</span><span>'+s.given.toLocaleString('ru-RU')+'</span></div><div class="check-row"><span>Qaytim</span><span>'+s.change.toLocaleString('ru-RU')+'</span></div>':''}
       <div class="check-div"></div>
@@ -4248,7 +4248,7 @@ function shareCheck(sid){
   s.items.forEach(i=>{txt+=`${i.name}\n  ${i.qty} × ${i.price.toLocaleString('ru-RU')} = ${(i.price*i.qty).toLocaleString('ru-RU')}\n`;});
   txt+='----------------------------\n';
   if(s.discount>0)txt+=`Chegirma: −${s.discount.toLocaleString('ru-RU')}\n`;
-  txt+=`JAMI: ${s.total.toLocaleString('ru-RU')} ${SHOP.currency}\n`;
+  txt+=`JAMI: ${s.total.toLocaleString('ru-RU')} ${SHOP.currency||"so'm"}\n`;
   txt+=`To'lov: ${PAYLBL[s.pay]||'Naqd'}\n`;
   if(s.given>0)txt+=`Qaytim: ${s.change.toLocaleString('ru-RU')}\n`;
   txt+='\nRahmat! 🙏';
