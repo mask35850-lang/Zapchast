@@ -5,3 +5,6 @@ workers_dev = true
 
 [[kv_namespaces]]
 binding = "SUBS"
+
+[ai]
+binding = "AI"

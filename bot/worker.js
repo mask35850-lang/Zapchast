@@ -3,6 +3,8 @@
 //        KV binding SUBS
 const PROJECT = 'zapchast-81dfc';
 const BOT = 'zapchastbazar_bot';
+const API_KEY = 'AIzaSyAqS5EDh4ZZ4N0v3b3p_MvLuteuHyhDLIc'; // Firebase ochiq kaliti (maxfiy emas)
+const FS = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' };
 const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json', ...CORS } });
 const ok = (t) => new Response(t, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
@@ -55,6 +57,53 @@ async function notify(env, shopId, orderId) {
   return { ok: !!res.ok };
 }
 
+// Firebase hisobini tekshirish (ilovadan kelgan "token" haqiqiymi)
+async function whoIs(token) {
+  if (!token || typeof token !== 'string' || token.length > 4000) return null;
+  const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${API_KEY}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken: token }) });
+  if (!r.ok) return null;
+  const j = await r.json();
+  return (j.users && j.users[0]) || null;
+}
+async function dayLimit(env, key, max) {
+  const k = 'lim:' + key + ':' + new Date().toISOString().slice(0, 10);
+  const n = Number(await env.SUBS.get(k) || 0);
+  if (n >= max) return false;
+  await env.SUBS.put(k, String(n + 1), { expirationTtl: 60 * 60 * 26 });
+  return true;
+}
+
+// Ovozni matnga aylantirish (o'zbekcha ham)
+async function stt(env, b) {
+  if (!env.AI) return { ok: false, e: 'AI sozlanmagan' };
+  const u = await whoIs(b.token);
+  if (!u || !u.email) return { ok: false, e: 'auth' };
+  if (typeof b.audio !== 'string' || b.audio.length < 1000 || b.audio.length > 6000000) return { ok: false, e: 'audio' };
+  if (!(await dayLimit(env, 'stt:' + u.localId, 300))) return { ok: false, e: 'limit' };
+  const lang = ['uz', 'ru', 'en'].includes(b.lang) ? b.lang : 'uz';
+  const prompt = lang === 'ru' ? 'Долг, сумма, тысяч, миллион, телефон, тормозные колодки, фильтр.' : "Qarz, so'm, ming, million, telefon, tormoz kolodka, filtr, Akmal aka, uchun.";
+  const r = await env.AI.run('@cf/openai/whisper-large-v3-turbo', { audio: b.audio, language: lang, initial_prompt: prompt, vad_filter: true });
+  return { ok: true, text: ((r && r.text) || '').trim() };
+}
+
+// Haridor chatga yozsa — do'kon Telegram'iga xabar
+async function chatMsg(env, b) {
+  if (!okId(String(b.tid || '').replace('__', '_'))) return { ok: false, e: 'bad id' };
+  const r = await fetch(`${FS}/threads/${b.tid}`, { headers: { Authorization: 'Bearer ' + b.token } });
+  if (!r.ok) return { ok: false, e: 'no thread' };
+  const d = await r.json(), th = {};
+  for (const k in (d.fields || {})) th[k] = fv(d.fields[k]);
+  if (th.lastFrom !== 'cust' || !okId(th.shopId)) return { ok: true, skip: 1 };
+  const chat = await env.SUBS.get('shop:' + th.shopId);
+  if (!chat) return { ok: false, e: 'not linked' };
+  const gap = 'cm:' + b.tid;
+  if (await env.SUBS.get(gap)) return { ok: true, throttled: 1 };
+  await env.SUBS.put(gap, '1', { expirationTtl: 60 });
+  const t = `💬 <b>Yangi xabar</b>\n\n👤 ${esc(th.custName || 'Haridor')}${th.custPhone ? ' · ' + esc(th.custPhone) : ''}\n\n«${esc(String(th.last || '').slice(0, 300))}»\n\nIlovada 💬 bo'limida javob bering.`;
+  const res = await tg(env, 'sendMessage', { chat_id: chat, text: t, parse_mode: 'HTML' });
+  return { ok: !!res.ok };
+}
+
 async function onUpdate(env, u) {
   const m = u.message; if (!m || !m.text) return;
   const chat = m.chat.id, txt = m.text.trim();
@@ -102,6 +151,10 @@ export default {
     if (url.pathname === '/notify' && req.method === 'POST') {
       let b = {}; try { b = await req.json(); } catch (e) {}
       return J(await notify(env, b.shopId, b.orderId));
+    }
+    if ((url.pathname === '/stt' || url.pathname === '/chatmsg') && req.method === 'POST') {
+      let b = {}; try { b = await req.json(); } catch (e) {}
+      try { return J(url.pathname === '/stt' ? await stt(env, b) : await chatMsg(env, b)); } catch (e) { return J({ ok: false, e: String(e && e.message || e).slice(0, 200) }); }
     }
     if (url.pathname === '/status') {
       const s = url.searchParams.get('shop');

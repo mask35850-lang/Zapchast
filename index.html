@@ -1440,6 +1440,16 @@ background-size:240px 240px;animation:lgDrift 60s linear infinite;}
 body.chat-lock{position:fixed!important;left:0;right:0;overflow:hidden!important;}
 body.chat-lock .nav,body.chat-lock #shopNav,body.chat-lock #custNav{visibility:hidden!important;}
 body.kb-open .ch-in{padding-bottom:10px!important;}
+/* ovoz yozish paneli */
+.v-bar{display:none;}
+.v-bar.on{display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px 12px;border-radius:14px;background:#fff;box-shadow:var(--gl-sh);font-size:14px;font-weight:600;color:var(--chrome);animation:tgPop .35s var(--spring);}
+.v-bar span{flex:1;}
+.v-dot{width:12px;height:12px;border-radius:50%;background:#e5333a;box-shadow:0 0 0 0 rgba(229,51,58,.5);animation:vPulse 1.1s infinite;}
+@keyframes vPulse{0%{box-shadow:0 0 0 0 rgba(229,51,58,.55)}100%{box-shadow:0 0 0 12px rgba(229,51,58,0)}}
+.v-spin{width:16px;height:16px;border-radius:50%;border:2.5px solid #d7e1ec;border-top-color:var(--amber);animation:vSpin .8s linear infinite;}
+@keyframes vSpin{to{transform:rotate(360deg)}}
+.v-stop{border:none;border-radius:10px;padding:8px 14px;background:#e5333a;color:#fff;font:inherit;font-weight:800;font-size:13px;}
+.v-mic.rec{background:#e5333a!important;animation:vPulse 1.1s infinite;}
 
 </style>
 </head>
@@ -2065,7 +2075,111 @@ const RU_DICT={"Ovoz bilan":"Голосом","Shablonni to'ldirish":"Запол�
 "Mos mashinalar":"Подходящие машины","Holati":"Состояние",
 "⭐ Sharhlar va baholash":"⭐ Отзывы и оценка","Baho yo'q":"Нет оценок",
 "Hozircha tovarlar yo'q.":"Пока товаров нет.","Tez orada qo'shiladi.":"Скоро добавятся.",
-"Bunday zapchast topilmadi":"Такая запчасть не найдена"
+"Bunday zapchast topilmadi":"Такая запчасть не найдена",
+"Bajarilgan":"Выполнено",
+"Bitta faylda: umumiy hisobot, sotuvlar, ombor, zakazlar, qarzlar va xarajatlar. Buxgalterga yuborishga tayyor.":"В одном файле: общий отчёт, продажи, склад, заказы, долги и расходы. Готово для бухгалтера.",
+"Chat uchun do'kon hisobiga qayta kiring (Profil → Chiqish → Kirish)":"Для чата войдите в аккаунт магазина заново (Профиль → Выйти → Войти)",
+"Chegirma":"Скидка",
+"Chek":"Чек",
+"Chekni ko'rish va yuborish":"Открыть и отправить чек",
+"Chop etish":"Печать",
+"Dan":"С",
+"Davr":"Период",
+"Do'kon sahifasidan \"Sotuvchiga yozish\" ni bosing.":"На странице магазина нажмите «Написать продавцу».",
+"Excel faylni olish":"Скачать Excel",
+"Excel hisobot":"Отчёт Excel",
+"Gacha":"По",
+"Haridorlar yozganda shu yerda ko'rinadi.":"Сообщения покупателей появятся здесь.",
+"Izoh":"Комментарий",
+"Izoh (ixtiyoriy): chek raqami yoki vaqt":"Комментарий (необязательно): номер чека или время",
+"JAMI":"ИТОГО",
+"Jami xarid":"Всего покупок",
+"Ma'lumotni serverga saqlang":"Сохраните данные на сервере",
+"Masalan: \"Akmal aka 450 ming, telefon 90 111 22 33, tormoz kolodka uchun\"":"Например: «Акмал ака 450 тысяч, телефон 90 111 22 33, за тормозные колодки»",
+"O'tgan oy":"Прошлый месяц",
+"Oraliq summa":"Промежуточная сумма",
+"Qanday to'lanadi":"Как оплатить",
+"Qolgan qarz:":"Остаток долга:",
+"Rasm qilib yuborish":"Отправить картинкой",
+"Sana bo'yicha":"По датам",
+"Savatga qo'shildi ✓":"Добавлено в корзину ✓",
+"Sevimli":"Избранное",
+"Shu oy":"Этот месяц",
+"Summa (so'm)":"Сумма (сум)",
+"TOP reklama":"TOP реклама",
+"Telefon yo'qolsa ham ombor saqlanib qoladi":"Склад сохранится, даже если потеряете телефон",
+"To'ladim, so'rov yuborish":"Оплатил, отправить заявку",
+"To'lov ma'lumoti tez orada qo'shiladi. Administrator bilan bog'laning.":"Реквизиты скоро появятся. Свяжитесь с администратором.",
+"To'lov qilgach":"После оплаты",
+"To'lov turi":"Способ оплаты",
+"Tovarlar soni":"Количество товаров",
+"Xaridingiz uchun rahmat!":"Спасибо за покупку!",
+"Zapchast Bozor orqali":"Через Zapchast Bozor",
+"belgisi bilan ajralib turadi":"и выделяется значком",
+"birinchi":"первым",
+"sotuv":"продаж",
+"turadi va":"стоит",
+"tushum":"выручка",
+"so'm":"сум",
+"7 kun davomida do'koningiz katalogda":"7 дней ваш магазин в каталоге",
+"7 kun":"7 дней",
+"Bugun":"Сегодня",
+"Hammasi":"Все",
+"Sotuv yakunlandi":"Продажа завершена",
+"Yopish":"Закрыть",
+"Ochish":"Открыть",
+"Telegram bildirishnoma":"Уведомления в Telegram",
+"Telegram'ni ulash":"Подключить Telegram",
+"Qayta ulash":"Подключить заново",
+"Telegram ulangan ✓":"Telegram подключён ✓",
+"✓ Telegram ulangan":"✓ Telegram подключён",
+"Yangi zakaz kelsa darhol xabar oling":"Получайте уведомление о новом заказе",
+"Yangi zakazlar Telegram'ga keladi":"Новые заказы приходят в Telegram",
+"Yangi zakaz kelishi bilan Telegram'ingizga darhol xabar keladi: haridor ismi, telefoni, tovarlar va summa.":"Как только придёт заказ, в Telegram придёт сообщение: имя покупателя, телефон, товары и сумма.",
+"Pastdagi tugmani bosing — Telegram ochiladi":"Нажмите кнопку ниже — откроется Telegram",
+"«Do'koningiz ulandi» xabari keladi — tayyor":"Придёт сообщение «Магазин подключён» — готово",
+"TOP'ga chiqish":"Выйти в TOP",
+"Admin panel":"Админ панель",
+"Hisob ID":"ID аккаунта",
+"Nusxalash":"Копировать",
+"Saqlash":"Сохранить",
+"Bekor":"Отмена",
+"Ortga":"Назад",
+"So'rovlar":"Заявки",
+"Do'konlar":"Магазины",
+"Sozlama":"Настройка",
+"Tasdiqlash":"Подтвердить",
+"Rad etish":"Отклонить",
+"Blok":"Блок",
+"O'chirish":"Удалить",
+"Sizniki":"Ваш",
+"Kirish":"Вход",
+"Ro'yxatdan o'tish":"Регистрация",
+"Hozircha serversiz davom etish":"Пока продолжить без сервера",
+"Parol":"Пароль",
+"So'nggi sotuvlar":"Последние продажи",
+"Bu davrda sotuv yo'q.":"За этот период продаж нет",
+"Avto ehtiyot qismlar bozori":"Рынок автозапчастей",
+"Xabar yuborilmadi. Bosib qayta yuboring":"Сообщение не отправлено. Нажмите, чтобы повторить",
+"Telegram bot server manzili":"Адрес сервера Telegram-бота",
+"TOP uchun to'lov ma'lumoti":"Реквизиты для оплаты TOP",
+"Excel tayyor ✓":"Excel готов ✓",
+"Chek rasmi saqlandi ✓":"Картинка чека сохранена ✓",
+"Tayyorlanmoqda…":"Готовится…",
+"Do'kon o'chirildi":"Магазин удалён",
+"Saqlandi ✓":"Сохранено ✓",
+"Buyurtma do'konga yuborildi ✓":"Заказ отправлен в магазин ✓",
+"Yangi zakaz keldi!":"Пришёл новый заказ!",
+"masalan: Akmal aka":"например: Акмал ака",
+"masalan: tormoz kolodka":"например: тормозные колодки",
+"masalan: Click, 21:30":"например: Click, 21:30",
+"Gapiring yoki yozing...":"Говорите или пишите...",
+"Telefon: 90 123 45 67":"Телефон: 90 123 45 67",
+"Parol (kamida 6 belgi)":"Пароль (минимум 6 символов)",
+"Mashinangiz yoki zapchast nomini yozing...":"Введите машину или название запчасти...",
+"Xabar yozing...":"Напишите сообщение...",
+"Pastda ko'rinadi":"Видно ниже",
+"Avval hisobga kiring":"Сначала войдите в аккаунт"
 };
 // modal/sahifa ochilganda til rus bo'lsa matnlarni almashtiradi
 // DOM o'zgarganda avtomatik rus tarjima
@@ -2082,6 +2196,7 @@ function ruTranslate(root){
   if(!SHOP||SHOP.lang!=='ru')return;
   if(!root)root=document.getElementById('modalBox');
   if(!root)return;
+  try{root.querySelectorAll&&root.querySelectorAll('[placeholder]').forEach(function(el){const k=el.getAttribute('placeholder');if(RU_DICT[k])el.setAttribute('placeholder',RU_DICT[k]);});}catch(e){}
   const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);
   const nodes=[];while(walk.nextNode())nodes.push(walk.currentNode);
   nodes.forEach(n=>{
@@ -2097,6 +2212,7 @@ function ruTranslate(root){
          .replace(/(\d+)\s*dona/g,'$1 шт')
          .replace(/va yana (\d+) ta/g,'и ещё $1')
          .replace(/Tugadi/g,'Закончилось')
+         .replace(/· foyda /g,'· прибыль ').replace(/(\d+) kun\b/g,'$1 дн.').replace(/Hali belgilanmagan/g,'Пока не отмечено').replace(/Yetkazib berish/g,'Доставка').replace(/: to'lov$/,': оплата')
          .replace(/(\d[\d\s\u00a0]*)\s*so'm/g,'$1 сум')
          .replace(/ta sotuv/g,'продаж')
          .replace(/ta buyurtma/g,'заказов')
@@ -2296,7 +2412,7 @@ function restoreAutoBackup(){
   }catch(e){toast('Zaxira buzuq');}
 }
 function money(n){return n.toLocaleString('ru-RU')+' '+(SHOP.currency||"so'm");}
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('on'),1800);}
+function toast(m){m=(typeof tL==='function')?tL(m):m;const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('on'),1800);}
 function stockClass(q){const lim=SHOP.lowStock||5;return q<=0?'no':q<=lim?'low':'ok';}
 function stockText(q){const lim=SHOP.lowStock||5;return q<=0?'Tugagan':q<=lim?'Oz qoldi: '+q:'Bor: '+q;}
 function today(){return new Date().toISOString().slice(0,10);}
@@ -5932,6 +6048,13 @@ chThreads=function(role){
   return custAuth().then(function(u){return go('custUid',u.uid);}).catch(function(){return [];});
 };
 publishShop=function(){return Promise.resolve();};
+window.botCall=function(path,body){
+  var go=function(){var u=(C.settings.botUrl||'').replace(/\/+$/,'');if(!u)return Promise.reject(new Error('nobot'));
+    return fetch(u+path,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).then(function(r){return r.json();});};
+  if(C.settings.botUrl)return go();
+  return F.getDoc(F.doc(C.db,'settings','main')).then(function(d){if(d.exists())C.settings=Object.assign(C.settings,d.data());return go();});
+};
+window.cloudToken=function(){return C.user?C.user.getIdToken():Promise.reject(new Error('noauth'));};
 window.chWatch=function(tid,cb,onErr){
   var r=curRole();if(r==='cust'&&!(C.cauth&&C.cauth.currentUser)){onErr&&onErr();return null;}
   try{return F.onSnapshot(F.query(F.collection(dbFor(r),'threads',tid,'messages'),F.orderBy('t'),F.limit(300)),
@@ -5940,13 +6063,72 @@ window.chWatch=function(tid,cb,onErr){
 };
 // birinchi xabardan keyin suhbat allaqachon bor — xabar va sarlavhani parallel yozamiz
 chSend=(function(orig){var known={};return function(th,from,text){
-  if(!known[th.tid])return orig(th,from,text).then(function(r){known[th.tid]=1;return r;});
+  var ping=function(r){if(from==='cust'&&C.cauth&&C.cauth.currentUser){C.cauth.currentUser.getIdToken().then(function(tok){return botCall('/chatmsg',{token:tok,tid:th.tid});}).catch(function(){});}return r;};
+  if(!known[th.tid])return orig(th,from,text).then(function(r){known[th.tid]=1;return r;}).then(ping);
   var t=Date.now();
   return Promise.all([
     F.setDoc(F.doc(F.collection(dbFor(from),'threads',th.tid,'messages')),{from:from,text:String(text).slice(0,2000),t:t}),
     F.setDoc(F.doc(dbFor(from),'threads',th.tid),{shopId:th.shopId,shopName:th.shopName||'',custUid:th.custUid,custPhone:String(th.custPhone||''),custName:th.custName||'',last:String(text).slice(0,80),lastFrom:from,t:t},{merge:true})
-  ]);
+  ]).then(ping);
 };})(chSend);
+})();
+
+</script>
+<script id="vc-js">
+/* ===== O'ZBEKCHA OVOZ: yozib olib serverda matnga aylantiramiz (iPhone ilovasida ham ishlaydi) ===== */
+(function(){
+var REC=null;
+function canServer(){return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder&&window.CLOUD&&CLOUD.user&&window.botCall);}
+function b64(buf){var s='',u=new Uint8Array(buf),i,c=0x8000;for(i=0;i<u.length;i+=c)s+=String.fromCharCode.apply(null,u.subarray(i,i+c));return btoa(s);}
+function toWav(ab){
+  var AC=window.AudioContext||window.webkitAudioContext,ac=new AC();
+  return new Promise(function(res,rej){ac.decodeAudioData(ab,res,rej);}).then(function(buf){
+    try{ac.close();}catch(e){}
+    var len=Math.ceil(buf.duration*16000),off=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,len,16000);
+    var src=off.createBufferSource();src.buffer=buf;src.connect(off.destination);src.start(0);
+    return off.startRendering();
+  }).then(function(r){
+    var d=r.getChannelData(0),n=d.length,v=new DataView(new ArrayBuffer(44+n*2)),w=function(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+    w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+    v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+    for(var i=0;i<n;i++){var x=Math.max(-1,Math.min(1,d[i]));v.setInt16(44+i*2,x<0?x*0x8000:x*0x7fff,true);}
+    return v.buffer;
+  });
+}
+function bar(ta){var b=ta.parentNode.parentNode.querySelector('.v-bar');if(!b){b=document.createElement('div');b.className='v-bar';ta.parentNode.insertAdjacentElement('afterend',b);}return b;}
+function stop(){if(REC&&REC.mr&&REC.mr.state!=='inactive')REC.mr.stop();}
+function rec(btn,ta){
+  if(REC){stop();return;}
+  var lang=(window.SHOP&&SHOP.lang==='ru')?'ru':'uz',b=bar(ta);
+  navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}}).then(function(st){
+    var mr=new MediaRecorder(st),ch=[],t0=Date.now();REC={mr:mr,st:st};
+    mr.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data);};
+    btn.classList.add('rec');b.className='v-bar on';
+    var tick=function(){if(!REC)return;var s=Math.floor((Date.now()-t0)/1000);b.innerHTML='<i class="v-dot"></i><span>'+(lang==='ru'?'Говорите…':'Gapiring…')+' 0:'+String(s).padStart(2,'0')+'</span><button type="button" class="v-stop">'+(lang==='ru'?'Готово':'Tayyor')+'</button>';b.querySelector('.v-stop').onclick=stop;if(s>=25)stop();};
+    tick();REC.iv=setInterval(tick,500);
+    mr.onstop=function(){
+      clearInterval(REC.iv);st.getTracks().forEach(function(t){t.stop();});REC=null;btn.classList.remove('rec');
+      if(Date.now()-t0<700){b.className='v-bar';toast(lang==='ru'?'Держите кнопку и говорите':'Gapirib, keyin «Tayyor»ni bosing');return;}
+      b.innerHTML='<i class="v-spin"></i><span>'+(lang==='ru'?'Распознаю…':'Matnga aylantirilmoqda…')+'</span>';
+      var blob=new Blob(ch,{type:mr.mimeType||'audio/mp4'});
+      blob.arrayBuffer().then(toWav).then(function(w){return cloudToken().then(function(tok){return botCall('/stt',{token:tok,audio:b64(w),lang:lang});});})
+      .then(function(r){
+        b.className='v-bar';
+        if(!r||!r.ok){toast(r&&r.e==='limit'?'Bugungi limit tugadi':'Tushunolmadim, qayta urinib ko\'ring');return;}
+        if(!r.text){toast('Ovoz eshitilmadi, qayta urinib ko\'ring');return;}
+        ta.value=(ta.value?ta.value.trim()+' ':'')+r.text;ta.dispatchEvent(new Event('input'));
+        if(ta.dataset.auto&&window[ta.dataset.auto])window[ta.dataset.auto]();
+      }).catch(function(e){console.error(e);b.className='v-bar';toast('Internetni tekshiring');});
+    };
+    mr.start();
+  }).catch(function(e){console.error(e);b.className='v-bar';toast('Mikrofonga ruxsat bering: Sozlamalar → Safari → Mikrofon');});
+}
+var _old=window.vMic;
+window.vMic=function(btn,target,lang){
+  var ta=document.getElementById(target);
+  if(canServer())return rec(btn,ta);
+  return _old.apply(this,arguments);
+};
 })();
 
 </script>
