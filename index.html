@@ -1589,6 +1589,19 @@ html:not([data-theme="light"]) .pcard{background:var(--gl-bg)!important;}
 .pcard .pc-p.unset{color:#b54708;font-size:14px;}
 /* sahifa foni pastgacha bir xil (oq bo'lak qolmasin) */
 html[data-theme="light"],html[data-theme="light"] body{background:#f0f4f9!important;background-image:none!important;}
+/* xodim rejimi */
+body.staff-mode #shopNav button:nth-child(5){display:none!important;}
+body.staff-mode .field:has(#f_cost),body.staff-mode .pf-profit,body.staff-mode #pfProfit{display:none!important;}
+body.staff-mode #shopView .hero-strip .hs-profit{display:none!important;}
+.sm-hero{display:flex;gap:14px;align-items:center;background:#eef4ff;border-radius:16px;padding:14px;margin:4px 0 14px;}
+.sm-hero p{margin:0;font-size:14px;line-height:1.45;color:var(--chrome);}
+.sm-ic{flex:0 0 54px;height:54px;border-radius:16px;background:var(--amber);color:#fff;display:grid;place-items:center;}
+.sm-btn{margin:0 0 12px;}
+.sm-btn .cp-ic{background:#eef4ff!important;color:var(--amber)!important;}
+.sm-card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px;border-radius:20px;background:#fff;box-shadow:var(--gl-sh);}
+.sm-ava{width:72px;height:72px;border-radius:22px;background:linear-gradient(135deg,#2f86ff,#0a55c4);color:#fff;display:grid;place-items:center;font-size:30px;font-weight:800;margin-bottom:6px;}
+.sm-card b{font-size:20px;color:var(--chrome);}.sm-card span{font-size:13px;color:var(--smoke);}
+.shake{animation:shk .4s;}@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 
 </style>
 </head>
@@ -6333,15 +6346,26 @@ function addOwn(){
   var my=localStorage.getItem('zp_cloud_uid');if(!my)return [];
   var tp=(SHOP&&SHOP.topParts)||{},ct=cityOf(SHOP||{});return DB.filter(function(p){return p.price>0;}).map(function(p){return Object.assign({},p,{_shop:my,_shopName:(SHOP&&SHOP.name)||'',cars:p.cars||[],_ptop:tp[p.id]>Date.now()?1:0,_city:ct});});
 }
+/* lenta keshi (IndexedDB): ilova ochilganda darhol ko'rsatadi, serverdan kamroq o'qiydi */
+var IDB=null;function idb(){if(IDB)return IDB;IDB=new Promise(function(res){try{var r=indexedDB.open('zp_cache',1);r.onupgradeneeded=function(){r.result.createObjectStore('kv');};r.onsuccess=function(){res(r.result);};r.onerror=function(){res(null);};}catch(x){res(null);}});return IDB;}
+function cget(k){return idb().then(function(db){if(!db)return null;return new Promise(function(res){try{var q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=function(){res(q.result||null);};q.onerror=function(){res(null);};}catch(x){res(null);}});});}
+function cset(k,v){idb().then(function(db){if(!db)return;try{db.transaction('kv','readwrite').objectStore('kv').put(v,k);}catch(x){}});}
+var TTL=20*60*1000,PER_SHOP=30;
+function useFeed(all,at){FEED=all;FIDX={};window.CART_IDX=window.CART_IDX||{};all.forEach(function(x){FIDX[x.id]=x;if(!DB.find(function(p){return p.id===x.id;}))window.CART_IDX[x.id]=x;});loadedAt=at;}
+var cacheTried=false;
 function loadFeed(force){
+  if(!cacheTried&&!FEED.filter(function(x){return x._shop!==localStorage.getItem('zp_cloud_uid');}).length){cacheTried=true;
+    cget('feed').then(function(c){if(c&&c.items&&!loading&&!loadedAt){var own=addOwn(),oi={};own.forEach(function(x){oi[x.id]=1;});useFeed(own.concat(c.items.filter(function(x){return !oi[x.id];})),c.at);render();}
+      if(!c||Date.now()-c.at>TTL)loadFeed(true);else Promise.all([window.growSettings?growSettings():0,fetchRemoteShops()]).then(function(){render();try{window.growDeepLink&&growDeepLink();}catch(x){}}).catch(function(){});});
+    return;}
   if(!C||!C.ok||loading)return;
-  if(!force&&Date.now()-loadedAt<5*60*1000&&FEED.length)return;
+  if(!force&&Date.now()-loadedAt<TTL&&FEED.length)return;
   loading=true;
   (window.growSettings?growSettings():Promise.resolve()).then(function(){return fetchRemoteShops();}).then(function(){
     var shops=REMOTE_SHOPS.filter(function(s){return s.cloud;}).slice(0,25);
     return Promise.all(shops.map(function(s){
       if(s.loaded)return s;
-      return F.getDocs(F.collection(C.db,'shops',s.id,'parts')).then(function(qs){
+      return F.getDocs(F.query(F.collection(C.db,'shops',s.id,'parts'),F.orderBy('_t','desc'),F.limit(PER_SHOP))).then(function(qs){return qs.empty&&(s.cnt||0)>0?F.getDocs(F.collection(C.db,'shops',s.id,'parts')):qs;}).catch(function(){return F.getDocs(F.collection(C.db,'shops',s.id,'parts'));}).then(function(qs){
         var items=[];qs.forEach(function(d){var x=d.data();if(!(x.price>0))return;delete x.shopId;delete x.shopName;delete x._u;x.cars=x.cars||[];x._shop=s.id;x._shopName=s.name;items.push(x);});
         items.sort(function(a,b){return (b._t||0)-(a._t||0);});s.items=items;s.parts=items;s.loaded=true;return s;
       }).catch(function(){return s;});
@@ -6351,9 +6375,8 @@ function loadFeed(force){
     var own=addOwn(),seen={};
     all=own.concat(all).filter(function(x){var k=x._shop+'|'+x.id;if(seen[k])return false;seen[k]=1;return true;});
     all.sort(function(a,b){return ((b._ptop||0)-(a._ptop||0))||((b.qty>0)-(a.qty>0))||((b.img?1:0)-(a.img?1:0))||(b._top-a._top)||((b._t||0)-(a._t||0));});
-    FEED=all;FIDX={};window.CART_IDX=window.CART_IDX||{};
-    all.forEach(function(x){FIDX[x.id]=x;if(!DB.find(function(p){return p.id===x.id;}))window.CART_IDX[x.id]=x;});
-    loadedAt=Date.now();loading=false;render();try{window.growDeepLink&&growDeepLink();}catch(x){}
+    useFeed(all,Date.now());loading=false;render();
+    cset('feed',{at:Date.now(),items:all.filter(function(x){return x._shop!==localStorage.getItem('zp_cloud_uid');})});try{window.growDeepLink&&growDeepLink();}catch(x){}
   }).catch(function(err){console.warn(err);loading=false;render();});
 }
 var _find=findCustPart;
@@ -6575,6 +6598,88 @@ window.bulkPhotos=function(){var i=document.createElement('input');i.type='file'
     next();};i.click();};
 var _wm=openWarehouseMenu;openWarehouseMenu=function(){_wm.apply(this,arguments);var mb=document.getElementById('modalBox');if(!mb||mb.querySelector('.bulk-b'))return;
   var b=document.createElement('button');b.className='prof-btn bulk-b';b.innerHTML='🖼 Rasmlardan tovar qo\'shish (bir nechta)';b.onclick=bulkPhotos;var h=mb.querySelector('h3');h.insertAdjacentElement('afterend',b);};
+})();
+
+</script>
+<script id="st-js">
+/* ===== XODIM (KASSA) REJIMI: xodim sotadi, lekin tan narx, foyda, hisobot va sozlamalarni ko'rmaydi ===== */
+(function(){
+function L(u,r){return SHOP.lang==='ru'?r:u;}
+function e(x){return chEsc(x==null?'':String(x));}
+function hash(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode('zp:'+s)).then(function(b){return [].map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0');}).join('');});}
+function cur(){var id=localStorage.getItem('zp_staff_mode');return id?STAFF.find(function(s){return s.id===id;})||{id:id,name:L('Xodim','Сотрудник')}:null;}
+window.isStaffMode=function(){return !!localStorage.getItem('zp_staff_mode')&&session&&session.role==='shop';};
+function apply(){document.body.classList.toggle('staff-mode',isStaffMode());}
+
+/* --- yoqish --- */
+window.openStaffMode=function(){
+  if(!STAFF.length){toast(L('Avval xodim qo\'shing','Сначала добавьте сотрудника'));try{addStaff();}catch(x){}return;}
+  var has=!!localStorage.getItem('zp_opin');
+  document.getElementById('modalBox').innerHTML='<h3>'+L('Xodim rejimi','Режим сотрудника')+'</h3>'+
+    '<div class="sm-hero"><div class="sm-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>'+
+    '<p>'+L('Xodim sotuv qiladi va zakaz qabul qiladi. <b>Tan narx, foyda, hisobot va sozlamalar yashiriladi.</b> Chiqish faqat sizning PIN kodingiz bilan.','Сотрудник продаёт и принимает заказы. <b>Себестоимость, прибыль, отчёты и настройки скрыты.</b> Выход — только по вашему PIN.')+'</p></div>'+
+    '<div class="field"><label>'+L('Xodim','Сотрудник')+'</label><select id="sm_staff">'+STAFF.map(function(s){return '<option value="'+s.id+'">'+e(s.name)+'</option>';}).join('')+'</select></div>'+
+    '<div class="field"><label>'+(has?L('Sizning PIN kodingiz (egasi)','Ваш PIN (владелец)'):L('Egasi uchun PIN o\'ylab toping (4–6 raqam)','Придумайте PIN владельца (4–6 цифр)'))+'</label><input id="sm_pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••"></div>'+
+    (has?'':'<div class="field"><label>'+L('PIN ni takrorlang','Повторите PIN')+'</label><input id="sm_pin2" type="password" inputmode="numeric" maxlength="6" placeholder="••••"></div>')+
+    '<button class="big-btn" onclick="startStaffMode()">'+L('Xodim rejimini yoqish','Включить режим сотрудника')+'</button><button class="btn-cancel" onclick="closeModal()">'+L('Bekor','Отмена')+'</button>';
+  openModal();
+};
+window.startStaffMode=function(){
+  var pin=val('sm_pin').trim(),has=localStorage.getItem('zp_opin');
+  if(!/^\d{4,6}$/.test(pin)){toast(L('PIN 4–6 ta raqam bo\'lsin','PIN — 4–6 цифр'));return;}
+  if(!has&&pin!==val('sm_pin2').trim()){toast(L('PIN lar mos emas','PIN не совпадают'));return;}
+  hash(pin).then(function(h){
+    if(has&&h!==has){toast(L('PIN noto\'g\'ri','Неверный PIN'));return;}
+    if(!has)localStorage.setItem('zp_opin',h);
+    localStorage.setItem('zp_staff_mode',val('sm_staff'));
+    closeModal();apply();try{go('sale',document.querySelectorAll('#shopNav button')[1]);}catch(x){}renderAll();
+    toast(L('Xodim rejimi yoqildi','Режим сотрудника включён'));
+  });
+};
+/* --- chiqish --- */
+window.exitStaffMode=function(){
+  document.getElementById('modalBox').innerHTML='<h3>'+L('Egasi PIN kodi','PIN владельца')+'</h3><div class="field"><input id="sm_out" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autofocus></div>'+
+    '<button class="big-btn" onclick="doExitStaff()">'+L('Chiqish','Выйти')+'</button><button class="btn-cancel" onclick="closeModal()">'+L('Bekor','Отмена')+'</button>';
+  openModal();setTimeout(function(){var i=document.getElementById('sm_out');if(i)i.focus();},200);
+};
+window.doExitStaff=function(){hash(val('sm_out').trim()).then(function(h){
+  if(h!==localStorage.getItem('zp_opin')){toast(L('PIN noto\'g\'ri','Неверный PIN'));var i=document.getElementById('sm_out');if(i){i.value='';i.classList.add('shake');setTimeout(function(){i.classList.remove('shake');},500);}return;}
+  localStorage.removeItem('zp_staff_mode');closeModal();apply();renderAll();try{renderShopProfile();}catch(x){}toast(L('Egasi rejimi','Режим владельца'));});};
+
+/* --- cheklovlar --- */
+function block(){toast(L('Xodim rejimida yopiq','Недоступно в режиме сотрудника'));}
+var _go=go;go=function(s,btn){if(isStaffMode()&&s==='report'){block();return;}return _go.apply(this,arguments);};
+['openWarehouseMenu','exportReport','exportStock','openAdmin','openTop','openTopPart','editShopInfo','editSettings','editPayments','editContacts','addStaff','openImport','openInventory'].forEach(function(n){
+  var f=window[n];if(typeof f!=='function')return;
+  window[n]=function(){if(isStaffMode())return block();return f.apply(this,arguments);};
+  try{eval(n+'=window.'+n);}catch(x){}
+});
+var _opd=openPartDetail;openPartDetail=function(pid){_opd.apply(this,arguments);if(!isStaffMode())return;
+  var mb=document.getElementById('modalBox');if(!mb)return;
+  [].forEach.call(mb.querySelectorAll('.prof-row'),function(r){if(/Tan narx|Foyda|Себестоим|Прибыль|Ombor qiymati|Стоимость склада/i.test(r.textContent))r.remove();});
+  [].forEach.call(mb.querySelectorAll('.prof-section'),function(s){if(/Sotuv tarixi|История продаж/i.test(s.textContent))s.remove();});
+  var g=mb.querySelector('.gr-row .top');if(g)g.remove();
+  [].forEach.call(mb.querySelectorAll('button'),function(b){if(/Tahrirlash|Редакт|O'chirish|Удалить|Nusxa|Дублир/i.test(b.textContent))b.remove();});
+};
+var _ock=openCheckout;openCheckout=function(){_ock.apply(this,arguments);var s=cur(),sel=document.getElementById('ck_staff');if(s&&sel&&isStaffMode()){sel.value=s.id;sel.disabled=true;}};
+var _fs=finishSale;finishSale=function(){var s=cur(),sel=document.getElementById('ck_staff');if(s&&sel&&isStaffMode()){sel.disabled=false;sel.value=s.id;}return _fs.apply(this,arguments);};
+
+/* --- profil --- */
+var _rsp=renderShopProfile;renderShopProfile=function(){
+  if(!isStaffMode()){_rsp.apply(this,arguments);
+    var el=document.getElementById('shopProfileBody');if(el&&!document.getElementById('smBtn')){
+      var b=document.createElement('button');b.id='smBtn';b.className='cp-tg sm-btn';b.onclick=openStaffMode;
+      b.innerHTML='<span class="cp-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><span class="cp-t"><b>'+L('Xodim rejimi','Режим сотрудника')+'</b><small>'+L('Sotuvchiga telefonni bering — foyda yashirin','Дайте телефон продавцу — прибыль скрыта')+'</small></span><span class="cp-go">›</span>';
+      var cp=document.getElementById('cloudProf');(cp||el.firstElementChild||el).insertAdjacentElement(cp?'afterend':'beforebegin',b);}
+    return;}
+  var s=cur(),el=document.getElementById('shopProfileBody');if(!el)return;
+  var td=today(),mine=SALES.filter(function(x){return x.date===td&&x.staffId===s.id;}),sum=mine.reduce(function(a,x){return a+(x.total||0);},0);
+  el.innerHTML='<div class="sm-card"><div class="sm-ava">'+e((s.name||'?').charAt(0).toUpperCase())+'</div><b>'+e(s.name)+'</b><span>'+L('Xodim · ','Сотрудник · ')+e(SHOP.name||'')+'</span></div>'+
+    '<div class="gs-k" style="margin:12px 0"><div><b>'+mine.length+'</b><span>'+L('bugungi sotuvlarim','мои продажи сегодня')+'</span></div><div><b>'+money(sum)+'</b><span>'+L('summa','сумма')+'</span></div></div>'+
+    '<button class="big-btn" onclick="exitStaffMode()">🔒 '+L('Egasi rejimiga qaytish','Вернуться в режим владельца')+'</button>';
+};
+apply();
+var _ra=renderAll;renderAll=function(){apply();return _ra.apply(this,arguments);};
 })();
 
 </script>
@@ -7114,8 +7219,11 @@ window.addEventListener('unhandledrejection',function(e){onErr((e.reason&&e.reas
 
 
 /* sp-hide: kutish ekrani — ilova tayyor bo'lgach yumshoq yo'qoladi */
-(function(){var sp=document.getElementById('splash');if(!sp)return;var done=0,t0=window.__spT||Date.now();
-function hide(){if(done)return;done=1;var w=Math.max(0,1500-(Date.now()-t0));setTimeout(function(){sp.classList.add('out');setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp);},520);},w);}
+(function(){var sp=document.getElementById('splash');if(!sp)return;
+  // bir sessiyada faqat bir marta: yangilanish sababli qayta yuklansa — darhol yo'qoladi
+  try{if(sessionStorage.getItem('zp_sp')){sp.parentNode.removeChild(sp);return;}sessionStorage.setItem('zp_sp','1');}catch(e){}
+  var done=0,t0=window.__spT||Date.now();
+function hide(){if(done)return;done=1;var w=Math.max(0,900-(Date.now()-t0));setTimeout(function(){sp.classList.add('out');setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp);},520);},w);}
 if(document.readyState==='complete')hide();else window.addEventListener('load',hide);setTimeout(hide,6000);})();
 /* chat-lock: chat ochiq paytda orqadagi sahifani qotiramiz, oynani klaviatura ustiga moslaymiz */
 (function(){
