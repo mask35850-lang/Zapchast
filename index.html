@@ -6,8 +6,8 @@
 <title>Carmart</title>
 <!-- iPhone/Android ilova kabi ochilishi uchun -->
 <!--sp-start-->
-<script>window.__spT=Date.now();try{if(!sessionStorage.getItem('zp_sp'))document.documentElement.classList.add('sp-on');}catch(e){}try{var _t=JSON.parse(localStorage.getItem('zp_theme')||'"light"');if(_t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
-<style id="sp-css">html{background:#f5f8fd}html.sp-on.sp-on,html.sp-on.sp-on body{background:#0a1c4d!important}
+<script>window.__spT=Date.now();try{document.documentElement.classList.add(sessionStorage.getItem('zp_sp')?'sp-skip':'sp-on');}catch(e){}try{var _t=JSON.parse(localStorage.getItem('zp_theme')||'"light"');if(_t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
+<style id="sp-css">html{background:#f5f8fd}html.sp-on.sp-on,html.sp-on.sp-on body{background:#0a1c4d!important}html.sp-skip #splash{display:none!important}html.sp-fade,html.sp-fade body{transition:background-color .5s ease!important}
 #splash{position:fixed;inset:-100px 0;z-index:2147483000;overflow:hidden;background:linear-gradient(165deg,#12307a 0%,#0a1c4d 45%,#050d26 100%);color:#fff;font-family:-apple-system,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;transition:opacity .5s ease,transform .5s ease;}
 #splash.out{opacity:0;transform:scale(1.04);pointer-events:none;}
 #splash .sp-st{position:absolute;left:-40%;width:180%;height:120px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.05) 40%,rgba(255,255,255,.08) 50%,rgba(255,255,255,.05) 60%,transparent);transform:rotate(-24deg);top:8%}
@@ -63,7 +63,7 @@
 <script>
 if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
   window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update();}catch(e){}}).catch(()=>{});});
-  var _swR=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_swR)return;_swR=true;var go=()=>location.reload();if(document.getElementById('splash'))setTimeout(go,Math.max(0,2900-(Date.now()-(window.__spT||0))));else go();});
+  
 }
 </script>
 <style>
@@ -7544,7 +7544,7 @@ window.addEventListener('unhandledrejection',function(e){onErr((e.reason&&e.reas
   // bir sessiyada faqat bir marta: yangilanish sababli qayta yuklansa — darhol yo'qoladi
   try{if(sessionStorage.getItem('zp_sp')){sp.parentNode.removeChild(sp);un();return;}sessionStorage.setItem('zp_sp','1');}catch(e){}
   var done=0,t0=window.__spT||Date.now();
-  function hide(){if(done)return;done=1;var w=Math.max(0,2300-(Date.now()-t0));setTimeout(function(){sp.classList.add('out');setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp);un();},520);},w);}
+  function hide(){if(done)return;done=1;var w=Math.max(0,2300-(Date.now()-t0));setTimeout(function(){var h=document.documentElement;h.classList.add('sp-fade');sp.classList.add('out');un();setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp);h.classList.remove('sp-fade');},560);},w);}
   if(document.readyState==='complete')hide();else window.addEventListener('load',hide);setTimeout(hide,6000);
 })();
 /* chat-lock: chat ochiq paytda orqadagi sahifani qotiramiz, oynani klaviatura ustiga moslaymiz */
