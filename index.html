@@ -1664,6 +1664,13 @@ body.staff-mode #shopView .hero-strip .hs-profit{display:none!important;}
 .akt tfoot td{font-weight:800;background:#fff4cc;}
 .akt-r{margin:12px 0;font-size:13px;}.akt-sg{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:12px;margin-top:18px;}
 @media print{body.pr-printing *{visibility:hidden!important;}body.pr-printing #printArea,body.pr-printing #printArea *{visibility:visible!important;}body.pr-printing #printArea{position:fixed;left:0;top:0;width:100%;box-shadow:none;}}
+/* modal gorizontal qimirlamasin: sana maydoni va gridlar ekrandan chiqmasin */
+.modal{overflow-x:hidden!important;overscroll-behavior-x:none;touch-action:pan-y;}
+.modal *{min-width:0;}
+.modal input,.modal select,.modal textarea{max-width:100%;}
+.modal input[type="date"],.modal input[type="time"],.ks-day input[type="date"]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;text-align:left;}
+.modal input[type="date"]::-webkit-date-and-time-value{text-align:left;}
+.rc2b>*,.xl-per>*{min-width:0;}
 
 </style>
 </head>
@@ -7532,10 +7539,9 @@ window.addEventListener('unhandledrejection',function(e){onErr((e.reason&&e.reas
 /* sp-hide: kutish ekrani — ilova tayyor bo'lgach yumshoq yo'qoladi */
 (function(){var sp=document.getElementById('splash');if(!sp)return;
   // bir sessiyada faqat bir marta: yangilanish sababli qayta yuklansa — darhol yo'qoladi
-  function un(){document.documentElement.classList.remove('sp-on');var m=document.querySelector('meta[name=theme-color]');if(m&&m.content==='#12307a')m.content='#f1f5fa';}
-  try{if(sessionStorage.getItem('zp_sp')){sp.parentNode.removeChild(sp);un();return;}sessionStorage.setItem('zp_sp','1');}catch(e){}
+  try{if(sessionStorage.getItem('zp_sp')){sp.parentNode.removeChild(sp);return;}sessionStorage.setItem('zp_sp','1');}catch(e){}
   var done=0,t0=window.__spT||Date.now();
-function hide(){if(done)return;done=1;var w=Math.max(0,2300-(Date.now()-t0));setTimeout(function(){sp.classList.add('out');un();setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp);},520);},w);}
+function hide(){if(done)return;done=1;var w=Math.max(0,900-(Date.now()-t0));setTimeout(function(){sp.classList.add('out');setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp);},520);},w);}
 if(document.readyState==='complete')hide();else window.addEventListener('load',hide);setTimeout(hide,6000);})();
 /* chat-lock: chat ochiq paytda orqadagi sahifani qotiramiz, oynani klaviatura ustiga moslaymiz */
 (function(){
