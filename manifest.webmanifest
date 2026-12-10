@@ -1,13 +1,13 @@
 {
- "name": "ZAPCHAST BOZOR",
- "short_name": "ZAPCHAST",
- "description": "Avto ehtiyot qismlar: do'kon va mijoz",
+ "name": "Carmart",
+ "short_name": "Carmart",
+ "description": "Carmart — avto ehtiyot qismlar: do'kon va mijoz",
  "lang": "uz",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#f1f5fa",
+ "background_color": "#0a1c4d",
  "theme_color": "#f1f5fa",
  "categories": [
   "shopping",
@@ -15,19 +15,19 @@
  ],
  "icons": [
   {
-   "src": "icons/icon-192.png",
+   "src": "icons/icon-192.png?v=3",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icons/icon-512.png",
+   "src": "icons/icon-512.png?v=3",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icons/maskable-512.png",
+   "src": "icons/maskable-512.png?v=3",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"

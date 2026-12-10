@@ -3,63 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>ZAPCHAST BOZOR</title>
+<title>Carmart</title>
 <!-- iPhone/Android ilova kabi ochilishi uchun -->
 <!--sp-start-->
-<script>window.__spT=Date.now();try{var _t=JSON.parse(localStorage.getItem('zp_theme')||'"light"');if(_t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
-<style id="sp-css">html{background:#f5f8fd}
-#splash{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:radial-gradient(120% 70% at 50% 0%,#dfeaff 0%,rgba(223,234,255,0) 60%),radial-gradient(90% 60% at 50% 110%,#fff1c2 0%,rgba(255,241,194,0) 60%),#f5f8fd;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',system-ui,sans-serif;transition:opacity .45s ease,transform .45s ease;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow:hidden;}
+<script>window.__spT=Date.now();try{if(!sessionStorage.getItem('zp_sp'))document.documentElement.classList.add('sp-on');}catch(e){}try{var _t=JSON.parse(localStorage.getItem('zp_theme')||'"light"');if(_t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
+<style id="sp-css">html{background:#f5f8fd}html.sp-on{background:#0a1c4d}
+#splash{position:fixed;inset:0;z-index:2147483000;overflow:hidden;background:linear-gradient(165deg,#12307a 0%,#0a1c4d 45%,#050d26 100%);color:#fff;font-family:-apple-system,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;transition:opacity .5s ease,transform .5s ease;}
 #splash.out{opacity:0;transform:scale(1.04);pointer-events:none;}
-#splash .sp-stage{position:relative;width:320px;height:230px;}
-#splash .sp-car{position:absolute;left:10px;bottom:34px;width:300px;height:150px;z-index:3;animation:spIn 1s cubic-bezier(.2,.9,.3,1.1) both;}
-#splash .sp-body{animation:spBob .32s ease-in-out infinite;transform-origin:150px 114px;}
-#splash .sp-wh{animation:spSpin .45s linear infinite;}
-#splash .sp-beam{animation:spBeam 1.6s ease-in-out infinite;}
-#splash .sp-road{position:absolute;left:-40px;right:-40px;bottom:18px;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,#9fb3c8 0 26px,transparent 26px 46px);animation:spRoad .5s linear infinite;opacity:.8;}
-#splash .sp-shadow{position:absolute;left:44px;right:44px;bottom:26px;height:12px;border-radius:50%;background:rgba(16,32,47,.16);filter:blur(3px);z-index:2;}
-#splash .sp-spd{position:absolute;left:-6px;height:3px;border-radius:3px;background:#a9cbff;z-index:1;animation:spSpd .7s linear infinite;}
-#splash .sp-f{position:absolute;width:34px;height:34px;z-index:4;animation:spFloat 2.6s ease-in-out var(--d) infinite;opacity:0;}
-#splash .sp-f svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 4px rgba(16,32,47,.18));}
-@keyframes spIn{0%{transform:translateX(-130%)}100%{transform:none}}
-@keyframes spBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
-@keyframes spSpin{to{transform:rotate(360deg)}}
-@keyframes spRoad{to{background-position:-46px 0}}
-@keyframes spSpd{0%{transform:translateX(0) scaleX(.4);opacity:0}30%{opacity:1}100%{transform:translateX(-60px) scaleX(1);opacity:0}}
-@keyframes spBeam{0%,100%{width:0;opacity:0}50%{width:26px;opacity:.9}}
-@keyframes spFloat{0%{opacity:0;transform:translateY(16px) rotate(0) scale(.6)}25%{opacity:1}60%{opacity:1;transform:translateY(-14px) rotate(var(--r)) scale(1)}100%{opacity:0;transform:translateY(-34px) rotate(var(--r)) scale(.8)}}
-#splash .sp-wm{font-size:30px;font-weight:800;letter-spacing:-.6px;color:#10202f;animation:spUp .7s cubic-bezier(.2,.9,.3,1.2) both .1s}
-#splash .sp-wm b{color:#0a66e5;font-weight:800}
-#splash .sp-bar{width:150px;height:6px;border-radius:6px;background:rgba(10,102,229,.12);overflow:hidden;margin-top:-12px;animation:spUp .7s cubic-bezier(.2,.9,.3,1.2) both .2s}
-#splash .sp-bar i{display:block;width:40%;height:100%;border-radius:6px;background:linear-gradient(90deg,#0a66e5,#ffcf3d);animation:spLoad 1.1s ease-in-out infinite;}
-@keyframes spLoad{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
-@keyframes spUp{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
-#splash .sp-sub{font-size:13px;color:#5b6b7c;margin-top:-16px;animation:spUp .7s ease both .3s}
+#splash .sp-st{position:absolute;left:-40%;width:180%;height:120px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.05) 40%,rgba(255,255,255,.08) 50%,rgba(255,255,255,.05) 60%,transparent);transform:rotate(-24deg);top:8%}
+#splash .sp-st.b{top:58%;height:70px;opacity:.7}
+#splash .sp-ln{position:absolute;height:2px;border-radius:2px;right:100%;opacity:0;animation:spFly .55s cubic-bezier(.3,0,.2,1) forwards}
+#splash .sp-ln.l1{top:30%;width:120px;animation-delay:.05s;background:linear-gradient(90deg,transparent,#ffd45e)}
+#splash .sp-ln.l2{top:36%;width:180px;animation-delay:.14s;background:linear-gradient(90deg,transparent,#8fb8ff)}
+#splash .sp-ln.l3{top:42%;width:90px;animation-delay:.22s;background:linear-gradient(90deg,transparent,#fff)}
+#splash .sp-logo{position:absolute;left:50%;top:38%;width:200px;margin:-88px 0 0 -100px;animation:spBump .5s ease 1.1s}
+#splash .sp-logo svg{width:100%;display:block;overflow:visible}
+#splash .sp-seg{opacity:0;animation:spIn .7s cubic-bezier(.2,1.25,.3,1) forwards;animation-delay:calc(.3s + var(--k)*.12s)}
+#splash .sp-shine{opacity:0;animation:spSh .9s ease forwards 1.2s}
+#splash .sp-spk{opacity:0;transform-box:fill-box;transform-origin:center;animation:spSpk .8s ease forwards 1.45s}
+#splash .sp-spk.s2{animation-delay:1.65s}
+#splash .sp-wm{position:absolute;left:0;right:0;top:60%;text-align:center}
+#splash .sp-clip{display:inline-block;overflow:hidden;padding:0 4px 4px}
+#splash .sp-t{display:block;font-size:40px;font-weight:300;line-height:1.15;transform:translateY(110%);animation:spUp .7s cubic-bezier(.2,.9,.2,1) forwards 1.3s}
+#splash .sp-t b{font-weight:800;color:#ffcf3d}
+#splash .sp-sub{margin-top:8px;font-size:10px;font-weight:600;letter-spacing:.42em;padding-left:.42em;color:#a9b8d6;opacity:0;animation:spFade .8s ease forwards 1.8s}
+#splash .sp-dots{position:absolute;left:0;right:0;bottom:calc(54px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px;opacity:0;animation:spFade .5s ease forwards 2s}
+#splash .sp-dots i{width:8px;height:8px;border-radius:50%;background:#fff;animation:spBn 1s ease-in-out infinite}
+#splash .sp-dots i:nth-child(2){background:#8fb8ff;animation-delay:.15s}#splash .sp-dots i:nth-child(3){background:#ffcf3d;animation-delay:.3s}
+@keyframes spFly{0%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(160vw)}}
+@keyframes spIn{from{opacity:0;transform:translate(var(--x),var(--y))}to{opacity:1;transform:none}}
+@keyframes spBump{50%{transform:scale(1.06)}}
+@keyframes spSh{0%{opacity:1;transform:translateX(-170px)}100%{opacity:1;transform:translateX(210px)}}
+@keyframes spSpk{0%{opacity:0;transform:scale(0) rotate(0)}45%{opacity:1;transform:scale(1.15) rotate(40deg)}100%{opacity:0;transform:scale(0) rotate(90deg)}}
+@keyframes spUp{to{transform:none}}@keyframes spFade{to{opacity:1}}
+@keyframes spBn{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-8px);opacity:1}}
+@media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
-<link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1290x2796.png?v=2">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1179x2556.png?v=2">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1170x2532.png?v=2">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1284x2778.png?v=2">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1125x2436.png?v=2">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-828x1792.png?v=2">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1242x2688.png?v=2">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-750x1334.png?v=2">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1206x2622.png?v=2">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1320x2868.png?v=2">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1080x2340.png?v=2">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-640x1136.png?v=2">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1290x2796.png?v=3">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1179x2556.png?v=3">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1170x2532.png?v=3">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1284x2778.png?v=3">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1125x2436.png?v=3">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-828x1792.png?v=3">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1242x2688.png?v=3">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-750x1334.png?v=3">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1206x2622.png?v=3">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1320x2868.png?v=3">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1080x2340.png?v=3">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-640x1136.png?v=3">
 <!--sp-end-->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ZAPCHAST">
+<meta name="apple-mobile-web-app-title" content="Carmart">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#f1f5fa">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#f1f5fa"><script>if(document.documentElement.classList.contains('sp-on'))document.querySelector('meta[name=theme-color]').content='#12307a';</script>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png?v=3">
 <script>
 if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
   window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update();}catch(e){}}).catch(()=>{});});
-  var _swR=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_swR)return;_swR=true;location.reload();});
+  var _swR=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_swR)return;_swR=true;var go=()=>location.reload();if(document.getElementById('splash'))setTimeout(go,Math.max(0,2900-(Date.now()-(window.__spT||0))));else go();});
 }
 </script>
 <style>
@@ -1174,13 +1178,13 @@ body::before,body::after{display:none;}
 .pass-wrap input{padding-right:52px!important;}
 .login-form .lf-back{position:fixed!important;top:calc(14px + env(safe-area-inset-top))!important;left:10px!important;background:none!important;border:none!important;box-shadow:none!important;color:var(--amber)!important;font-size:16px!important;font-weight:600!important;padding:10px 12px 10px 6px!important;min-height:44px;}
 .login-form .lf-btn{margin-top:6px;}
-.lg-mark{background:#ffcf3d!important;}
+.lg-mark{background:linear-gradient(135deg,#5a96f5,#2450c0)!important;}
 .lg-mark svg{animation:bob 2.6s ease-in-out infinite!important;}
 .wm-row{display:flex;align-items:center;gap:10px;}
-.wm-ic{width:38px;height:38px;border-radius:11px;background:#ffcf3d;display:flex;align-items:center;justify-content:center;flex:none;animation:pop .6s var(--spring) both;}
+.wm-ic{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#5a96f5,#2450c0);display:flex;align-items:center;justify-content:center;flex:none;animation:pop .6s var(--spring) both;}
 .brand .wm{white-space:nowrap!important;font-size:20px!important;}.brand{min-width:0;}
 .topbar .user-chip .uc-nm{display:none!important;}.topbar .user-chip{padding:4px!important;}.brand .wm{font-size:21px!important;}
-.brand .wm-ic{all:unset;box-sizing:border-box;width:40px;height:40px;border-radius:12px;background:#ffcf3d;display:flex!important;align-items:center;justify-content:center;flex:none;animation:pop .6s var(--spring) both;}
+.brand .wm-ic{all:unset;box-sizing:border-box;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#5a96f5,#2450c0);display:flex!important;align-items:center;justify-content:center;flex:none;animation:pop .6s var(--spring) both;}
 .brand .wm-ic svg{width:28px!important;height:28px!important;display:block;margin:0!important;position:static!important;transform:none!important;stroke:none!important;animation:none!important;}
 .lg-mark svg{stroke:none!important;}
 
@@ -1664,25 +1668,12 @@ body.staff-mode #shopView .hero-strip .hs-profit{display:none!important;}
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><div class="sp-stage"><i class="sp-f" style="left:14%;top:18px;--d:0s;--r:180deg"><svg viewBox="0 0 40 40"><path d="M34.8 17.4 L38.9 18.2 L38.9 21.8 L34.8 22.6 L33.5 26.6 L36.4 29.7 L34.3 32.6 L30.4 30.8 L27.0 33.3 L27.5 37.4 L24.1 38.5 L22.1 34.9 L17.9 34.9 L15.9 38.5 L12.5 37.4 L13.0 33.3 L9.6 30.8 L5.7 32.6 L3.6 29.7 L6.5 26.6 L5.2 22.6 L1.1 21.8 L1.1 18.2 L5.2 17.4 L6.5 13.4 L3.6 10.3 L5.7 7.4 L9.6 9.2 L13.0 6.7 L12.5 2.6 L15.9 1.5 L17.9 5.1 L22.1 5.1 L24.1 1.5 L27.5 2.6 L27.0 6.7 L30.4 9.2 L34.3 7.4 L36.4 10.3 L33.5 13.4Z" fill="#ffcf3d" stroke="#10202f" stroke-width="1.6" stroke-linejoin="round"/><circle cx="20" cy="20" r="8" fill="#fff" stroke="#10202f" stroke-width="1.6"/><circle cx="20" cy="20" r="3" fill="#10202f"/></svg></i><i class="sp-f" style="left:78%;top:6px;--d:0.6s;--r:-160deg"><svg viewBox="0 0 40 40"><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="#0a66e5" stroke="#10202f" stroke-width="1.6" stroke-linejoin="round"/><circle cx="20" cy="20" r="7" fill="#eaf2ff" stroke="#10202f" stroke-width="1.6"/></svg></i><i class="sp-f" style="left:30%;top:-30px;--d:1.2s;--r:40deg"><svg viewBox="0 0 40 40"><path d="M27 4a9 9 0 00-8.6 11.6L5 29a3.500 3.500 0 005 5l13.400-13.400A9 9 0 0036 13l-5 5-5-1-1-5 5-5a9 9 0 00-3-3z" fill="#c3d0dd" stroke="#10202f" stroke-width="1.6" stroke-linejoin="round"/></svg></i><i class="sp-f" style="left:66%;top:-40px;--d:1.8s;--r:-30deg"><svg viewBox="0 0 40 40"><rect x="17" y="2" width="6" height="7" rx="1" fill="#c3d0dd" stroke="#10202f" stroke-width="1.5"/><rect x="14" y="9" width="12" height="13" rx="3" fill="#fff" stroke="#10202f" stroke-width="1.5"/><path d="M13 22h14l-1 6H14z" fill="#8fa3b8" stroke="#10202f" stroke-width="1.5"/><rect x="17" y="28" width="6" height="7" fill="#c3d0dd" stroke="#10202f" stroke-width="1.5"/></svg></i><i class="sp-spd" style="bottom:120px;width:40px;animation-delay:0s"></i><i class="sp-spd" style="bottom:95px;width:56px;animation-delay:0.25s"></i><i class="sp-spd" style="bottom:70px;width:34px;animation-delay:0.5s"></i><span class="sp-shadow"></span><svg class="sp-car" viewBox="0 0 300 150">
-<defs><linearGradient id="spb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a8dff"/><stop offset="1" stop-color="#0a55c4"/></linearGradient>
-<linearGradient id="spg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f2ff"/><stop offset="1" stop-color="#a9cbff"/></linearGradient></defs>
-<g class="sp-body">
-<path d="M28 112 L26 88 Q28 76 44 72 L92 62 L128 34 Q136 28 150 28 L206 28 Q220 28 230 38 L256 64 L274 70 Q286 74 286 88 L286 108 Q286 114 280 114 L28 114 Z" fill="url(#spb)" stroke="#10202f" stroke-width="4" stroke-linejoin="round"/>
-<path d="M104 66 L134 40 Q140 36 150 36 L176 36 L176 66 Z" fill="url(#spg2)" stroke="#10202f" stroke-width="3" stroke-linejoin="round"/>
-<path d="M186 36 L206 36 Q216 36 223 43 L244 66 L186 66 Z" fill="url(#spg2)" stroke="#10202f" stroke-width="3" stroke-linejoin="round"/>
-<path d="M30 92 H284" stroke="#ffcf3d" stroke-width="5"/>
-<rect x="160" y="74" width="16" height="4" rx="2" fill="#10202f"/><rect x="228" y="74" width="16" height="4" rx="2" fill="#10202f"/>
-<path d="M276 78 h10 v10 h-8 z" fill="#ffe680" stroke="#10202f" stroke-width="2"/><rect class="sp-beam" x="286" y="76" width="0" height="12" fill="#fff6b0"/>
-<path d="M26 82 h8 v12 h-8z" fill="#ff5a5a" stroke="#10202f" stroke-width="2"/>
-</g>
-<g class="sp-wh" style="transform-origin:78px 118px"><circle cx="78" cy="118" r="21" fill="#10202f"/><circle cx="78" cy="118" r="12" fill="#c3d0dd" stroke="#5b6b7c" stroke-width="1.6"/><path d="M78 106v24M66 118h24M69.5 109.5l17 17M86.5 109.5l-17 17" stroke="#5b6b7c" stroke-width="2"/><circle cx="78" cy="118" r="3.5" fill="#ffcf3d" stroke="#10202f" stroke-width="1.2"/></g><g class="sp-wh" style="transform-origin:236px 118px"><circle cx="236" cy="118" r="21" fill="#10202f"/><circle cx="236" cy="118" r="12" fill="#c3d0dd" stroke="#5b6b7c" stroke-width="1.6"/><path d="M236 106v24M224 118h24M227.5 109.5l17 17M244.5 109.5l-17 17" stroke="#5b6b7c" stroke-width="2"/><circle cx="236" cy="118" r="3.5" fill="#ffcf3d" stroke="#10202f" stroke-width="1.2"/></g>
-</svg><span class="sp-road"></span></div><div class="sp-wm">Zapchast <b>Bozor</b></div><div class="sp-bar"><i></i></div><div class="sp-sub">Avto ehtiyot qismlar bozori</div></div><!--/splash-->
+<div id="splash" aria-hidden="true"><div class="sp-st"></div><div class="sp-st b"></div><div class="sp-ln l1"></div><div class="sp-ln l2"></div><div class="sp-ln l3"></div><div class="sp-logo"><svg viewBox="0 8 118 104"><defs><linearGradient id="spB" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="80" y2="110"><stop offset="0" stop-color="#7fb0ff"/><stop offset="1" stop-color="#3a6fe6"/></linearGradient><linearGradient id="spS" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="spM"><path d="M58 98 H28 L14 84 V36 L28 22 H58 L76 60 L94 22 V98" fill="none" stroke="#fff" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="6"/></mask></defs><g class="sp-seg" style="--k:0;--x:-70px;--y:0px"><g transform="translate(9 0) skewX(-8)"><g mask="url(#spM)"><rect x="0" y="0" width="60" height="120" fill="url(#spB)"/></g></g></g><g class="sp-seg" style="--k:1;--x:0px;--y:-60px"><g transform="translate(9 0) skewX(-8)"><g mask="url(#spM)"><rect x="60" y="0" width="16" height="120" fill="#c3d8ff"/></g></g></g><g class="sp-seg" style="--k:2;--x:0px;--y:60px"><g transform="translate(9 0) skewX(-8)"><g mask="url(#spM)"><rect x="76" y="0" width="10.5" height="120" fill="#ffd45e"/></g></g></g><g class="sp-seg" style="--k:3;--x:70px;--y:0px"><g transform="translate(9 0) skewX(-8)"><g mask="url(#spM)"><rect x="86.5" y="0" width="34" height="120" fill="#f0a820"/></g></g></g><g transform="translate(9 0) skewX(-8)"><g mask="url(#spM)"><rect class="sp-shine" x="0" y="-10" width="44" height="140" fill="url(#spS)" transform="skewX(-18)"/></g></g><path class="sp-spk" d="M104 12 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5z" fill="#fff"/><path class="sp-spk s2" d="M16 96 l1.8 5 5 1.8 -5 1.8 -1.8 5 -1.8 -5 -5 -1.8 5 -1.8z" fill="#ffd45e"/></svg></div><div class="sp-wm"><span class="sp-clip"><span class="sp-t">Car<b>Mart</b></span></span><div class="sp-sub">AVTO EHTIYOT QISMLAR</div></div><div class="sp-dots"><i></i><i></i><i></i></div></div><!--/splash-->
 
 <!-- ============ LOGIN ============ -->
 <div class="login-screen" id="loginScreen">
-  <div class="lg-mark"><svg viewBox="0 0 88 88" width="58" height="58" aria-hidden="true"><path d="M22 34h44l-4 36H26z" fill="#10202f"/><path d="M33 34v-6a11 11 0 0 1 22 0v6" fill="none" stroke="#10202f" stroke-width="5" stroke-linecap="round"/><path d="M36 44h16L36 60h16" fill="none" stroke="#ffcf3d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-  <h1 class="lg-wm">Zapchast <span>Bozor</span></h1>
+  <div class="lg-mark"><svg viewBox="-6 2 130 116" width="50" height="50" aria-hidden="true"><defs><mask id="lgM"><path d="M58 98 H28 L14 84 V36 L28 22 H58 L76 60 L94 22 V98" fill="none" stroke="#fff" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="6"/></mask></defs><g transform="translate(9 0) skewX(-8)"><g mask="url(#lgM)"><rect x="0" y="0" width="60" height="120" fill="#fff"/><rect x="60" y="0" width="16" height="120" fill="#cfe0ff"/><rect x="76" y="0" width="10.5" height="120" fill="#ffd45e"/><rect x="86.5" y="0" width="34" height="120" fill="#f0a820"/></g></g></svg></div>
+  <h1 class="lg-wm">Car<span>Mart</span></h1>
   <div class="sub lg-sub">Avto ehtiyot qismlar: do'kon va xaridor</div>
 
   <!-- rol tanlash -->
@@ -1730,7 +1721,7 @@ body.staff-mode #shopView .hero-strip .hs-profit{display:none!important;}
 <div id="app" style="display:none;">
   <div class="topbar">
     <div class="brand">
-      <div class="wm-row"><i class="wm-ic"><svg viewBox="0 0 88 88" width="26" height="26" aria-hidden="true"><path d="M22 34h44l-4 36H26z" fill="#10202f"/><path d="M33 34v-6a11 11 0 0 1 22 0v6" fill="none" stroke="#10202f" stroke-width="6" stroke-linecap="round"/><path d="M36 44h16L36 60h16" fill="none" stroke="#ffcf3d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h1 class="wm">Zapchast <span>Bozor</span></h1><span id="roleLabel" style="display:none">DO'KON</span></div>
+      <div class="wm-row"><i class="wm-ic"><svg viewBox="-6 2 130 116" width="28" height="28" aria-hidden="true"><defs><mask id="wmM"><path d="M58 98 H28 L14 84 V36 L28 22 H58 L76 60 L94 22 V98" fill="none" stroke="#fff" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="6"/></mask></defs><g transform="translate(9 0) skewX(-8)"><g mask="url(#wmM)"><rect x="0" y="0" width="60" height="120" fill="#fff"/><rect x="60" y="0" width="16" height="120" fill="#cfe0ff"/><rect x="76" y="0" width="10.5" height="120" fill="#ffd45e"/><rect x="86.5" y="0" width="34" height="120" fill="#f0a820"/></g></g></svg></i><h1 class="wm">Car<span>Mart</span></h1><span id="roleLabel" style="display:none">DO'KON</span></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;"><button class="chat-btn" id="chatBtn" onclick="openInbox()" aria-label="Xabarlar"><svg viewBox="0 0 24 24" fill="none"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><i id="chatDot"></i></button><div class="user-chip" onclick="openProfile()">
       <div class="uc-av" id="userAv">?</div>
@@ -1794,7 +1785,7 @@ body.staff-mode #shopView .hero-strip .hs-profit{display:none!important;}
       <!-- DO'KONLAR RO'YXATI (marketplace bosh sahifa) -->
       <div id="storesView">
         <div class="mkt-hero">
-          <div class="mkt-hero-title">Zapchast Bozor</div>
+          <div class="mkt-hero-title">Carmart</div>
           <div class="mkt-hero-sub">Do'konlardan kerakli qismni toping</div>
           <div class="searchwrap" style="margin-top:12px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#8b909e" stroke-width="2"/><path d="M21 21l-4-4" stroke="#8b909e" stroke-width="2"/></svg><input id="storeSearch" placeholder="Do'kon yoki zapchast qidiring..." oninput="renderStores()"></div>
         </div>
@@ -2282,7 +2273,7 @@ const RU_DICT={"Ovoz bilan":"Голосом","Shablonni to'ldirish":"Запол�
 "Juma":"Пятница","Shanba":"Суббота","Yakshanba":"Воскресенье",
 "Savat bo'sh. Katalogdan zapchast tanlang.":"Корзина пуста. Выберите запчасть из каталога.",
 "Savat bo'sh.":"Корзина пуста.","Katalogdan zapchast tanlang.":"Выберите запчасть из каталога.",
-"Zapchast Bozor":"Запчасть Базар","Do'konlardan kerakli qismni toping":"Найдите нужную деталь в магазинах",
+"Do'konlardan kerakli qismni toping":"Найдите нужную деталь в магазинах",
 "Do'kon yoki zapchast qidiring...":"Ищите магазин или запчасть...",
 "Sizniki":"Ваш","Zapchast do'koni":"Магазин запчастей",
 "Yaponcha avto":"Японские авто","Chevrolet / Daewoo":"Chevrolet / Daewoo","Nemis avtolari":"Немецкие авто","Kia / Hyundai":"Kia / Hyundai",
@@ -2339,7 +2330,7 @@ const RU_DICT={"Ovoz bilan":"Голосом","Shablonni to'ldirish":"Запол�
 "To'lov turi":"Способ оплаты",
 "Tovarlar soni":"Количество товаров",
 "Xaridingiz uchun rahmat!":"Спасибо за покупку!",
-"Zapchast Bozor orqali":"Через Zapchast Bozor",
+"Carmart orqali":"Через Carmart",
 "belgisi bilan ajralib turadi":"и выделяется значком",
 "birinchi":"первым",
 "sotuv":"продаж",
@@ -6543,7 +6534,7 @@ window.GROW={TOPP_PRICE:10000,TOPP_DAYS:3};
 /* ---------- 2. HAVOLA ULASHISH ---------- */
 window.shareLink=function(kind,shop,pid,title){
   var url=BASE+(kind==='p'?'?p='+encodeURIComponent(shop+'~'+pid):'?s='+encodeURIComponent(shop));
-  var txt=title||'Zapchast Bozor';
+  var txt=title||'Carmart';
   var cp=function(){try{navigator.clipboard.writeText(url).then(function(){toast('Havola nusxalandi ✓');},function(){prompt('Havola:',url);});}catch(x){prompt('Havola:',url);}};
   if(navigator.share)navigator.share({title:txt,text:txt+'\n'+url}).catch(function(err){if(!err||err.name!=='AbortError')cp();});else cp();return;
 };
@@ -7247,7 +7238,7 @@ function build(X){
   var er=exps.slice().sort(function(a,b){return String(a.date).localeCompare(String(b.date));}).map(function(e){return [dfmt(e.date),e.name||'',e.amount||0];});
   X.utils.book_append_sheet(wb,tableSheet(X,'Xarajatlar',sub,[{h:'Sana',w:11,c:1},{h:'Nomi',w:34},{h:'Summa',w:14,n:1}],er,[2]),'Xarajatlar');
 
-  wb.Props={Title:'Hisobot — '+shop,Author:'Zapchast Bozor',CreatedDate:new Date()};
+  wb.Props={Title:'Hisobot — '+shop,Author:'Carmart',CreatedDate:new Date()};
   return wb;
 }
 
@@ -7308,7 +7299,7 @@ var BAG='<svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 8h12l-1 12H
 function html(s){
   var logo=SHOP.logo?'<img src="'+SHOP.logo+'" class="rc-logo" alt="">':'<div class="rc-logo rc-mark">'+BAG+'</div>';
   return '<div class="rc" id="checkBox">'+
-    '<div class="rc-top">'+logo+'<div class="rc-shop">'+e(SHOP.name||'Zapchast Bozor')+'</div>'+
+    '<div class="rc-top">'+logo+'<div class="rc-shop">'+e(SHOP.name||'Carmart')+'</div>'+
       (SHOP.addr?'<div class="rc-sub">'+e(SHOP.addr)+'</div>':'')+(SHOP.phone?'<div class="rc-sub">'+e(SHOP.phone)+'</div>':'')+'</div>'+
     '<div class="rc-meta"><div><span>Chek</span><b>№ '+no(s)+'</b></div><div><span>Sana</span><b>'+e(dt(s))+'</b></div>'+(s.staffName?'<div><span>Sotuvchi</span><b>'+e(s.staffName)+'</b></div>':'')+'</div>'+
     '<div class="rc-cut"></div>'+
@@ -7321,7 +7312,7 @@ function html(s){
       (s.given>0?'<div class="rc-r"><span>Berildi</span><span>'+n(s.given)+'</span></div><div class="rc-r"><span>Qaytim</span><span>'+n(s.change)+'</span></div>':'')+
       '<div class="rc-r rc-cnt"><span>Tovarlar soni</span><span>'+qty(s)+' dona</span></div>'+
     '</div>'+
-    '<div class="rc-foot">Xaridingiz uchun rahmat!<small>Zapchast Bozor orqali</small></div>'+
+    '<div class="rc-foot">Xaridingiz uchun rahmat!<small>Carmart orqali</small></div>'+
   '</div>';
 }
 
@@ -7353,7 +7344,7 @@ window.showSaleDone=function(s){
 
 /* ---- matn ---- */
 function text(s){
-  var t=(SHOP.name||'Zapchast Bozor')+'\n';if(SHOP.addr)t+=SHOP.addr+'\n';if(SHOP.phone)t+=SHOP.phone+'\n';
+  var t=(SHOP.name||'Carmart')+'\n';if(SHOP.addr)t+=SHOP.addr+'\n';if(SHOP.phone)t+=SHOP.phone+'\n';
   t+='\nChek № '+no(s)+'\n'+dt(s)+'\n------------------------------\n';
   (s.items||[]).forEach(function(i){t+=i.name+'\n   '+i.qty+' × '+n(i.price)+' = '+n(i.price*i.qty)+'\n';});
   t+='------------------------------\n';
@@ -7388,7 +7379,7 @@ function draw(s,logo){
   else{x.fillStyle='#ffcf3d';x.beginPath();x.roundRect?x.roundRect((W-50)/2,y,50,50,14):x.rect((W-50)/2,y,50,50);x.fill();
     x.fillStyle='#10202f';x.fillRect(W/2-12,y+18,24,20);x.strokeStyle='#10202f';x.lineWidth=3;x.beginPath();x.arc(W/2,y+18,7,Math.PI,0);x.stroke();
     x.fillStyle='#ffcf3d';x.font='900 13px Arial';x.textAlign='center';x.fillText('Z',W/2,y+33);y+=62;}
-  x.textAlign='center';x.fillStyle='#10202f';x.font='800 22px '+F;x.fillText(SHOP.name||'Zapchast Bozor',W/2,y+8);y+=30;
+  x.textAlign='center';x.fillStyle='#10202f';x.font='800 22px '+F;x.fillText(SHOP.name||'Carmart',W/2,y+8);y+=30;
   x.fillStyle='#5b6b7c';x.font='14px '+F;
   if(SHOP.addr){x.fillText(SHOP.addr,W/2,y);y+=20;}if(SHOP.phone){x.fillText(SHOP.phone,W/2,y);y+=20;}
   y+=8;
@@ -7417,7 +7408,7 @@ function draw(s,logo){
   row('Tovarlar soni',qty(s)+' dona',y,'15px '+F,'15px '+F,'#5b6b7c','#10202f');y+=22;
   dash();y+=34;
   x.textAlign='center';x.fillStyle='#10202f';x.font='800 18px '+F;x.fillText('Xaridingiz uchun rahmat!',W/2,y);y+=22;
-  x.fillStyle='#8a99a8';x.font='13px '+F;x.fillText('Zapchast Bozor orqali',W/2,y);
+  x.fillStyle='#8a99a8';x.font='13px '+F;x.fillText('Carmart orqali',W/2,y);
   var fh=Math.ceil(y+26),o=document.createElement('canvas');o.width=W*SC;o.height=fh*SC;
   o.getContext('2d').drawImage(c,0,0,W*SC,fh*SC,0,0,W*SC,fh*SC);
   return o;
@@ -7541,9 +7532,10 @@ window.addEventListener('unhandledrejection',function(e){onErr((e.reason&&e.reas
 /* sp-hide: kutish ekrani — ilova tayyor bo'lgach yumshoq yo'qoladi */
 (function(){var sp=document.getElementById('splash');if(!sp)return;
   // bir sessiyada faqat bir marta: yangilanish sababli qayta yuklansa — darhol yo'qoladi
-  try{if(sessionStorage.getItem('zp_sp')){sp.parentNode.removeChild(sp);return;}sessionStorage.setItem('zp_sp','1');}catch(e){}
+  function un(){document.documentElement.classList.remove('sp-on');var m=document.querySelector('meta[name=theme-color]');if(m&&m.content==='#12307a')m.content='#f1f5fa';}
+  try{if(sessionStorage.getItem('zp_sp')){sp.parentNode.removeChild(sp);un();return;}sessionStorage.setItem('zp_sp','1');}catch(e){}
   var done=0,t0=window.__spT||Date.now();
-function hide(){if(done)return;done=1;var w=Math.max(0,900-(Date.now()-t0));setTimeout(function(){sp.classList.add('out');setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp);},520);},w);}
+function hide(){if(done)return;done=1;var w=Math.max(0,2300-(Date.now()-t0));setTimeout(function(){sp.classList.add('out');un();setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp);},520);},w);}
 if(document.readyState==='complete')hide();else window.addEventListener('load',hide);setTimeout(hide,6000);})();
 /* chat-lock: chat ochiq paytda orqadagi sahifani qotiramiz, oynani klaviatura ustiga moslaymiz */
 (function(){
