@@ -1675,6 +1675,32 @@ body.staff-mode #shopView .hero-strip .hs-profit{display:none!important;}
 /* fon sinxronlashda qayta chizish: kirish animatsiyalarisiz */
 html.quiet .screen *{animation-duration:.001s!important;animation-delay:0s!important;}
 
+/* ===== Qo'llanma (yo'riqnoma) ===== */
+#tour{position:fixed;inset:0;z-index:2147482500;display:none;touch-action:none;-webkit-tap-highlight-color:transparent;}
+#tour.on{display:block;}
+#tour .tr-hole{position:absolute;box-shadow:0 0 0 9999px rgba(6,12,28,.74),0 0 0 3px #ffcf3d,0 0 22px 4px rgba(255,207,61,.45);transition:left .32s cubic-bezier(.3,.8,.3,1),top .32s cubic-bezier(.3,.8,.3,1),width .32s cubic-bezier(.3,.8,.3,1),height .32s cubic-bezier(.3,.8,.3,1),border-radius .32s;pointer-events:none;}
+#tour .tr-card{position:absolute;box-sizing:border-box;background:#fff;color:#10202f;border-radius:20px;padding:14px 16px 14px;box-shadow:0 18px 50px rgba(0,0,0,.35);opacity:0;transform:translateY(8px) scale(.98);transition:opacity .22s ease,transform .22s ease,top .3s cubic-bezier(.3,.8,.3,1),left .3s cubic-bezier(.3,.8,.3,1);font-family:inherit;}
+#tour.show .tr-card{opacity:1;transform:none;}
+#tour .tr-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+#tour .tr-n{font-size:11px;font-weight:800;color:#0a66e5;background:#e3eeff;padding:3px 9px;border-radius:999px;letter-spacing:.02em;}
+#tour .tr-skip{all:unset;font-size:12.5px;font-weight:600;color:#7b8798;padding:6px 2px;cursor:pointer;}
+#tour .tr-t{font-size:17px;font-weight:800;letter-spacing:-.2px;margin:2px 0 4px;color:#10202f;}
+#tour .tr-d{font-size:14px;line-height:1.45;color:#3d4b5c;margin:0;}
+#tour .tr-dots{display:flex;gap:4px;justify-content:center;margin:12px 0 10px;flex-wrap:wrap;}
+#tour .tr-dots i{width:5px;height:5px;border-radius:50%;background:#d5dde8;}
+#tour .tr-dots i.on{width:16px;border-radius:3px;background:#0a66e5;}
+#tour .tr-act{display:flex;gap:8px;}
+#tour .tr-act button{all:unset;box-sizing:border-box;flex:1;text-align:center;padding:12px 10px;border-radius:13px;font-size:14.5px;font-weight:700;cursor:pointer;}
+#tour .tr-act .tr-back{background:#eef2f7;color:#10202f;flex:0 0 34%;}
+#tour .tr-act .tr-next{background:#0a66e5;color:#fff;box-shadow:0 6px 14px rgba(10,102,229,.3);}
+html.tr-lock,html.tr-lock body{overscroll-behavior:none;}
+.tr-help{display:flex;align-items:center;gap:12px;padding:13px 14px;margin:0 0 16px;border-radius:16px;background:linear-gradient(135deg,#0a66e5,#2450c0);color:#fff;cursor:pointer;box-shadow:0 8px 20px rgba(10,102,229,.25);}
+.tr-help .tr-hi{flex:none;width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:19px;font-weight:800;}
+.tr-help .tr-ht{flex:1;min-width:0;display:flex;flex-direction:column;}
+.tr-help .tr-ht b{font-size:15px;font-weight:800;}
+.tr-help .tr-ht small{font-size:12px;opacity:.85;margin-top:1px;}
+.tr-help .tr-hc{font-size:22px;opacity:.8;}
+
 </style>
 </head>
 <body>
@@ -6770,7 +6796,7 @@ var _ra=renderAll;renderAll=function(){apply();return _ra.apply(this,arguments);
 <script id="oc-js">
 /* ===== HISOB-KITOB (1C uslubida): Kirim hujjati, Yetkazib beruvchilar + Akt sverki, Qaytarish, Kassa ===== */
 (function(){
-function L(u,r){return (window.SHOP&&SHOP.lang==='ru')?r:u;}
+function L(u,r){return (typeof SHOP!=='undefined'&&SHOP&&SHOP.lang==='ru')?r:u;}
 function e(x){return chEsc(x==null?'':String(x));}
 function N(x){return Number(x||0).toLocaleString('ru-RU').replace(/ /g,' ');}
 function nowT(){return new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});}
@@ -7040,7 +7066,7 @@ function bar(ta){var b=ta.parentNode.parentNode.querySelector('.v-bar');if(!b){b
 function stop(){if(REC&&REC.mr&&REC.mr.state!=='inactive')REC.mr.stop();}
 function rec(btn,ta){
   if(REC){stop();return;}
-  var lang=(window.SHOP&&SHOP.lang==='ru')?'ru':'uz',b=bar(ta);
+  var lang=(typeof SHOP!=='undefined'&&SHOP&&SHOP.lang==='ru')?'ru':'uz',b=bar(ta);
   navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}}).then(function(st){
     var mr=new MediaRecorder(st),ch=[],t0=Date.now();REC={mr:mr,st:st};
     mr.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data);};
@@ -7448,6 +7474,205 @@ window.rcImage=function(sid){
 };
 window.__rcDraw=function(sid){var s=SALES.find(function(x){return x.id===sid;});return loadImg(SHOP.logo).then(function(l){return draw(s,l).toDataURL('image/png');});};
 
+})();
+
+</script>
+<script id="tr-js">
+/* ===== QO'LLANMA (yo'riqnoma): yangi foydalanuvchiga har bir tugmani ko'rsatib tushuntiradi ===== */
+(function(){
+function L(u,r){return (typeof SHOP!=='undefined'&&SHOP&&SHOP.lang==='ru')?r:u;}
+function q(s){try{return typeof s==='function'?s():document.querySelector(s);}catch(e){return null;}}
+function vis(el){if(!el)return false;var r=el.getBoundingClientRect();return r.width>4&&r.height>4&&getComputedStyle(el).visibility!=='hidden';}
+function fld(id){return function(){var e=document.getElementById(id);return e?(e.closest('.field')||e):null;};}
+function navBtn(id,n){return function(){return document.querySelectorAll('#'+id+' button')[n];};}
+function row(k){return function(){return document.querySelector('.screen.on [onclick*="'+k+'"]');};}
+function shopHome(){try{closeModal();go('catalog',document.querySelectorAll('#shopNav button')[0]);}catch(e){}}
+function custHome(){try{closeModal();cgo('shop',document.querySelectorAll('#custNav button')[0]);}catch(e){}}
+
+/* ---------- qadamlar: [element, o'zbekcha sarlavha, ruscha sarlavha, o'zbekcha matn, ruscha matn] ---------- */
+var T={
+shop:{name:['Asosiy ekran (ombor)','Главный экран (склад)'],pre:shopHome,steps:[
+ [null,'Carmart\'ga xush kelibsiz!','Добро пожаловать в Carmart!','Qisqa yo\'riqnoma: har bir tugma nima qilishini 1 daqiqada ko\'rsatamiz. Istalgan payt «O\'tkazib yuborish»ni bossangiz bo\'ladi.','Короткая инструкция: за 1 минуту покажем, что делает каждая кнопка. В любой момент можно нажать «Пропустить».'],
+ ['#catDash','Bugungi savdo','Продажи сегодня','Bugun qancha pulga va nechta tovar sotilgani shu yerda ko\'rinadi. Bossangiz, to\'liq hisobot ochiladi.','Здесь видно, на какую сумму и сколько товаров продано сегодня. Нажмите — откроется полный отчёт.'],
+ ['#s-catalog .srow .searchwrap','Qidiruv','Поиск','Tovar nomi, artikuli yoki mashina nomini yozing — ombordan darrov topadi.','Введите название, артикул или машину — товар сразу найдётся на складе.'],
+ ['[onclick="scanForSearch()"]','Skaner','Сканер','Kamerani tovarning shtrix-kodiga tutsangiz, o\'sha tovar o\'zi topiladi.','Наведите камеру на штрих-код — товар найдётся сам.'],
+ ['#shopCarBar','Mashina bo\'yicha','По машине','Mashinani tanlasangiz, faqat o\'sha mashinaga mos tovarlar qoladi.','Выберите машину — останутся только подходящие к ней товары.'],
+ ['#catFilters','Bo\'limlar','Разделы','Dvigatel, tormoz, podveska… Bo\'limni bossangiz, faqat shu turdagi tovarlar chiqadi.','Двигатель, тормоза, подвеска… Нажмите раздел — покажутся только такие товары.'],
+ ['#catHead .flt-link','Filtr','Фильтр','Tovarlarni narx yoki qoldiq bo\'yicha saralash, tugaganlarini ko\'rish va ro\'yxat ko\'rinishini o\'zgartirish.','Сортировка по цене или остатку, показ закончившихся и смена вида списка.'],
+ ['[onclick="openWarehouseMenu()"]','Ombor menyusi','Меню склада','Excel\'dan tovar yuklash va Excel\'ga chiqarish, inventarizatsiya, harakatlar jurnali va hisob-kitob (kirim hujjati, kassa, yetkazib beruvchilar) shu yerda.','Загрузка товаров из Excel и выгрузка в Excel, инвентаризация, журнал движений и учёт (поступление, касса, поставщики) — здесь.'],
+ ['#catList .pcard, #catList .part','Tovar kartasi','Карточка товара','Tovarni bossangiz, to\'liq ma\'lumoti ochiladi: tahrirlash, qoldiqni o\'zgartirish, ulashish va TOP\'ga chiqarish.','Нажмите на товар — откроются подробности: изменить, поправить остаток, поделиться и поднять в ТОП.'],
+ [navBtn('shopNav',0),'Ombor','Склад','Hamma tovarlaringiz ro\'yxati — hozir turgan sahifangiz.','Список всех ваших товаров — страница, где вы сейчас.'],
+ [navBtn('shopNav',1),'Sotuv (kassa)','Продажа (касса)','Sotish uchun: tovarni tanlaysiz, soni va to\'lov turini belgilaysiz — chek tayyor, qoldiq o\'zi kamayadi.','Для продажи: выберите товар, количество и способ оплаты — чек готов, остаток уменьшится сам.'],
+ [navBtn('shopNav',2),'Tovar qo\'shish','Добавить товар','Yangi tovar qo\'shish: rasm, nom, narx va soni. Birinchi marta ochganingizda har bir katak alohida tushuntiriladi.','Новый товар: фото, название, цена и количество. При первом открытии объясним каждое поле.'],
+ [navBtn('shopNav',3),'Zakazlar','Заказы','Mijozlar ilova orqali bergan buyurtmalar shu yerga tushadi. Qabul qilasiz, tayyorlaysiz, topshirasiz.','Сюда приходят заказы покупателей из приложения. Принимаете, готовите, выдаёте.'],
+ [navBtn('shopNav',4),'Hisobot','Отчёт','Savdo, foyda, xarajatlar va qarzlar: kunlik, haftalik, oylik.','Продажи, прибыль, расходы и долги: за день, неделю, месяц.'],
+ ['#chatBtn','Xabarlar','Сообщения','Mijozlar bilan yozishma. Yangi xabar kelsa, qizil belgi chiqadi.','Переписка с покупателями. При новом сообщении появится красная отметка.'],
+ ['.topbar .user-chip','Profil','Профиль','Do\'kon ma\'lumotlari, manzil, ish vaqti, xodimlar, til va zaxira nusxa. Bu yo\'riqnomani ham keyin shu yerdan qayta ochasiz.','Данные магазина, адрес, график, сотрудники, язык и резервная копия. Эту инструкцию тоже можно открыть оттуда.']
+]},
+part:{name:['Tovar qo\'shish','Добавление товара'],pre:function(){shopHome();try{openPartModal();}catch(e){}},steps:[
+ ['#partImgPick','Rasm','Фото','Tovar rasmini qo\'ying: kamera bilan oling yoki galereyadan tanlang. Rasmli tovarni mijozlar ko\'proq ko\'radi.','Добавьте фото: снимите камерой или выберите из галереи. Товары с фото смотрят чаще.'],
+ [fld('f_name'),'Nomi','Название','Tovar nomini yozing. Masalan: «Tormoz kolodka old».','Введите название. Например: «Колодки тормозные передние».'],
+ [fld('f_art'),'Artikul','Артикул','Zavod raqami (bo\'lsa). Qidirishda juda qo\'l keladi. Bo\'lmasa bo\'sh qoldiring.','Заводской номер (если есть). Очень помогает в поиске. Нет — оставьте пустым.'],
+ [fld('f_barcode'),'Shtrix-kod','Штрих-код','Yonidagi tugmani bosib, qutidagi shtrix-kodni kamera bilan o\'qiting. Keyin sotishda skaner bilan topasiz.','Нажмите кнопку рядом и считайте штрих-код с упаковки камерой. Потом при продаже найдёте сканером.'],
+ [function(){var e=document.querySelector('#modalBox [onclick^="pfCat("]');return e?(e.closest('.field')||e.parentNode):null;},'Bo\'lim','Раздел','Tovar qaysi bo\'limga tegishli: dvigatel, tormoz, podveska va hokazo.','К какому разделу относится товар: двигатель, тормоза, подвеска и т. д.'],
+ [fld('f_cars'),'Qaysi mashinaga','Для какой машины','Mos mashinalarni vergul bilan yozing: Nexia, Cobalt, Gentra. Mijoz o\'z mashinasini tanlasa, shu tovar chiqadi.','Перечислите машины через запятую: Nexia, Cobalt, Gentra. Покупатель выберет свою машину — и увидит этот товар.'],
+ [fld('f_price'),'Sotuv narxi','Цена продажи','Mijoz ko\'radigan narx.','Цена, которую видит покупатель.'],
+ [fld('f_cost'),'Kirim narxi','Цена закупки','O\'zingiz qanchaga olgansiz. Buni faqat siz ko\'rasiz — foydani hisoblash uchun kerak.','За сколько купили вы. Видите только вы — нужно для расчёта прибыли.'],
+ [fld('f_qty'),'Soni','Количество','Omborda nechta bor. Sotganingizda o\'zi kamayib boradi.','Сколько есть на складе. При продаже уменьшается само.'],
+ ['#modalBox .modal-actions','Saqlash','Сохранить','Hammasi tayyor bo\'lsa «Saqlash»ni bosing — tovar omborga qo\'shiladi va mijozlarga ko\'rinadi.','Когда всё готово, нажмите «Сохранить» — товар появится на складе и у покупателей.']
+]},
+sale:{name:['Sotuv (kassa)','Продажа (касса)'],pre:function(){try{closeModal();go('sale',document.querySelectorAll('#shopNav button')[1]);}catch(e){}},steps:[
+ ['#s-sale .srow .searchwrap','Tovarni toping','Найдите товар','Sotmoqchi bo\'lgan tovar nomini yozing va ro\'yxatdan bosing — u savatga tushadi.','Введите название товара и нажмите на него в списке — он попадёт в корзину.'],
+ ['[onclick="scanForSale()"]','Skanerlab sotish','Продажа сканером','Shtrix-kodni kamera bilan o\'qitsangiz, tovar darrov savatga qo\'shiladi.','Считайте штрих-код камерой — товар сразу добавится в корзину.'],
+ ['#saleCart','Savat va to\'lov','Корзина и оплата','Bu yerda tanlangan tovarlar, soni, chegirma va to\'lov turi (naqd, karta, qarzga). «Sotuvni yakunlash»ni bossangiz, chek chiqadi.','Здесь выбранные товары, количество, скидка и способ оплаты (наличные, карта, в долг). «Завершить продажу» — и чек готов.']
+]},
+sprof:{name:['Profil va sozlamalar','Профиль и настройки'],pre:function(){try{closeModal();openProfile();}catch(e){}},steps:[
+ [row("openPanel('info')"),'Do\'kon ma\'lumotlari','Данные магазина','Do\'kon nomi, logotipi va qisqacha ta\'rifi. Mijozlar aynan shuni ko\'radi.','Название, логотип и описание магазина. Именно это видят покупатели.'],
+ [row("openPanel('loc')"),'Manzil va aloqa','Адрес и контакты','Manzil, xaritadagi joy, telefon, Telegram va Instagram. To\'ldirsangiz, mijoz sizni oson topadi.','Адрес, точка на карте, телефон, Telegram и Instagram. Заполните — покупателю будет легко вас найти.'],
+ [row("openPanel('schedule')"),'Ish jadvali','График работы','Qaysi kunlari va soat nechadan nechagacha ishlaysiz.','В какие дни и с какого по какой час вы работаете.'],
+ [row("openPanel('delivery')"),'Yetkazib berish','Доставка','Yetkazib berasizmi, narxi qancha — shu yerda belgilanadi.','Доставляете ли вы и сколько это стоит — указывается здесь.'],
+ [row("openPanel('pay')"),'To\'lov usullari','Способы оплаты','Naqd, karta, Click, Payme — qaysilarini qabul qilasiz.','Наличные, карта, Click, Payme — что вы принимаете.'],
+ [row("openPanel('staff')"),'Xodimlar','Сотрудники','Sotuvchi qo\'shsangiz, u faqat sotadi; narxlar va hisobotni o\'zgartira olmaydi.','Добавьте продавца — он сможет только продавать, без изменения цен и отчётов.'],
+ [function(){var e=document.querySelector('.screen.on .langpill');return e?e.closest('.mrow'):null;},'Til','Язык','Ilova tilini o\'zbekcha yoki ruschaga almashtirish.','Переключение языка приложения: узбекский или русский.'],
+ [row('exportData()'),'Zaxira nusxa','Резервная копия','Hamma ma\'lumotni faylga saqlab qo\'yish. Haftada bir marta bosib turing — telefon yo\'qolsa ham ma\'lumot qoladi.','Сохранение всех данных в файл. Нажимайте раз в неделю — данные останутся, даже если телефон потеряется.']
+]},
+cust:{name:['Asosiy ekran','Главный экран'],pre:custHome,steps:[
+ [null,'Carmart\'ga xush kelibsiz!','Добро пожаловать в Carmart!','Bu yerda hamma do\'konlardagi avto ehtiyot qismlarni bir joydan topasiz. Qisqa yo\'riqnomani ko\'rib chiqing.','Здесь автозапчасти из всех магазинов в одном месте. Посмотрите короткую инструкцию.'],
+ ['#storesView .mkt-hero .searchwrap','Qidiruv','Поиск','Kerakli detal, mashina yoki do\'kon nomini yozing.','Введите нужную деталь, машину или название магазина.'],
+ ['#storesList .fd-cats','Bo\'limlar','Разделы','Dvigatel, tormoz, kuzov… Bo\'limni bossangiz, faqat shu turdagi tovarlar chiqadi.','Двигатель, тормоза, кузов… Нажмите раздел — покажутся только такие товары.'],
+ ['#storesList .fd-tools','Mashina, shahar, sevimlilar','Машина, город, избранное','Mashinangizni tanlang — faqat unga mos detallar qoladi. Shaharni tanlab, yaqin do\'konlarni ko\'ring. ♡ — saqlab qo\'ygan tovarlaringiz.','Выберите машину — останутся подходящие детали. Выберите город, чтобы видеть ближайшие магазины. ♡ — сохранённые товары.'],
+ ['#storesList .fd-shops','Do\'konlar','Магазины','Do\'konni bossangiz, uning hamma tovarlari, manzili va telefoni ochiladi.','Нажмите на магазин — откроются все его товары, адрес и телефон.'],
+ ['#storesList .fd-card:not(.sk)','Tovar','Товар','Rasmni bossangiz, to\'liq ma\'lumot ochiladi. ♡ — sevimlilarga saqlash. U yerdan savatga qo\'shasiz yoki sotuvchiga yozasiz.','Нажмите на фото — откроются подробности. ♡ — сохранить в избранное. Оттуда можно добавить в корзину или написать продавцу.'],
+ [navBtn('custNav',0),'Bozor','Маркет','Hamma tovarlar va do\'konlar — hozir turgan sahifangiz.','Все товары и магазины — страница, где вы сейчас.'],
+ [navBtn('custNav',1),'Savat','Корзина','Tanlagan tovarlaringiz shu yerda yig\'iladi. Bu yerdan buyurtma berasiz.','Здесь собираются выбранные товары. Отсюда оформляется заказ.'],
+ [navBtn('custNav',2),'Buyurtmalarim','Мои заказы','Bergan buyurtmalaringiz va ularning holati: qabul qilindi, tayyor, topshirildi.','Ваши заказы и их статус: принят, готов, выдан.'],
+ [navBtn('custNav',3),'Profil','Профиль','Mashinalaringiz, manzillaringiz, sevimlilar va til. Bu yo\'riqnomani ham shu yerdan qayta ochasiz.','Ваши машины, адреса, избранное и язык. Эту инструкцию тоже можно открыть оттуда.'],
+ ['#chatBtn','Xabarlar','Сообщения','Sotuvchilar bilan yozishmalaringiz shu yerda.','Здесь ваша переписка с продавцами.']
+]},
+cprof:{name:['Profil','Профиль'],pre:function(){try{closeModal();cgo('profile',document.querySelectorAll('#custNav button')[3]);}catch(e){}},steps:[
+ [row("openPanel('cars')"),'Mening mashinalarim','Мои машины','Mashinangizni qo\'shing — ilova o\'zi mos detallarni ko\'rsatadi.','Добавьте свою машину — приложение само покажет подходящие детали.'],
+ [row("openPanel('addr')"),'Manzillarim','Мои адреса','Yetkazib berish manzilingizni saqlab qo\'ying, har safar yozmaysiz.','Сохраните адрес доставки, чтобы не вводить каждый раз.'],
+ [row("openPanel('favs')"),'Sevimlilar','Избранное','♡ bosib saqlagan tovarlaringiz. Narxi tushsa, belgi chiqadi.','Товары, сохранённые через ♡. Если цена снизится, появится отметка.'],
+ [row("openPanel('hist')"),'Xarid tarixi','История покупок','Oldin nima olganingiz — qayta buyurtma berish oson.','Что вы покупали раньше — легко заказать снова.'],
+ [function(){var e=document.querySelector('.screen.on .langpill');return e?e.closest('.mrow'):null;},'Til','Язык','Ilova tilini o\'zbekcha yoki ruschaga almashtirish.','Переключение языка приложения: узбекский или русский.']
+]}
+};
+
+/* ---------- dvigatel ---------- */
+var S=null,ov=null;
+function seen(k){try{return !!localStorage.getItem('zp_tour_'+k);}catch(e){return true;}}
+function mark(k){try{localStorage.setItem('zp_tour_'+k,'1');}catch(e){}}
+function build(){
+  ov=document.createElement('div');ov.id='tour';
+  ov.innerHTML='<div class="tr-hole"></div><div class="tr-card"><div class="tr-top"><span class="tr-n"></span><button class="tr-skip" type="button"></button></div><h4 class="tr-t"></h4><p class="tr-d"></p><div class="tr-dots"></div><div class="tr-act"><button class="tr-back" type="button"></button><button class="tr-next" type="button"></button></div></div>';
+  document.body.appendChild(ov);
+  ov.querySelector('.tr-skip').onclick=function(){end();};
+  ov.querySelector('.tr-back').onclick=function(){move(-1);};
+  ov.querySelector('.tr-next').onclick=function(){move(1);};
+  ['touchmove','wheel'].forEach(function(ev){ov.addEventListener(ev,function(e){e.preventDefault();},{passive:false});});
+}
+function start(k,manual){
+  var t=T[k];if(!t||S)return;
+  if(!ov)build();
+  S={k:k,i:-1,list:t.steps,dir:1};
+  try{t.pre&&t.pre();}catch(e){}
+  ov.classList.add('on');document.documentElement.classList.add('tr-lock');
+  setTimeout(function(){move(1);},manual?450:350);
+}
+function end(){
+  if(!S)return;mark(S.k);S=null;
+  ov.classList.remove('on','show');document.documentElement.classList.remove('tr-lock');
+}
+function move(d){
+  if(!S)return;S.dir=d;var i=S.i+d,n=S.list.length;
+  // ekranda yo'q elementlar o'tkazib yuboriladi
+  while(i>=0&&i<n){var st=S.list[i];if(st[0]===null)break;var el=q(st[0]);if(vis(el))break;i+=d;}
+  if(i>=n){end();return;}
+  if(i<0)return;
+  S.i=i;show();
+}
+function show(){
+  if(!S)return;var st=S.list[S.i],el=st[0]===null?null:q(st[0]);
+  ov.classList.remove('show');
+  if(el){
+    var r=el.getBoundingClientRect(),vh=window.innerHeight;
+    if(r.top<70||r.bottom>vh-150){try{el.scrollIntoView({block:'center',behavior:'auto'});}catch(e){el.scrollIntoView();}}
+  }
+  setTimeout(function(){place(el,st);},el?180:20);
+}
+function place(el,st){
+  if(!S)return;
+  var hole=ov.querySelector('.tr-hole'),card=ov.querySelector('.tr-card'),vw=window.innerWidth,vh=window.innerHeight;
+  var n=S.list.length,last=(function(){for(var j=S.i+1;j<n;j++){var x=S.list[j];if(x[0]===null||vis(q(x[0])))return false;}return true;})();
+  ov.querySelector('.tr-n').textContent=(S.i+1)+' / '+n;
+  ov.querySelector('.tr-skip').textContent=L('O\'tkazib yuborish','Пропустить');
+  ov.querySelector('.tr-t').textContent=L(st[1],st[2]);
+  ov.querySelector('.tr-d').textContent=L(st[3],st[4]);
+  ov.querySelector('.tr-back').textContent=L('Orqaga','Назад');
+  ov.querySelector('.tr-back').style.visibility=S.i>0?'visible':'hidden';
+  ov.querySelector('.tr-next').textContent=last?L('Tushunarli','Понятно'):L('Keyingi','Далее');
+  var dots='';for(var j=0;j<n;j++)dots+='<i'+(j===S.i?' class="on"':'')+'></i>';ov.querySelector('.tr-dots').innerHTML=n<=18?dots:'';
+  card.style.width=Math.min(340,vw-24)+'px';
+  var ch=card.offsetHeight,cw=card.offsetWidth;
+  if(!el){
+    hole.style.cssText='left:50%;top:50%;width:0;height:0;border-radius:50%';
+    card.style.left=Math.round((vw-cw)/2)+'px';card.style.top=Math.round((vh-ch)/2)+'px';
+  }else{
+    var r=el.getBoundingClientRect(),p=6;
+    var x=Math.max(4,r.left-p),y=Math.max(4,r.top-p),w=Math.min(vw-8,r.width+p*2),h=Math.min(vh-8,r.height+p*2);
+    if(x+w>vw-4)w=vw-4-x;if(y+h>vh-4)h=vh-4-y;
+    var rad=parseFloat(getComputedStyle(el).borderTopLeftRadius)||0;
+    hole.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;border-radius:'+Math.min(Math.max(rad+p,12),h/2)+'px';
+    var top;
+    if(y+h+12+ch<=vh-10)top=y+h+12;else if(y-12-ch>=10)top=y-12-ch;else top=Math.max(10,vh-ch-16);
+    card.style.top=Math.round(top)+'px';
+    card.style.left=Math.round(Math.min(Math.max(12,r.left+r.width/2-cw/2),vw-cw-12))+'px';
+  }
+  ov.classList.add('show');
+}
+window.addEventListener('resize',function(){if(S)show();});
+
+/* ---------- avtomatik ishga tushirish: har biri faqat bir marta ---------- */
+function ready(){return !document.getElementById('splash')&&!document.querySelector('#modalBg.on')&&!document.querySelector('.chat-ov.on')&&document.getElementById('app').style.display!=='none'&&!S;}
+function auto(k,tries){
+  if(seen(k))return;tries=tries||0;
+  if(ready()){start(k);return;}
+  if(tries<240)setTimeout(function(){auto(k,tries+1);},500);
+}
+function role(){try{return session?(session.role==='shop'?'shop':'cust'):null;}catch(e){return null;}}
+try{var _ea=enterApp;enterApp=function(){var r=_ea.apply(this,arguments);setTimeout(function(){var k=role();if(k)auto(k);},3200);return r;};}catch(e){}
+// ilova ochiq sessiya bilan yuklanganda enterApp bu moduldan oldin chaqirilgan bo'ladi
+setTimeout(function(){var k=role();if(k&&document.getElementById('app').style.display!=='none'&&session)auto(k);},3200);
+// yo'riqnoma paytida boshqa oynalar (masalan zaxira eslatmasi) ustiga chiqmasin
+try{var _br=showBackupReminder;showBackupReminder=function(){if(S)return;return _br.apply(this,arguments);};}catch(e){}
+try{var _pm=openPartModal;openPartModal=function(pid){var r=_pm.apply(this,arguments);if(!pid&&!seen('part')&&!S)setTimeout(function(){if(document.querySelector('#modalBg.on')&&document.getElementById('f_name')&&!S){S0('part');}},600);return r;};}catch(e){}
+function S0(k){ // modal ochiq turganda boshlash (pre chaqirilmaydi)
+  var t=T[k];if(!ov)build();S={k:k,i:-1,list:t.steps,dir:1};ov.classList.add('on');document.documentElement.classList.add('tr-lock');setTimeout(function(){move(1);},200);
+}
+try{var _go=go;go=function(s){var r=_go.apply(this,arguments);if(s==='sale'&&!seen('sale')&&!S)setTimeout(function(){if(ready()&&document.getElementById('s-sale').classList.contains('on'))S0('sale');},500);return r;};}catch(e){}
+
+/* ---------- profilga "Qo'llanma" qatori ---------- */
+function helpRow(){
+  ['shopProfileBody','custProfileBody'].forEach(function(id){
+    var b=document.getElementById(id);if(!b||b.querySelector('.tr-help'))return;
+    var first=b.querySelector('.mgrp');if(!first)return;
+    var d=document.createElement('div');d.className='tr-help';d.setAttribute('onclick','openTourMenu()');
+    d.innerHTML='<span class="tr-hi">?</span><span class="tr-ht"><b>'+L('Qo\'llanma','Инструкция')+'</b><small>'+L('Har bir tugma nima qilishini ko\'rsatamiz','Покажем, что делает каждая кнопка')+'</small></span><span class="tr-hc">›</span>';
+    first.parentNode.insertBefore(d,first);
+  });
+}
+try{var _rsp=renderShopProfile;renderShopProfile=function(){var r=_rsp.apply(this,arguments);try{helpRow();}catch(e){}return r;};}catch(e){}
+try{var _rcp=renderCustProfile;renderCustProfile=function(){var r=_rcp.apply(this,arguments);try{helpRow();}catch(e){}return r;};}catch(e){}
+
+window.openTourMenu=function(){
+  var list=role()==='shop'?['shop','part','sale','sprof']:['cust','cprof'];
+  var h='<h3>'+L('Qo\'llanma','Инструкция')+'</h3><p style="font-size:13px;color:var(--smoke);margin:-4px 0 12px;line-height:1.45">'+L('Qaysi bo\'limni ko\'rsatib beraylik?','Какой раздел показать?')+'</p><div class="mlist">'+
+    list.map(function(k){return '<div class="mrow" onclick="runTour(\''+k+'\')"><span class="ml">'+L(T[k].name[0],T[k].name[1])+'</span><span class="mv">'+T[k].steps.length+' '+L('qadam','шаг.')+'</span></div>';}).join('')+
+    '</div><div class="modal-actions"><button class="btn-cancel" style="flex:1" onclick="closeModal()">'+L('Yopish','Закрыть')+'</button></div>';
+  document.getElementById('modalBox').innerHTML=h;openModal();
+};
+window.runTour=function(k){try{closeModal();}catch(e){}setTimeout(function(){start(k,true);},250);};
+window.__tour={start:start,end:end,T:T,state:function(){return S;}};
 })();
 
 </script>
