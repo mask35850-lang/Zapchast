@@ -1748,6 +1748,10 @@ html.tr-lock,html.tr-lock body{overscroll-behavior:none;}
 .aq-ok{flex:1;background:var(--amber);color:#fff;}
 .aq-done{margin-top:9px;font-size:12.5px;font-weight:700;}.aq-done.ok{color:#0b7a53;}.aq-done.no{color:#c0262d;}
 .cp-admin .cp-bd{flex:none;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:#e5333a;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;}
+/* o'chirilgan tugma: yaltirash yo'q (iPhone'da oq to'rtburchak chiqardi), kulrang ko'rinish */
+.big-btn:disabled::after,.big-btn[disabled]::after{display:none!important;content:none!important;animation:none!important;}
+button:disabled,.big-btn:disabled{filter:none!important;}
+.big-btn.ghost:disabled,.big-btn.ghost[disabled]{background:var(--fld)!important;color:var(--smoke)!important;opacity:1!important;box-shadow:none!important;}
 
 </style>
 </head>

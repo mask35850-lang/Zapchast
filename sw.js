@@ -1,4 +1,4 @@
-const V='zapchast-v92';
+const V='zapchast-v93';
 const CORE=['./','./index.html','./fb.js?v=52','./manifest.webmanifest','./icons/icon-192.png?v=3','./icons/icon-512.png?v=3'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim()));});
