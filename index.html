@@ -7,7 +7,7 @@
 <!-- iPhone/Android ilova kabi ochilishi uchun -->
 <!--sp-start-->
 <script>window.__spT=Date.now();try{(function(h){if(sessionStorage.getItem('zp_sp')){h.classList.add('sp-skip');return;}h.classList.add('sp-on','sp-b');var r=window.requestAnimationFrame||function(f){setTimeout(f,30)};r(function(){r(function(){h.classList.remove('sp-b');});});})(document.documentElement);}catch(e){}try{var _t=JSON.parse(localStorage.getItem('zp_theme')||'"light"');if(_t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
-<style id="sp-css">html{background:#f5f8fd}html.sp-on.sp-on,html.sp-on.sp-on body{background:#0a1c4d!important;transition:background-color .6s ease!important}html.sp-on.sp-b,html.sp-on.sp-b body{background:#000!important}#splash:before{content:'';position:absolute;inset:0;z-index:9;background:#000;pointer-events:none;transition:opacity .6s ease}html:not(.sp-b) #splash:before{opacity:0}html.sp-skip #splash{display:none!important}html.sp-fade,html.sp-fade body{transition:background-color .5s ease!important}
+<style id="sp-css">html{background:#f5f8fd}html.sp-on.sp-on,html.sp-on.sp-on body{background:#0a1c4d!important;transition:background-color .6s ease!important}html.sp-on.sp-b,html.sp-on.sp-b body{background:#000!important}#splash:before{content:'';position:absolute;inset:0;z-index:9;background:#000;pointer-events:none;transition:opacity .6s ease}html:not(.sp-b) #splash:before{opacity:0}html.sp-skip #splash{display:none!important}html.sp-on:not(.sp-fade) body>*:not(#splash){visibility:hidden!important}html.sp-fade,html.sp-fade body{transition:background-color .5s ease!important}
 #splash{position:fixed;inset:-100px 0;z-index:2147483000;overflow:hidden;background:linear-gradient(165deg,#12307a 0%,#0a1c4d 45%,#050d26 100%);color:#fff;font-family:-apple-system,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;transition:opacity .5s ease,transform .5s ease;}
 #splash.out{opacity:0;transform:scale(1.04);pointer-events:none;}
 #splash .sp-st{position:absolute;left:-40%;width:180%;height:120px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.05) 40%,rgba(255,255,255,.08) 50%,rgba(255,255,255,.05) 60%,transparent);transform:rotate(-24deg);top:8%}
@@ -1671,6 +1671,9 @@ body.staff-mode #shopView .hero-strip .hs-profit{display:none!important;}
 .modal input[type="date"],.modal input[type="time"],.ks-day input[type="date"]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;text-align:left;}
 .modal input[type="date"]::-webkit-date-and-time-value{text-align:left;}
 .rc2b>*,.xl-per>*{min-width:0;}
+
+/* fon sinxronlashda qayta chizish: kirish animatsiyalarisiz */
+html.quiet .screen *{animation-duration:.001s!important;animation-delay:0s!important;}
 
 </style>
 </head>
@@ -5855,7 +5858,18 @@ function shopDoc(){
 
 /* ---------- o'qish: serverdan kelgan o'zgarishlar ---------- */
 var _rt=null;
-function rerender(){clearTimeout(_rt);_rt=setTimeout(function(){try{if(session&&session.role==='shop')renderAll();setTopAv&&setTopAv();}catch(e){}},250);}
+/* Fon sinxronlashda ekran "pirpiramasligi" uchun: ma'lumot o'zgarmagan bo'lsa qayta chizmaymiz,
+   o'zgargan bo'lsa — kirish animatsiyalarisiz (jim) chizamiz */
+function _short(k,v){return (typeof v==='string'&&v.length>160)?v.length+':'+v.slice(0,24):v;}
+function _sigNow(){try{return JSON.stringify([DB,SHOP,SALES.length,(SALES[0]||{}).id,ORDERS.map(function(o){return o.id+o.status;}),(typeof catFilter!=='undefined'?catFilter:''),(SHOP&&SHOP.lang)],_short);}catch(e){return String(Math.random());}}
+var _sig=null;
+try{var _ra0=renderAll;renderAll=function(){var r=_ra0.apply(this,arguments);_sig=_sigNow();return r;};_sig=_sigNow();}catch(e){}
+function rerender(){clearTimeout(_rt);_rt=setTimeout(function(){try{
+  if(session&&session.role==='shop'){
+    if(_sigNow()!==_sig){var h=document.documentElement;h.classList.add('quiet');renderAll();setTimeout(function(){h.classList.remove('quiet');},600);}
+  }
+  setTopAv&&setTopAv();}catch(e){}},250);}
+window.__rerender=rerender;
 function applyArr(n,items){
   C._applying=true;
   try{SET[n](items);_save(LSK[n],items);}finally{C._applying=false;}
