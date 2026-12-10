@@ -1711,6 +1711,44 @@ html.tr-lock,html.tr-lock body{overscroll-behavior:none;}
 @keyframes trPulse{0%{transform:scale(.9);opacity:.9}70%,100%{transform:scale(1.35);opacity:0}}
 [data-theme="dark"] #trFab{background:#1b2a44;color:#8fb8ff;}
 
+/* ===== Admin: TOP so'rovlari (saralash, filtr, qidiruv) ===== */
+.aq-sumg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+.aq-s{padding:11px 12px;border-radius:14px;background:var(--fld);display:flex;flex-direction:column;min-width:0;}
+.aq-s b{font-size:18px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.aq-s span{font-size:11.5px;color:var(--smoke);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.aq-s.w{background:#fff4cc;}.aq-s.w b{color:#8a5a00;}.aq-s.w span{color:#8a5a00;}
+.aq-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.aq-chips::-webkit-scrollbar{display:none;}
+.aq-chips button{flex:none;border:none;border-radius:999px;padding:8px 13px;font:inherit;font-size:13px;font-weight:700;background:var(--fld);color:var(--smoke);cursor:pointer;white-space:nowrap;}
+.aq-chips button.on{background:var(--amber);color:#fff;}
+.aq-chips.k button{padding:6px 11px;font-size:12px;}.aq-chips.k button.on{background:#10202f;color:#fff;}
+.aq-tools{display:flex;gap:8px;margin:2px 0 12px;}
+.aq-tools input{flex:1;min-width:0;border:none;border-radius:12px;background:var(--fld);padding:11px 12px;font:inherit;font-size:14px;color:var(--chrome);-webkit-appearance:none;appearance:none;}
+.aq-tools button{flex:none;border:none;border-radius:12px;background:var(--fld);padding:0 12px;font:inherit;font-size:12.5px;font-weight:700;color:var(--chrome);cursor:pointer;white-space:nowrap;}
+.aq{border-radius:16px;background:var(--steel);box-shadow:0 1px 0 var(--line),0 4px 14px rgba(16,32,47,.06);padding:12px;margin-bottom:10px;border:1px solid var(--line);}
+.aq.pending{border-left:4px solid #ffb300;}
+.aq-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+.aq-k{font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:3px 8px;border-radius:7px;}
+.aq-k.s{background:#e1eeff;color:#0a4fc2;}.aq-k.p{background:#fff0cf;color:#8a5a00;}
+.aq-n{font-size:11px;font-weight:700;padding:3px 7px;border-radius:7px;background:#e3f6ec;color:#0b7a53;}
+.aq-n.new{background:var(--fld);color:var(--smoke);}.aq-n.dup{background:#fde5e6;color:#c0262d;}
+.aq-t{margin-left:auto;font-size:11.5px;color:var(--smoke);white-space:nowrap;}
+.aq-mid{display:flex;align-items:flex-start;gap:10px;}
+.aq-who{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+.aq-who b{font-size:15.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.aq-who small{font-size:12.5px;color:var(--smoke);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.aq-sum{flex:none;text-align:right;display:flex;flex-direction:column;}
+.aq-sum b{font-size:18px;font-weight:800;color:var(--amber);letter-spacing:-.3px;}
+.aq-sum small{font-size:11.5px;color:var(--smoke);}
+.aq-note{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--fld);font-size:13px;line-height:1.35;word-break:break-word;}
+.aq-act{display:flex;gap:8px;margin-top:10px;align-items:stretch;}
+.aq-c{flex:none;width:42px;min-height:42px;border-radius:12px;background:var(--fld);color:var(--amber);display:grid;place-items:center;text-decoration:none;}
+.aq-act button{border:none;border-radius:12px;min-height:42px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;}
+.aq-no{flex:0 0 auto;padding:0 14px;background:var(--fld);color:var(--red);}
+.aq-ok{flex:1;background:var(--amber);color:#fff;}
+.aq-done{margin-top:9px;font-size:12.5px;font-weight:700;}.aq-done.ok{color:#0b7a53;}.aq-done.no{color:#c0262d;}
+.cp-admin .cp-bd{flex:none;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:#e5333a;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;}
+
 </style>
 </head>
 <body>
@@ -6224,7 +6262,7 @@ function loadMeta(){
   if(!C.ok)return;
   F.getDoc(F.doc(C.db,'settings','main')).then(function(d){if(d.exists())C.settings=Object.assign(C.settings,d.data());tgCheck();}).catch(function(){});
   try{injectProfile();}catch(e){}
-  if(C.uid)F.getDoc(F.doc(C.db,'admins',C.uid)).then(function(d){C.isAdmin=d.exists()||ADMIN_EMAILS.indexOf((C.user&&C.user.email)||'')>=0;injectProfile();}).catch(function(e){console.warn('admin check',e);C.isAdmin=ADMIN_EMAILS.indexOf((C.user&&C.user.email)||'')>=0;injectProfile();});
+  if(C.uid)F.getDoc(F.doc(C.db,'admins',C.uid)).then(function(d){C.isAdmin=d.exists()||ADMIN_EMAILS.indexOf((C.user&&C.user.email)||'')>=0;injectProfile();try{admWatch();}catch(e){}}).catch(function(e){console.warn('admin check',e);C.isAdmin=ADMIN_EMAILS.indexOf((C.user&&C.user.email)||'')>=0;injectProfile();});
 }
 function fmt(n){return Number(n||0).toLocaleString('ru-RU');}
 function dleft(t){var d=Math.ceil((t-Date.now())/864e5);return d>0?d:0;}
@@ -6259,7 +6297,7 @@ window.sendTopReq=function(){
   var b=document.getElementById('topBtn');b.disabled=true;
   var rid=C.uid+'_'+Date.now();
   F.setDoc(F.doc(C.db,'topRequests',rid),{shopId:C.uid,shopName:SHOP.name||'',phone:(session&&session.phone)||SHOP.phone||'',amount:TOP_PRICE,days:TOP_DAYS,note:val('top_note').trim(),status:'pending',createdAt:Date.now()})
-  .then(function(){closeModal();toast('So\'rov yuborildi. Tasdiqlangach TOP yoqiladi ✓');})
+  .then(function(){closeModal();toast('So\'rov yuborildi. Tasdiqlangach TOP yoqiladi ✓');notifyAdmin(rid);})
   .catch(function(e){console.error(e);b.disabled=false;toast('Yuborilmadi. Internetni tekshiring');});
 };
 
@@ -6268,7 +6306,8 @@ var ADM={tab:'req',shops:[],reqs:[]};
 window.openAdmin=function(){
   if(!C.isAdmin){toast('Ruxsat yo\'q');return;}
   document.getElementById('modalBox').innerHTML='<h3>Admin panel</h3><div class="seg adm-seg"><button data-t="req" onclick="admTab(\'req\')">So\'rovlar</button><button data-t="shops" onclick="admTab(\'shops\')">Do\'konlar</button><button data-t="set" onclick="admTab(\'set\')">Sozlama</button></div><div id="admBody"><div class="adm-load">Yuklanmoqda…</div></div>';
-  openModal();admLoad();
+  openModal();admLoad();admWatch();
+  try{var u=botUrl();if(u)cloudToken().then(function(tok){fetch(u+'/adminlink',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({token:tok})}).catch(function(){});});}catch(e){}
 };
 function admLoad(){
   var to=function(p,ms){return Promise.race([p,new Promise(function(_,rej){setTimeout(function(){rej({code:'timeout'});},ms);})]);};
@@ -6286,11 +6325,7 @@ function admLoad(){
 window.admTab=function(t){
   ADM.tab=t;var b=document.getElementById('admBody');if(!b)return;
   document.querySelectorAll('.adm-seg button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-t')===t);});
-  if(t==='req'){
-    var pend=ADM.reqs.filter(function(r){return r.status==='pending';}).length;
-    b.innerHTML='<div class="adm-sum"><div><b>'+ADM.shops.length+'</b><span>do\'kon</span></div><div><b>'+pend+'</b><span>kutilmoqda</span></div><div><b>'+fmt(ADM.reqs.filter(function(r){return r.status==='ok';}).reduce(function(a,r){return a+(r.amount||0);},0))+'</b><span>so\'m tushum</span></div></div>'+
-      (ADM.reqs.length?ADM.reqs.map(function(r){return '<div class="adm-row"><div class="ar-m"><b>'+esc(r.shopName||'—')+'</b>'+(r.kind==='part'?'<small class="ar-kind">TOP TOVAR: '+esc(r.partName||'')+'</small>':'')+'<small>'+esc(r.phone||'')+' · '+new Date(r.createdAt).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+(r.note?' · '+esc(r.note):'')+'</small><small>'+fmt(r.amount)+' so\'m · '+(r.days||7)+' kun</small></div>'+
-        (r.status==='pending'?'<div class="ar-b"><button class="ab-ok" onclick="admReq(\''+r.id+'\',1)">Tasdiqlash</button><button class="ab-no" onclick="admReq(\''+r.id+'\',0)">Rad</button></div>':'<span class="ar-s '+(r.status==='ok'?'ok':'no')+'">'+(r.status==='ok'?'Tasdiqlangan':'Rad etilgan')+'</span>')+'</div>';}).join(''):'<div class="adm-load">Hozircha so\'rov yo\'q</div>');
+  if(t==='req'){admReqView(b);
   }else if(t==='shops'){
     b.innerHTML=ADM.shops.length?ADM.shops.map(function(s){var top=s.topUntil&&s.topUntil>Date.now(),bl=s.status==='blocked';
       return '<div class="adm-row'+(bl?' bl':'')+'"><div class="ar-m"><b>'+esc(s.name||'Nomsiz')+(top?' <span class="store-badge store-top">TOP '+dleft(s.topUntil)+'k</span>':'')+(bl?' <span class="ar-s no">Bloklangan</span>':'')+'</b><small>'+esc(s.phone||'')+' · '+(s.partsCount||0)+' tovar</small></div>'+
@@ -6299,6 +6334,86 @@ window.admTab=function(t){
     b.innerHTML='<div class="field"><label>TOP uchun to\'lov ma\'lumoti (sotuvchilar ko\'radi)</label><textarea id="adm_pay" rows="4" placeholder="masalan: Click/Payme: +998 90 123 45 67 (Ism)&#10;Karta: 8600 ...">'+esc(C.settings.payInfo||'')+'</textarea></div><div class="field"><label>Telegram bot server manzili</label><input id="adm_bot" inputmode="url" autocapitalize="off" placeholder="https://zapchast-bot....workers.dev" value="'+esc(C.settings.botUrl||'')+'"></div><button class="big-btn" onclick="admSaveSet()">Saqlash</button>';
   }
 };
+
+/* --- Admin: TOP so'rovlari — saralash, filtr, qidiruv, jonli yangilanish --- */
+function LA(u,r){return (typeof SHOP!=='undefined'&&SHOP&&SHOP.lang==='ru')?r:u;}
+ADM.f={st:'pending',kind:'all',q:'',sort:'old'};
+function ago(t){var m=Math.max(0,Math.round((Date.now()-t)/6e4));if(m<1)return LA('hozir','сейчас');if(m<60)return m+' '+LA('daq. oldin','мин. назад');var h=Math.round(m/60);if(h<24)return h+' '+LA('soat oldin','ч. назад');var d=Math.round(h/24);return d+' '+LA('kun oldin','дн. назад');}
+function dts(t){return new Date(t).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}
+function admStats(){
+  var now=new Date(),d0=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime(),m0=new Date(now.getFullYear(),now.getMonth(),1).getTime();
+  var o={pend:0,pendSum:0,today:0,month:0,all:0,ok:0,no:0,shop:0,part:0};
+  ADM.reqs.forEach(function(r){var a=r.amount||0,k=r.kind==='part'?'part':'shop';
+    if(r.status==='pending'){o.pend++;o.pendSum+=a;o[k]++;}
+    else if(r.status==='ok'){o.ok++;o.all+=a;var t=r.doneAt||r.createdAt||0;if(t>=d0)o.today+=a;if(t>=m0)o.month+=a;}
+    else o.no++;});
+  return o;
+}
+function admReqList(){
+  var f=ADM.f,q=(f.q||'').toLowerCase().replace(/\s+/g,''),okCnt={},pendCnt={};
+  function pk(r){return r.shopId+'|'+(r.kind==='part'?r.partId:'');}
+  ADM.reqs.forEach(function(r){if(r.status==='ok')okCnt[r.shopId]=(okCnt[r.shopId]||0)+1;if(r.status==='pending')pendCnt[pk(r)]=(pendCnt[pk(r)]||0)+1;});
+  var l=ADM.reqs.filter(function(r){
+    if(f.st!=='all'&&r.status!==f.st)return false;
+    if(f.kind!=='all'&&(r.kind==='part'?'part':'shop')!==f.kind)return false;
+    if(q){var hay=((r.shopName||'')+(r.phone||'')+(r.partName||'')+(r.note||'')).toLowerCase().replace(/\s+/g,'');if(hay.indexOf(q)<0)return false;}
+    return true;});
+  l.sort(function(a,b){return f.sort==='old'?(a.createdAt||0)-(b.createdAt||0):f.sort==='sum'?(b.amount||0)-(a.amount||0)||(a.createdAt||0)-(b.createdAt||0):(b.createdAt||0)-(a.createdAt||0);});
+  if(!l.length)return '<div class="adm-load">'+(ADM.reqs.length?LA('Bu filtr bo\'yicha so\'rov yo\'q','По этому фильтру заявок нет'):LA('Hozircha so\'rov yo\'q','Заявок пока нет'))+'</div>';
+  return l.map(function(r){
+    var part=r.kind==='part',sh=ADM.shops.find(function(x){return x.id===r.shopId;})||{},tel=String(r.phone||sh.phone||'').replace(/[^\d+]/g,''),tgu=String(sh.telegram||'').replace(/^@/,'').replace(/^https?:\/\/t\.me\//,'').replace(/[^\w]/g,'');
+    var dup=r.status==='pending'&&pendCnt[pk(r)]>1,n=okCnt[r.shopId]||0;
+    var h='<div class="aq '+esc(r.status)+'"><div class="aq-top"><span class="aq-k '+(part?'p':'s')+'">'+(part?LA('TOVAR TOP','ТОП ТОВАР'):LA('DO\'KON TOP','ТОП МАГАЗИН'))+'</span>'+
+      (n?'<span class="aq-n">'+LA(n+' marta olgan','покупал '+n+' раз')+'</span>':'<span class="aq-n new">'+LA('Yangi mijoz','Новый клиент')+'</span>')+
+      (dup?'<span class="aq-n dup">'+LA('Takroriy','Повтор')+'</span>':'')+
+      '<span class="aq-t">'+(r.status==='pending'?ago(r.createdAt):dts(r.createdAt))+'</span></div>'+
+      '<div class="aq-mid"><div class="aq-who"><b>'+esc(r.shopName||sh.name||'—')+'</b>'+(part?'<small>'+esc(r.partName||'')+'</small>':'')+'<small>'+esc(r.phone||sh.phone||'')+'</small></div>'+
+      '<div class="aq-sum"><b>'+fmt(r.amount)+'</b><small>'+LA('so\'m','сум')+' · '+(r.days||7)+' '+LA('kun','дн.')+'</small></div></div>'+
+      (r.note?'<div class="aq-note">'+esc(r.note)+'</div>':'');
+    if(r.status==='pending'){
+      h+='<div class="aq-act">'+(tel?'<a class="aq-c" href="tel:'+esc(tel)+'" aria-label="tel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></a>':'')+
+        (tgu?'<a class="aq-c" href="https://t.me/'+esc(tgu)+'" target="_blank" rel="noopener" aria-label="telegram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M21 4L3 11l6 2.2L11 20l3-4.2 4.8 3.5L21 4zM9 13.2L18 7"/></svg></a>':'')+
+        '<button class="aq-no" onclick="admReq(\''+esc(r.id)+'\',0)">'+LA('Rad','Отклонить')+'</button><button class="aq-ok" onclick="admReq(\''+esc(r.id)+'\',1)">'+LA('Tasdiqlash','Подтвердить')+'</button></div>';
+    }else{
+      var until=part?((sh.topParts||{})[r.partId]||0):(sh.topUntil||0);
+      h+='<div class="aq-done '+esc(r.status)+'">'+(r.status==='ok'?'✓ '+LA('Tasdiqlangan','Подтверждено'):'✕ '+LA('Rad etilgan','Отклонено'))+(r.doneAt?' · '+dts(r.doneAt):'')+(r.status==='ok'&&until>Date.now()?' · '+LA('TOP yana '+dleft(until)+' kun','ТОП ещё '+dleft(until)+' дн.'):'')+'</div>';
+    }
+    return h+'</div>';
+  }).join('');
+}
+function admSumHtml(){var o=admStats();
+  return '<div class="aq-s w"><b>'+o.pend+'</b><span>'+LA('kutilmoqda','ожидают')+(o.pend?' · '+fmt(o.pendSum):'')+'</span></div><div class="aq-s"><b>'+fmt(o.today)+'</b><span>'+LA('bugun tushum','сегодня')+'</span></div><div class="aq-s"><b>'+fmt(o.month)+'</b><span>'+LA('shu oy','за месяц')+'</span></div><div class="aq-s"><b>'+fmt(o.all)+'</b><span>'+LA('jami tushum','всего')+'</span></div>';}
+function admChips(){var o=admStats(),f=ADM.f;
+  function c(g,v,t){return '<button class="'+(f[g]===v?'on':'')+'" onclick="admF(\''+g+'\',\''+v+'\')">'+t+'</button>';}
+  return '<div class="aq-chips">'+c('st','pending',LA('Kutilmoqda','Ожидают')+' '+o.pend)+c('st','ok',LA('Tasdiqlangan','Подтверждены')+' '+o.ok)+c('st','no',LA('Rad','Отклонены')+' '+o.no)+c('st','all',LA('Hammasi','Все'))+'</div>'+
+    '<div class="aq-chips k">'+c('kind','all',LA('Barcha tur','Все типы'))+c('kind','shop',LA('Do\'kon TOP','ТОП магазин')+(o.shop?' '+o.shop:''))+c('kind','part',LA('Tovar TOP','ТОП товар')+(o.part?' '+o.part:''))+'</div>';}
+var SORTS=[['old',['Eng uzoq kutgan','Дольше всех ждут']],['new',['Eng yangi','Сначала новые']],['sum',['Summa bo\'yicha','По сумме']]];
+function sortLbl(){var x=SORTS.filter(function(z){return z[0]===ADM.f.sort;})[0]||SORTS[0];return '⇅ '+LA(x[1][0],x[1][1]);}
+function admReqView(b){
+  b.innerHTML='<div class="aq-sumg" id="aqSum">'+admSumHtml()+'</div><div id="aqChips">'+admChips()+'</div>'+
+    '<div class="aq-tools"><input id="aqQ" type="search" autocapitalize="off" placeholder="'+LA('Do\'kon nomi yoki telefon','Магазин или телефон')+'" value="'+esc(ADM.f.q)+'" oninput="admF(\'q\',this.value)"><button id="aqSort" onclick="admSort()">'+sortLbl()+'</button></div>'+
+    '<div id="aqList">'+admReqList()+'</div>';
+}
+function admReqRefresh(){var l=document.getElementById('aqList');if(!l)return;l.innerHTML=admReqList();var s=document.getElementById('aqSum');if(s)s.innerHTML=admSumHtml();var c=document.getElementById('aqChips');if(c)c.innerHTML=admChips();var so=document.getElementById('aqSort');if(so)so.textContent=sortLbl();}
+window.admF=function(g,v){ADM.f[g]=v;admReqRefresh();};
+window.admSort=function(){var i=0;SORTS.forEach(function(z,j){if(z[0]===ADM.f.sort)i=j;});ADM.f.sort=SORTS[(i+1)%SORTS.length][0];admReqRefresh();};
+/* jonli: admin uchun so'rovlar doim kuzatiladi — profil tugmasida son, yangi so'rovda bildirishnoma */
+function admBadge(){var n=ADM.reqs.filter(function(r){return r.status==='pending';}).length;document.querySelectorAll('.cp-admin').forEach(function(b){var e=b.querySelector('.cp-bd');if(!n){if(e)e.remove();return;}if(!e){e=document.createElement('span');e.className='cp-bd';b.insertBefore(e,b.querySelector('.cp-go'));}e.textContent=n;});}
+function admWatch(){
+  if(!C.isAdmin||C._admW||!C.db)return;C._admW=1;var first=true;
+  try{C.unsub.push(F.onSnapshot(F.collection(C.db,'topRequests'),function(qs){
+    var old={};ADM.reqs.forEach(function(r){old[r.id]=r.status;});
+    var l=[];qs.forEach(function(d){l.push(Object.assign({id:d.id},d.data()));});ADM.reqs=l;
+    var fresh=l.filter(function(r){return r.status==='pending'&&!old[r.id];});
+    if(!first&&fresh.length){var r=fresh[0];toast('💰 '+LA('Yangi TOP so\'rov: ','Новая заявка на ТОП: ')+(r.shopName||'')+' · '+fmt(r.amount));}
+    first=false;admBadge();admReqRefresh();
+  },function(e){console.warn('adm watch',e);C._admW=0;}));}catch(e){C._admW=0;}
+}
+window.admWatch=admWatch;window.admBadge=admBadge;
+function notifyAdmin(rid){try{var u=botUrl();if(!u)return;cloudToken().then(function(tok){fetch(u+'/topreq',{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({rid:rid,token:tok})}).catch(function(){});}).catch(function(){});}catch(e){}}
+window.notifyAdmin=notifyAdmin;
+window.__admSet=function(sh,rq){ADM.shops=sh;ADM.reqs=rq;};
+try{var _ip0=injectProfile;injectProfile=function(){var r=_ip0.apply(this,arguments);try{admBadge();}catch(e){}return r;};}catch(e){}
 function shopTopUntil(id){var s=ADM.shops.find(function(x){return x.id===id;});var base=s&&s.topUntil>Date.now()?s.topUntil:Date.now();return base+TOP_DAYS*864e5;}
 window.admTop=function(id,silent){
   var t=shopTopUntil(id);
@@ -6313,13 +6428,14 @@ window.admBlock=function(id,on){
   F.setDoc(F.doc(C.db,'shops',id),{status:on?'blocked':'active'},{merge:true}).then(function(){var s=ADM.shops.find(function(x){return x.id===id;});if(s)s.status=on?'blocked':'active';toast(on?'Do\'kon bloklandi':'Do\'kon ochildi');admTab('shops');}).catch(function(e){toast('Xato: '+(e.code||e.message));});
 };
 window.admReq=function(rid,ok){
-  var r=ADM.reqs.find(function(x){return x.id===rid;});if(!r)return;
+  var r=ADM.reqs.find(function(x){return x.id===rid;});if(!r||r.status!=='pending')return;
+  if(!ok&&!confirm(LA('Bu so\'rovni rad etasizmi?','Отклонить эту заявку?')))return;
   var p;
   if(!ok)p=Promise.resolve();
   else if(r.kind==='part'){var tp={};tp[r.partId]=Date.now()+(r.days||3)*864e5;p=F.setDoc(F.doc(C.db,'shops',r.shopId),{topParts:tp},{merge:true});}
   else p=window.admTop(r.shopId,true);
   p.then(function(){return F.setDoc(F.doc(C.db,'topRequests',rid),{status:ok?'ok':'no',doneAt:Date.now()},{merge:true});})
-   .then(function(){r.status=ok?'ok':'no';toast(ok?'Tasdiqlandi, TOP yoqildi ✓':'Rad etildi');admTab('req');})
+   .then(function(){r.status=ok?'ok':'no';r.doneAt=Date.now();if(ok&&r.kind==='part'){var s2=ADM.shops.find(function(x){return x.id===r.shopId;});if(s2){s2.topParts=s2.topParts||{};s2.topParts[r.partId]=Date.now()+(r.days||3)*864e5;}}toast(ok?LA('Tasdiqlandi, TOP yoqildi ✓','Подтверждено, ТОП включён ✓'):LA('Rad etildi','Отклонено'));admBadge();admReqRefresh();})
    .catch(function(e){toast('Xato: '+(e.code||e.message));});
 };
 window.admSaveSet=function(){
@@ -6665,8 +6781,8 @@ window.openTopPart=function(pid){
 window.tpCopy=function(){var t=(C.settings.payInfo||'').match(/\d[\d ]{11,}\d/);t=t?t[0].replace(/\s/g,''):(C.settings.payInfo||'');try{navigator.clipboard.writeText(t).then(function(){toast(L('Nusxalandi ✓','Скопировано ✓'));});}catch(x){}};
 window.sendTopPart=function(pid){
   var p=DB.find(function(x){return x.id===pid;});if(!p)return;var b=document.getElementById('tppBtn');b.disabled=true;
-  F.setDoc(F.doc(C.db,'topRequests',C.uid+'_'+Date.now()),{shopId:C.uid,shopName:SHOP.name||'',phone:(session&&session.phone)||SHOP.phone||'',kind:'part',partId:pid,partName:p.name,amount:GROW.TOPP_PRICE,days:GROW.TOPP_DAYS,note:val('tpp_note').trim(),status:'pending',createdAt:Date.now()})
-   .then(function(){closeModal();toast('So\'rov yuborildi. Tasdiqlangach TOP yoqiladi ✓');}).catch(function(){b.disabled=false;toast('Yuborilmadi. Internetni tekshiring');});
+  var rid=C.uid+'_'+Date.now();F.setDoc(F.doc(C.db,'topRequests',rid),{shopId:C.uid,shopName:SHOP.name||'',phone:(session&&session.phone)||SHOP.phone||'',kind:'part',partId:pid,partName:p.name,amount:GROW.TOPP_PRICE,days:GROW.TOPP_DAYS,note:val('tpp_note').trim(),status:'pending',createdAt:Date.now()})
+   .then(function(){closeModal();toast('So\'rov yuborildi. Tasdiqlangach TOP yoqiladi ✓');try{notifyAdmin(rid);}catch(e){}}).catch(function(){b.disabled=false;toast('Yuborilmadi. Internetni tekshiring');});
 };
 var _opd=openPartDetail;openPartDetail=function(pid){_opd.apply(this,arguments);
   var mb=document.getElementById('modalBox');if(!mb||!C.uid||mb.querySelector('.gr-row'))return;var p=DB.find(function(x){return x.id===pid;});if(!p)return;

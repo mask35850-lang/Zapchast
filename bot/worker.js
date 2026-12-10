@@ -104,6 +104,40 @@ async function chatMsg(env, b) {
   return { ok: !!res.ok };
 }
 
+// Admin: TOP so'rovi kelganda admin Telegram'iga xabar
+const ADMIN_EMAIL = '998999980585@zapchast.app';
+async function adminLink(env, b) {
+  const u = await whoIs(b.token);
+  if (!u || String(u.email || '').toLowerCase() !== ADMIN_EMAIL) return { ok: false, e: 'no' };
+  await env.SUBS.put('admin', u.localId);
+  return { ok: true, linked: !!(await env.SUBS.get('shop:' + u.localId)) };
+}
+async function topReq(env, b) {
+  if (!okId(b.rid)) return { ok: false, e: 'bad id' };
+  const u = await whoIs(b.token);
+  if (!u) return { ok: false, e: 'auth' };
+  const r = await fetch(`${FS}/topRequests/${b.rid}`, { headers: { Authorization: 'Bearer ' + b.token } });
+  if (!r.ok) return { ok: false, e: 'no req' };
+  const d = await r.json(), q = {};
+  for (const k in (d.fields || {})) q[k] = fv(d.fields[k]);
+  if (q.shopId !== u.localId || q.status !== 'pending') return { ok: false, e: 'bad req' };
+  const adm = await env.SUBS.get('admin');
+  const chat = adm && await env.SUBS.get('shop:' + adm);
+  if (!chat) return { ok: false, e: 'admin not linked' };
+  const sent = 'tr:' + b.rid;
+  if (await env.SUBS.get(sent)) return { ok: true, dup: true };
+  const part = q.kind === 'part';
+  let t = `💳 <b>Yangi TOP so'rov</b> — ${part ? 'TOP tovar' : 'Do\'kon TOP'}\n\n` +
+    `🏪 ${esc(q.shopName)}\n📞 ${esc(q.phone)}` +
+    (part && q.partName ? `\n🔧 ${esc(String(q.partName).slice(0, 80))}` : '') +
+    `\n💰 <b>${sum(q.amount)} so'm</b> · ${Number(q.days) || 0} kun` +
+    (q.note ? `\n📝 ${esc(String(q.note).slice(0, 300))}` : '') +
+    `\n\nIlovada: Profil → Admin panel → So'rovlar`;
+  const res = await tg(env, 'sendMessage', { chat_id: chat, text: t, parse_mode: 'HTML' });
+  if (res.ok) await env.SUBS.put(sent, '1', { expirationTtl: 60 * 60 * 24 * 30 });
+  return { ok: !!res.ok };
+}
+
 async function onUpdate(env, u) {
   const m = u.message; if (!m || !m.text) return;
   const chat = m.chat.id, txt = m.text.trim();
@@ -155,6 +189,10 @@ export default {
     if ((url.pathname === '/stt' || url.pathname === '/chatmsg') && req.method === 'POST') {
       let b = {}; try { b = await req.json(); } catch (e) {}
       try { return J(url.pathname === '/stt' ? await stt(env, b) : await chatMsg(env, b)); } catch (e) { return J({ ok: false, e: String(e && e.message || e).slice(0, 200) }); }
+    }
+    if ((url.pathname === '/adminlink' || url.pathname === '/topreq') && req.method === 'POST') {
+      let b = {}; try { b = await req.json(); } catch (e) {}
+      try { return J(url.pathname === '/topreq' ? await topReq(env, b) : await adminLink(env, b)); } catch (e) { return J({ ok: false, e: String(e && e.message || e).slice(0, 200) }); }
     }
     if (url.pathname === '/status') {
       const s = url.searchParams.get('shop');
