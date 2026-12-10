@@ -1701,6 +1701,16 @@ html.tr-lock,html.tr-lock body{overscroll-behavior:none;}
 .tr-help .tr-ht small{font-size:12px;opacity:.85;margin-top:1px;}
 .tr-help .tr-hc{font-size:22px;opacity:.8;}
 
+/* doimiy yordamchi "?" tugma */
+#trFab{all:unset;box-sizing:border-box;position:fixed;right:14px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:2147482000;width:46px;height:46px;border-radius:50%;background:#fff;color:#0a66e5;display:none;place-items:center;box-shadow:0 6px 18px rgba(10,40,100,.22),0 0 0 1px rgba(10,102,229,.12);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+#trFab.on{display:grid;}
+#trFab b{font-size:22px;font-weight:800;line-height:1;}
+#trFab:active{transform:scale(.92);}
+#trFab.m{bottom:auto;top:calc(10px + env(safe-area-inset-top));right:12px;width:40px;height:40px;}
+#trFab:before{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(10,102,229,.35);animation:trPulse 2.4s ease-out infinite;}
+@keyframes trPulse{0%{transform:scale(.9);opacity:.9}70%,100%{transform:scale(1.35);opacity:0}}
+[data-theme="dark"] #trFab{background:#1b2a44;color:#8fb8ff;}
+
 </style>
 </head>
 <body>
@@ -7558,6 +7568,117 @@ cprof:{name:['Profil','Профиль'],pre:function(){try{closeModal();cgo('pro
 ]}
 };
 
+
+/* ---------- qo'shimcha bo'limlar ---------- */
+function act(){return document.querySelector('#modalBg.on #modalBox')||document.querySelector('#shopWrap .screen.on, #custWrap .screen.on')||document;}
+function oc(k){return function(){var a=document.querySelectorAll('#modalBg.on #modalBox [onclick*="'+k+'"], .screen.on [onclick*="'+k+'"]');for(var i=0;i<a.length;i++)if(vis(a[i]))return a[i];return null;};}
+function par(f){return function(){var e=q(f);return e?e.parentNode:null;};}
+function sec(em){return function(){var a=act().querySelectorAll('h4');for(var i=0;i<a.length;i++)if(a[i].textContent.indexOf(em)>=0){var p=a[i].parentNode;return (p&&p.id!=='reportBody'&&p.id!=='modalBox')?p:a[i];}return null;};}
+function inAct(sel){return function(){return act().querySelector(sel);};}
+T.orders={name:['Zakazlar','Заказы'],pre:function(){try{closeModal();go('orders',document.querySelectorAll('#shopNav button')[3]);}catch(e){}},steps:[
+ [null,'Zakazlar','Заказы','Mijozlar ilovadan bergan buyurtmalar shu yerga tushadi. Yangi buyurtma kelsa, pastdagi tugmada qizil raqam chiqadi. Telegram ulangan bo\'lsa, xabar ham keladi.','Сюда приходят заказы покупателей из приложения. При новом заказе на кнопке внизу появится красная цифра. Если подключён Telegram — придёт и сообщение.'],
+ [par(oc("setOrdFilter('active')")),'Holat bo\'yicha','По статусу','«Faol» — hali topshirilmagan buyurtmalar. «Berilgan» — tugallanganlari. «Hammasi» — to\'liq ro\'yxat.','«Активные» — ещё не выданные заказы. «Выданные» — завершённые. «Все» — полный список.'],
+ ['.screen.on .order-card','Buyurtma','Заказ','Bossangiz, mijoz, telefoni va tovarlar ochiladi. Holatini ketma-ket o\'zgartirasiz: qabul qilindi → tayyor → berildi. «Berildi» bo\'lganda sotuvga o\'zi yoziladi va qoldiq kamayadi.','Нажмите — откроются покупатель, телефон и товары. Статус меняется по шагам: принят → готов → выдан. При «выдан» продажа запишется сама, остаток уменьшится.']
+]};
+T.report={name:['Hisobot','Отчёт'],pre:function(){try{closeModal();go('report',document.querySelectorAll('#shopNav button')[4]);}catch(e){}},steps:[
+ [null,'Hisobot','Отчёт','Bu yerda do\'konning hamma hisobi: qancha sotildi, qancha foyda qoldi, kim qarzdor va pul qayerga ketdi. Hech narsani qo\'lda hisoblash shart emas.','Здесь весь учёт магазина: сколько продано, какая прибыль, кто должен и куда ушли деньги. Вручную считать ничего не нужно.'],
+ [par(oc("setPeriod('today')")),'Davr','Период','Bugun, hafta, oy yoki hamma vaqt — qaysi davrni ko\'rmoqchi bo\'lsangiz, shuni bosing. Pastdagi hamma raqamlar shu davrga o\'zgaradi.','Сегодня, неделя, месяц или всё время — нажмите нужный период. Все цифры ниже пересчитаются.'],
+ ['#hbBar','Hisob-kitob','Учёт','Kirim — yangi mol kelganda. Ta\'minot — kimdan olasiz va kimga qarzsiz. Qaytarish — mijoz tovarni qaytarsa. Kassa — naqd pul kirim-chiqimi.','Приход — когда пришёл товар. Поставщики — у кого берёте и кому должны. Возврат — если покупатель вернул товар. Касса — приход и расход наличных.'],
+ ['.screen.on .hb-line','Qisqa holat','Кратко','Hozir kassada qancha pul borligi va yetkazib beruvchilarga qancha qarzingiz borligi.','Сколько сейчас денег в кассе и сколько вы должны поставщикам.'],
+ [sec('📈'),'Savdo dinamikasi','Динамика продаж','Oxirgi 7 kunda savdo qanday o\'zgargani. Ustun baland bo\'lsa — o\'sha kuni ko\'p sotilgan.','Как менялись продажи за 7 дней. Чем выше столбик — тем больше продано в тот день.'],
+ [sec('🔥'),'Eng ko\'p sotilgan','Лидеры продаж','Qaysi tovarlar eng yaxshi ketayotgani. Shularni ko\'proq olib qo\'ysangiz, foyda oshadi.','Какие товары продаются лучше всего. Берите их больше — прибыль вырастет.'],
+ [sec('🐌'),'Turib qolgan tovarlar','Залежавшиеся товары','Uzoq vaqt sotilmayotgan tovarlar. Pul shularda «uxlab» yotibdi — chegirma qilib sotgan ma\'qul.','Товары, которые давно не продаются. В них «лежат» деньги — лучше продать со скидкой.'],
+ [function(){var e=act().querySelector('.db-add');return e?(sec('Qarzlar')()||sec('Долги')()||e.parentNode):null;},'Qarzlar','Долги','Kim sizdan qarzga olgani. «+ Qarz» — yangi qarz yozish, «Eslatish» — mijozga xabar yuborish, «To\'ladi» — qarz yopilganda.','Кто взял у вас в долг. «+ Долг» — записать новый, «Напомнить» — отправить сообщение, «Оплатил» — когда долг погашен.'],
+ [oc('addExpense()'),'Xarajatlar','Расходы','Ijara, svet, yo\'l, oylik — do\'kon xarajatlarini shu yerga yozing. Shunda sof foyda to\'g\'ri chiqadi.','Аренда, свет, дорога, зарплата — записывайте расходы магазина сюда. Тогда чистая прибыль будет точной.'],
+ ['.screen.on .rl-row','So\'nggi sotuvlar','Последние продажи','Har bir sotuvni bossangiz, cheki ochiladi. Chekni mijozga yuborish yoki tovarni qaytarish ham o\'sha yerda.','Нажмите на продажу — откроется чек. Там же можно отправить чек покупателю или оформить возврат.'],
+ [oc('exportReport()'),'Excel','Excel','Hisobotni Excel faylga chiqaradi — buxgalterga yuborish yoki chop etish uchun.','Выгружает отчёт в Excel — чтобы отправить бухгалтеру или распечатать.']
+]};
+T.wmenu={name:['Ombor menyusi','Меню склада'],pre:function(){shopHome();try{openWarehouseMenu();}catch(e){}},steps:[
+ [sec('Umumiy'),'Umumiy hisob','Общий итог','Omborda necha xil va nechta tovar borligi, ularning sotuv va kirim narxidagi qiymati, kutilayotgan foyda.','Сколько видов и единиц товара на складе, их стоимость по продаже и закупке, ожидаемая прибыль.'],
+ [oc('openImport()'),'Excel\'dan yuklash','Загрузка из Excel','Tovarlar ko\'p bo\'lsa, bittalab kiritmang: Excel jadvalni yuklasangiz, hammasi birdan qo\'shiladi. Namuna faylni ham shu yerdan olasiz.','Если товаров много — не вводите по одному: загрузите таблицу Excel, и всё добавится сразу. Образец файла берётся здесь же.'],
+ [oc('exportStock()'),'Excel\'ga chiqarish','Выгрузка в Excel','Ombordagi hamma tovarni Excel faylga chiqaradi.','Выгружает весь склад в файл Excel.'],
+ ['#modalBox .bulk-b','Ko\'p rasm yuklash','Загрузка фото пачкой','Bir nechta rasmni birdan tanlaysiz — ilova ularni tovarlarga o\'zi biriktiradi.','Выберите сразу несколько фото — приложение само привяжет их к товарам.'],
+ [oc('openMovesLog()'),'Harakatlar jurnali','Журнал движений','Har bir tovar qachon kirgani, sotilgani yoki hisobdan chiqarilgani — to\'liq tarix.','Когда каждый товар пришёл, продан или списан — полная история.'],
+ [oc('openInventory()'),'Inventarizatsiya','Инвентаризация','Ombordagi tovarni sanab chiqasiz va haqiqiy sonini kiritasiz — ilova farqni o\'zi to\'g\'rilaydi.','Пересчитываете товар и вводите фактическое количество — приложение само исправит разницу.'],
+ ['#modalBox .rcp-b','Hisob-kitob','Учёт','Kirim hujjati, yetkazib beruvchilar, qaytarish va kassa.','Поступление, поставщики, возвраты и касса.']
+]};
+T.detail={name:['Tovar sahifasi','Страница товара'],steps:[
+ [sec('Narx'),'Narx va foyda','Цена и прибыль','Sotuv narxi, kirim narxi va bitta tovardan qoladigan foyda.','Цена продажи, закупки и прибыль с одной штуки.'],
+ [oc('restock('),'Kirim','Приход','Shu tovardan yana kelgan bo\'lsa, bosib sonini yozing — qoldiq ko\'payadi.','Если этот товар пришёл ещё — нажмите и введите количество, остаток увеличится.'],
+ [oc('writeOff('),'Chiqim','Списание','Tovar singan, yo\'qolgan yoki o\'zingiz ishlatgan bo\'lsangiz — hisobdan chiqarish.','Если товар сломан, потерян или использован вами — списание.'],
+ [oc('openPartModal('),'Tahrirlash','Изменить','Nomi, narxi, rasmi yoki boshqa ma\'lumotini o\'zgartirish.','Изменить название, цену, фото или другие данные.'],
+ [oc('duplicatePart('),'Nusxa','Копия','O\'xshash tovar qo\'shmoqchi bo\'lsangiz: nusxa olib, faqat farqini o\'zgartirasiz.','Для похожего товара: сделайте копию и поменяйте только отличия.'],
+ ['#modalBox .gr-share','Ulashish','Поделиться','Tovar havolasini Telegram yoki boshqa joyga yuborish. Mijoz bossa, to\'g\'ri shu tovar ochiladi.','Отправить ссылку на товар в Telegram или ещё куда-то. Покупатель нажмёт — откроется именно этот товар.'],
+ [oc('openTopPart('),'TOP\'ga chiqarish','Поднять в ТОП','Tovaringiz mijozlarga birinchi bo\'lib ko\'rinadi — tezroq sotiladi.','Ваш товар будет показываться покупателям первым — продастся быстрее.']
+]};
+T.hisob={name:['Hisob-kitob','Учёт'],pre:function(){shopHome();try{openHisob();}catch(e){}},steps:[
+ [oc('openReceipt()'),'Kirim hujjati','Поступление','Yangi mol kelganda shu yerda yozasiz: kimdan, nechta, qanchaga. Ombor qoldig\'i va kirim narxi o\'zi yangilanadi.','Когда пришёл товар, записываете здесь: от кого, сколько, по какой цене. Остаток и закупочная цена обновятся сами.'],
+ [oc('openSuppliers()'),'Yetkazib beruvchilar','Поставщики','Kimdan mol olasiz, kimga qancha qarzsiz. Har biri bilan hisob-kitob (akt sverki) shu yerda.','У кого берёте товар и кому сколько должны. Сверка с каждым (акт сверки) — здесь.'],
+ [oc('openReturnPick()'),'Qaytarish','Возврат','Mijoz tovarni qaytarsa: chekni tanlaysiz, tovar omborga, pul mijozga qaytadi.','Если покупатель вернул товар: выбираете чек — товар вернётся на склад, деньги покупателю.'],
+ [oc('openCash()'),'Kassa','Касса','Naqd pul qancha kirdi, qancha chiqdi va hozir kassada qancha borligi.','Сколько наличных пришло, сколько ушло и сколько сейчас в кассе.']
+]};
+T.rc={name:['Kirim hujjati','Поступление товара'],pre:function(){shopHome();try{openReceipt();}catch(e){}},steps:[
+ ['#modalBox .rc-sup','Yetkazib beruvchi','Поставщик','Molni kimdan oldingiz. Ro\'yxatda yo\'q bo\'lsa, yonidagi «+» bilan yangisini qo\'shing.','У кого взяли товар. Если его нет в списке — добавьте кнопкой «+» рядом.'],
+ ['#modalBox .rc2b','Raqam va sana','Номер и дата','Hujjat raqami o\'zi qo\'yiladi. Sana — mol kelgan kun.','Номер документа ставится сам. Дата — день прихода товара.'],
+ ['#modalBox .rcl','Tovar','Товар','Tovar nomini yozing: omborda bor bo\'lsa, o\'zi topiladi; yo\'q bo\'lsa, yangi tovar bo\'lib qo\'shiladi. Keyin soni, kirim narxi va sotuv narxini kiriting.','Введите название: если товар есть на складе — найдётся сам; если нет — добавится как новый. Затем количество, цену закупки и продажи.'],
+ [oc('RCadd('),'Yana tovar','Ещё товар','Bitta hujjatga bir nechta tovar qo\'shish mumkin.','В один документ можно добавить несколько товаров.'],
+ ['#modalBox .rc-tot','Jami','Итого','Hamma tovarning umumiy summasi o\'zi hisoblanadi.','Общая сумма по всем товарам считается сама.'],
+ ['#modalBox .xl-per','To\'lov','Оплата','To\'liq to\'ladingizmi, qisman yoki qarzga oldingizmi. Qarzga bo\'lsa, yetkazib beruvchiga qarzingiz o\'zi yoziladi.','Оплатили полностью, частично или взяли в долг. Если в долг — он сам запишется на поставщика.'],
+ [oc('saveReceipt('),'Kirim qilish','Провести','Bosganingizda tovarlar omborga qo\'shiladi, pul kassadan ayriladi.','При нажатии товары добавятся на склад, деньги спишутся из кассы.']
+]};
+T.cash={name:['Kassa','Касса'],pre:function(){shopHome();try{openCash();}catch(e){}},steps:[
+ ['#modalBox .ks-day','Kun','День','Qaysi kunning kassasini ko\'rmoqchisiz — strelkalar bilan almashtiring.','Какой день кассы показать — переключайте стрелками.'],
+ [oc("cashOp('in')"),'Kirim','Приход','Kassaga pul qo\'yilganda (masalan, kun boshida mayda pul).','Когда в кассу внесли деньги (например, размен в начале дня).'],
+ [oc("cashOp('out')"),'Chiqim','Расход','Kassadan pul olinganda: xarajat, inkassatsiya, o\'zingizga.','Когда из кассы взяли деньги: расход, инкассация, себе.'],
+ [oc('cashCount('),'Kassani sanash','Пересчёт кассы','Kun oxirida pulni sanab, summani kiritasiz. Kam yoki ortiq chiqsa, ilova ko\'rsatadi.','В конце дня пересчитайте деньги и введите сумму. Если не сходится — приложение покажет разницу.']
+]};
+T.sup={name:['Yetkazib beruvchilar','Поставщики'],pre:function(){shopHome();try{openSuppliers();}catch(e){}},steps:[
+ [oc('newSupplier()'),'Yangi yetkazib beruvchi','Новый поставщик','Kimdan mol olsangiz, ismi va telefonini bir marta yozib qo\'ying.','Запишите один раз имя и телефон того, у кого берёте товар.'],
+ [oc('openSupplier('),'Hisob-kitob','Расчёты','Bossangiz: undan qancha mol oldingiz, qancha to\'ladingiz va qancha qarzingiz qolgani. To\'lov qilish va akt sverki ham shu yerda.','Нажмите: сколько товара взяли, сколько оплатили и сколько осталось долга. Оплата и акт сверки — там же.']
+]};
+T.gen={name:['Oyna','Окно'],steps:[
+ [null,'Bu oyna','Это окно','Kataklarni to\'ldiring va pastdagi tugma bilan saqlang. Hech narsa o\'zgartirmasdan chiqish uchun «Ortga»ni bosing.','Заполните поля и сохраните кнопкой внизу. Чтобы выйти без изменений — нажмите «Назад».']
+]};
+T.cstore={name:['Do\'kon sahifasi','Страница магазина'],steps:[
+ ['#storeProfile','Do\'kon','Магазин','Do\'kon manzili, ish vaqti va aloqa tugmalari: qo\'ng\'iroq, Telegram, xarita.','Адрес магазина, часы работы и кнопки связи: звонок, Telegram, карта.'],
+ ['#catalogView > .searchwrap','Qidiruv','Поиск','Faqat shu do\'kon tovarlari ichidan qidiradi.','Ищет только среди товаров этого магазина.'],
+ ['#custFilters','Bo\'limlar','Разделы','Tovarlarni turi bo\'yicha saralash.','Отбор товаров по типу.'],
+ ['#custList > *','Tovar','Товар','Bossangiz, to\'liq ma\'lumot. «Savatga» — savatga qo\'shish, ♡ — sevimlilarga saqlash.','Нажмите — подробности. «В корзину» — добавить, ♡ — сохранить в избранное.']
+]};
+T.ccart={name:['Savat','Корзина'],pre:function(){try{closeModal();cgo('cart',document.querySelectorAll('#custNav button')[1]);}catch(e){}},steps:[
+ ['#custCart','Savat','Корзина','Tanlagan tovarlaringiz. Sonini o\'zgartirish yoki o\'chirish mumkin. Pastdagi tugma bilan buyurtma berasiz: olib ketish yoki yetkazib berishni tanlaysiz.','Выбранные товары. Можно изменить количество или удалить. Кнопкой внизу оформляете заказ: самовывоз или доставка.']
+]};
+T.cord={name:['Buyurtmalarim','Мои заказы'],pre:function(){try{closeModal();cgo('myorders',document.querySelectorAll('#custNav button')[2]);}catch(e){}},steps:[
+ ['#custOrders','Buyurtmalarim','Мои заказы','Bergan buyurtmalaringiz va holati: yangi, qabul qilindi, tayyor, berildi. Bossangiz, tafsiloti va do\'kon bilan aloqa ochiladi.','Ваши заказы и их статус: новый, принят, готов, выдан. Нажмите — откроются подробности и связь с магазином.']
+]};
+
+/* ---------- hozir qaysi joyda turibmiz ---------- */
+function ctx(){
+  try{
+    var app=document.getElementById('app');if(!app||app.style.display==='none'||document.getElementById('splash'))return null;
+    if(document.querySelector('.chat-ov.on'))return null;
+    if(document.querySelector('#modalBg.on')){
+      var m=document.getElementById('modalBox');
+      if(m.querySelector('#f_name'))return 'part';
+      if(m.querySelector('.rc2'))return 'rc';
+      if(m.querySelector('[onclick^="cashOp("]'))return 'cash';
+      if(m.querySelector('.hb-t'))return 'hisob';
+      if(m.querySelector('[onclick="newSupplier()"]'))return 'sup';
+      if(m.querySelector('[onclick="openImport()"]'))return 'wmenu';
+      if(m.querySelector('[onclick^="restock("]'))return 'detail';
+      if(m.querySelector('[onclick^="runTour("]'))return null;
+      return 'gen';
+    }
+    var sc=document.querySelector('#shopWrap .screen.on'),cc=document.querySelector('#custWrap .screen.on');
+    if(role()==='shop'&&sc)return ({'s-catalog':'shop','s-sale':'sale','s-orders':'orders','s-report':'report','s-profile':'sprof'})[sc.id]||null;
+    if(cc){
+      if(cc.id==='c-shop'){var cv=document.getElementById('catalogView');return (cv&&cv.style.display!=='none')?'cstore':'cust';}
+      return ({'c-cart':'ccart','c-myorders':'cord','c-profile':'cprof'})[cc.id]||null;
+    }
+  }catch(e){}
+  return null;
+}
+
 /* ---------- dvigatel ---------- */
 var S=null,ov=null;
 function seen(k){try{return !!localStorage.getItem('zp_tour_'+k);}catch(e){return true;}}
@@ -7632,24 +7753,28 @@ function place(el,st){
 }
 window.addEventListener('resize',function(){if(S)show();});
 
-/* ---------- avtomatik ishga tushirish: har biri faqat bir marta ---------- */
-function ready(){return !document.getElementById('splash')&&!document.querySelector('#modalBg.on')&&!document.querySelector('.chat-ov.on')&&document.getElementById('app').style.display!=='none'&&!S;}
-function auto(k,tries){
-  if(seen(k))return;tries=tries||0;
-  if(ready()){start(k);return;}
-  if(tries<240)setTimeout(function(){auto(k,tries+1);},500);
+/* ---------- avtomatik: har bir bo'limga birinchi marta kirilganda; va doimiy "?" yordamchi tugma ---------- */
+function S0(k){ // turgan joyida boshlash (hech qayerga o'tmaydi)
+  var t=T[k];if(!t||S)return;if(!ov)build();S={k:k,i:-1,list:t.steps,dir:1};ov.classList.add('on');document.documentElement.classList.add('tr-lock');setTimeout(function(){move(1);},150);
 }
 function role(){try{return session?(session.role==='shop'?'shop':'cust'):null;}catch(e){return null;}}
-try{var _ea=enterApp;enterApp=function(){var r=_ea.apply(this,arguments);setTimeout(function(){var k=role();if(k)auto(k);},3200);return r;};}catch(e){}
-// ilova ochiq sessiya bilan yuklanganda enterApp bu moduldan oldin chaqirilgan bo'ladi
-setTimeout(function(){var k=role();if(k&&document.getElementById('app').style.display!=='none'&&session)auto(k);},3200);
-// yo'riqnoma paytida boshqa oynalar (masalan zaxira eslatmasi) ustiga chiqmasin
-try{var _br=showBackupReminder;showBackupReminder=function(){if(S)return;return _br.apply(this,arguments);};}catch(e){}
-try{var _pm=openPartModal;openPartModal=function(pid){var r=_pm.apply(this,arguments);if(!pid&&!seen('part')&&!S)setTimeout(function(){if(document.querySelector('#modalBg.on')&&document.getElementById('f_name')&&!S){S0('part');}},600);return r;};}catch(e){}
-function S0(k){ // modal ochiq turganda boshlash (pre chaqirilmaydi)
-  var t=T[k];if(!ov)build();S={k:k,i:-1,list:t.steps,dir:1};ov.classList.add('on');document.documentElement.classList.add('tr-lock');setTimeout(function(){move(1);},200);
+try{var _br=showBackupReminder;showBackupReminder=function(){if(S||!seen('shop'))return;return _br.apply(this,arguments);};}catch(e){}
+var fab=null,lastK=null,pend=null;
+function mkFab(){
+  fab=document.createElement('button');fab.id='trFab';fab.type='button';fab.setAttribute('aria-label','Yordam');fab.innerHTML='<b>?</b>';
+  fab.onclick=function(){var k=ctx();if(k)S0(k);};
+  document.body.appendChild(fab);
 }
-try{var _go=go;go=function(s){var r=_go.apply(this,arguments);if(s==='sale'&&!seen('sale')&&!S)setTimeout(function(){if(ready()&&document.getElementById('s-sale').classList.contains('on'))S0('sale');},500);return r;};}catch(e){}
+function tick(){
+  var k=ctx();
+  if(!fab)mkFab();
+  fab.classList.toggle('on',!!k&&!S);
+  fab.classList.toggle('m',!!document.querySelector('#modalBg.on'));
+  if(k!==lastK){lastK=k;clearTimeout(pend);
+    if(k&&k!=='gen'&&!seen(k)&&!S)pend=setTimeout(function(){if(ctx()===k&&!S&&!seen(k))S0(k);},k==='shop'||k==='cust'?900:650);
+  }
+}
+setInterval(tick,400);
 
 /* ---------- profilga "Qo'llanma" qatori ---------- */
 function helpRow(){
@@ -7665,7 +7790,7 @@ try{var _rsp=renderShopProfile;renderShopProfile=function(){var r=_rsp.apply(thi
 try{var _rcp=renderCustProfile;renderCustProfile=function(){var r=_rcp.apply(this,arguments);try{helpRow();}catch(e){}return r;};}catch(e){}
 
 window.openTourMenu=function(){
-  var list=role()==='shop'?['shop','part','sale','sprof']:['cust','cprof'];
+  var list=role()==='shop'?['shop','part','sale','orders','report','wmenu','hisob','rc','sup','cash','sprof']:['cust','ccart','cord','cprof'];
   var h='<h3>'+L('Qo\'llanma','Инструкция')+'</h3><p style="font-size:13px;color:var(--smoke);margin:-4px 0 12px;line-height:1.45">'+L('Qaysi bo\'limni ko\'rsatib beraylik?','Какой раздел показать?')+'</p><div class="mlist">'+
     list.map(function(k){return '<div class="mrow" onclick="runTour(\''+k+'\')"><span class="ml">'+L(T[k].name[0],T[k].name[1])+'</span><span class="mv">'+T[k].steps.length+' '+L('qadam','шаг.')+'</span></div>';}).join('')+
     '</div><div class="modal-actions"><button class="btn-cancel" style="flex:1" onclick="closeModal()">'+L('Yopish','Закрыть')+'</button></div>';
