@@ -5940,7 +5940,7 @@ function listen(){
   C.unsub.push(F.onSnapshot(F.doc(C.db,'shops',u),function(ds){
     if(!ds.exists()||C.pend.__shop)return;
     var x=ds.data();delete x.ownerId;delete x.updatedAt;delete x.partsCount;
-    C._applying=true;try{SHOP=Object.assign({},SHOP,x);_save('zp_shop',SHOP);}finally{C._applying=false;}
+    var lg=SHOP&&SHOP.lang;C._applying=true;try{SHOP=Object.assign({},SHOP,x);if(lg)SHOP.lang=lg;_save('zp_shop',SHOP);}finally{C._applying=false;}
     rerender();try{if(document.getElementById('cloudProf'))injectProfile();}catch(e){}
   }));
 }
@@ -5957,7 +5957,7 @@ function firstSync(){
       try{localStorage.setItem('zp_local_backup',JSON.stringify({at:Date.now(),of:marker,parts:DB,sales:SALES,orders:ORDERS,customers:CUSTOMERS,staff:STAFF,reviews:REVIEWS,expenses:EXPENSES,debts:DEBTS,moves:MOVES,shop:SHOP}));}catch(e){}
       Object.keys(SET).forEach(function(n){var v=(n==='reviews')?{parts:{},shop:[]}:[];SET[n](v);_save(LSK[n],v);});
       var keep={lang:SHOP.lang,currency:SHOP.currency,lowStock:SHOP.lowStock||5};
-      if(r[2].exists()){var rs=r[2].data();delete rs.ownerId;delete rs.updatedAt;delete rs.partsCount;SHOP=Object.assign(keep,rs,{id:u});}
+      if(r[2].exists()){var rs=r[2].data();delete rs.ownerId;delete rs.updatedAt;delete rs.partsCount;SHOP=Object.assign(keep,rs,{id:u});if(keep.lang)SHOP.lang=keep.lang;}
       else SHOP=Object.assign(keep,{id:u,name:C._regName||'Do\'kon',phone:C._regPhone||(session&&session.phone)||''});
       _save('zp_shop',SHOP);
       if(session&&session.role==='shop'){session.name=SHOP.name||session.name;_save('zp_session',session);}
