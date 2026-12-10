@@ -6,8 +6,8 @@
 <title>Carmart</title>
 <!-- iPhone/Android ilova kabi ochilishi uchun -->
 <!--sp-start-->
-<script>window.__spT=Date.now();try{document.documentElement.classList.add(sessionStorage.getItem('zp_sp')?'sp-skip':'sp-on');}catch(e){}try{var _t=JSON.parse(localStorage.getItem('zp_theme')||'"light"');if(_t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
-<style id="sp-css">html{background:#f5f8fd}html.sp-on.sp-on,html.sp-on.sp-on body{background:#0a1c4d!important}html.sp-skip #splash{display:none!important}html.sp-fade,html.sp-fade body{transition:background-color .5s ease!important}
+<script>window.__spT=Date.now();try{(function(h){if(sessionStorage.getItem('zp_sp')){h.classList.add('sp-skip');return;}h.classList.add('sp-on','sp-b');var r=window.requestAnimationFrame||function(f){setTimeout(f,30)};r(function(){r(function(){h.classList.remove('sp-b');});});})(document.documentElement);}catch(e){}try{var _t=JSON.parse(localStorage.getItem('zp_theme')||'"light"');if(_t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
+<style id="sp-css">html{background:#f5f8fd}html.sp-on.sp-on,html.sp-on.sp-on body{background:#0a1c4d!important;transition:background-color .6s ease!important}html.sp-on.sp-b,html.sp-on.sp-b body{background:#000!important}#splash:before{content:'';position:absolute;inset:0;z-index:9;background:#000;pointer-events:none;transition:opacity .6s ease}html:not(.sp-b) #splash:before{opacity:0}html.sp-skip #splash{display:none!important}html.sp-fade,html.sp-fade body{transition:background-color .5s ease!important}
 #splash{position:fixed;inset:-100px 0;z-index:2147483000;overflow:hidden;background:linear-gradient(165deg,#12307a 0%,#0a1c4d 45%,#050d26 100%);color:#fff;font-family:-apple-system,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;transition:opacity .5s ease,transform .5s ease;}
 #splash.out{opacity:0;transform:scale(1.04);pointer-events:none;}
 #splash .sp-st{position:absolute;left:-40%;width:180%;height:120px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.05) 40%,rgba(255,255,255,.08) 50%,rgba(255,255,255,.05) 60%,transparent);transform:rotate(-24deg);top:8%}
@@ -39,18 +39,18 @@
 @keyframes spBn{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-8px);opacity:1}}
 @media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
-<link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1290x2796.png?v=3">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1179x2556.png?v=3">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1170x2532.png?v=3">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1284x2778.png?v=3">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1125x2436.png?v=3">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-828x1792.png?v=3">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1242x2688.png?v=3">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-750x1334.png?v=3">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1206x2622.png?v=3">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1320x2868.png?v=3">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1080x2340.png?v=3">
-<link rel="apple-touch-startup-image" media="screen and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-640x1136.png?v=3">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1290x2796.png?v=4">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1179x2556.png?v=4">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1170x2532.png?v=4">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1284x2778.png?v=4">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1125x2436.png?v=4">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-828x1792.png?v=4">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1242x2688.png?v=4">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-750x1334.png?v=4">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1206x2622.png?v=4">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1320x2868.png?v=4">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1080x2340.png?v=4">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-640x1136.png?v=4">
 <!--sp-end-->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
