@@ -1752,6 +1752,18 @@ html.tr-lock,html.tr-lock body{overscroll-behavior:none;}
 .big-btn:disabled::after,.big-btn[disabled]::after{display:none!important;content:none!important;animation:none!important;}
 button:disabled,.big-btn:disabled{filter:none!important;}
 .big-btn.ghost:disabled,.big-btn.ghost[disabled]{background:var(--fld)!important;color:var(--smoke)!important;opacity:1!important;box-shadow:none!important;}
+/* dollar narx */
+.pf-cur{display:flex;gap:4px;padding:4px;background:var(--fld);border-radius:12px;margin-bottom:12px;}
+.pf-cur button{flex:1;border:none;background:none;padding:9px 0;border-radius:9px;font:inherit;font-size:14px;font-weight:700;color:var(--smoke);}
+.pf-cur button.on{background:var(--card,#fff);color:var(--amber);box-shadow:0 1px 4px rgba(0,0,0,.08);}
+html:not([data-theme="light"]) .pf-cur button.on{background:rgba(255,255,255,.1);}
+.pf-rate{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:14px;font-weight:600;color:var(--chrome);}
+.pf-rate input{flex:1;min-width:0;width:auto!important;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--fld);font:inherit;font-weight:700;color:var(--chrome);}
+.pf-rate button{flex:none;border:none;border-radius:10px;padding:10px 10px;background:rgba(10,102,229,.1);color:var(--amber);font:inherit;font-size:12px;font-weight:700;white-space:nowrap;}
+.pf-profit.two{flex-wrap:wrap;}
+.pf-conv{flex-basis:100%;padding-bottom:8px;margin-bottom:2px;border-bottom:1px dashed var(--line);color:var(--chrome);}
+.pf-conv b{font-size:14px!important;color:var(--amber)!important;}
+.usd-tag{font-size:.62em;font-weight:700;color:var(--smoke);background:var(--fld);padding:2px 7px;border-radius:7px;vertical-align:middle;white-space:nowrap;}
 
 </style>
 </head>
@@ -2369,7 +2381,10 @@ const RU_DICT={"Ovoz bilan":"Голосом","Shablonni to'ldirish":"Запол�
 "Buyurtmalarim":"Мои заказы","Hali buyurtma bermagansiz":"Вы ещё не делали заказов",
 "birinchi mashina bo'yicha katalog saralanadi.":"каталог сортируется по первой машине.",
 "⭐ birinchi mashina bo'yicha katalog saralanadi.":"⭐ каталог сортируется по первой машине.",
-"Tungi rejim":"Тёмный режим","Kunduzgi rejim":"Светлый режим",
+"Tungi rejim":"Тёмный режим","$ dollar":"$ доллар","MB kursi":"Курс ЦБ","Dollar kursi":"Курс доллара","💵 Dollar kursi":"💵 Курс доллара","Dollar kursini yozing":"Впишите курс доллара",
+"Dollar kursini yozing — narx so'mga o'zi aylanadi":"Впишите курс доллара — цена сама переведётся в сумы","Mijoz ko'radi:":"Покупатель видит:",
+"Dollarda yozilgan tovarlar narxi shu kurs bo'yicha so'mga aylanadi. Mijoz so'mda ko'radi.":"Цены товаров в долларах переводятся в сумы по этому курсу. Покупатель видит цену в сумах.",
+"Hozircha dollarda tovar yo'q. Tovar qo'shganda «$ dollar» ni tanlang.":"Пока нет товаров в долларах. При добавлении товара выберите «$ доллар».","Kunduzgi rejim":"Светлый режим",
 "🌙 Tungi rejim":"🌙 Тёмный режим","☀️ Yorug' rejim":"☀️ Светлый режим","Yorug' rejim":"Светлый режим",
 "MIJOZ":"КЛИЕНТ","DO'KON":"МАГАЗИН",
 "tovar":"товар","sharh":"отзыв","mos":"подходит","faqat mos":"только подходящие",
@@ -2973,6 +2988,7 @@ function renderShopProfile(){
     <div class="prof-section">
       <h4>Sozlamalar</h4>
       <div class="prof-row"><span class="pk">Valyuta</span><span class="pv">${SHOP.currency||"so'm"}</span></div>
+      <div class="prof-row" onclick="openUsdRate()" style="cursor:pointer"><span class="pk">Dollar kursi</span><span class="pv">${usdRate()?'1 $ = '+usdRate().toLocaleString('ru-RU')+" so'm":'—'} ›</span></div>
       <div class="prof-row"><span class="pk">Kam qolgan ogohlantirish</span><span class="pv">${SHOP.lowStock} donadan kam</span></div>
       <div class="prof-row"><span class="pk">Til</span><span class="pv">${SHOP.lang==='ru'?'Русский':'O\'zbekcha'}</span></div>
       <button class="prof-btn" style="margin-top:12px;" onclick="editSettings()">⚙ Sozlamalarni o'zgartirish</button>
@@ -4129,9 +4145,12 @@ function openPartModal(pid){
     </div>
     <div class="pf-sec">Narx va soni</div>
     <div class="pf-card">
+      <input type="hidden" id="f_cur" value="${p&&p.cur==='usd'?'usd':'uzs'}">
+      <div class="pf-cur" id="pfCur"><button data-c="uzs" onclick="pfCur('uzs')">so'm</button><button data-c="usd" onclick="pfCur('usd')">$ dollar</button></div>
+      <div class="pf-rate" id="pfRate"><span>1 $ =</span><input id="f_rate" type="text" inputmode="decimal" value="${usdRate()||''}" placeholder="12 800" oninput="pfProfit()"><span>so'm</span><button onclick="usdCbu('f_rate')">MB kursi</button></div>
       <div class="field-row">
-        <div class="field"><label>Sotuv narxi</label><div class="pf-inb"><input id="f_price" type="number" inputmode="numeric" value="${p&&p.price?p.price:''}" placeholder="145000" oninput="pfProfit()"><em>so'm</em></div></div>
-        <div class="field"><label>Tan narx</label><div class="pf-inb"><input id="f_cost" type="number" inputmode="numeric" value="${p&&p.cost?p.cost:''}" placeholder="100000" oninput="pfProfit()"><em>so'm</em></div></div>
+        <div class="field"><label>Sotuv narxi</label><div class="pf-inb"><input id="f_price" type="text" inputmode="decimal" value="${p?(p.cur==='usd'?(p.pu||''):(p.price||'')):''}" placeholder="145000" oninput="pfProfit()"><em class="pf-u">so'm</em></div></div>
+        <div class="field"><label>Tan narx</label><div class="pf-inb"><input id="f_cost" type="text" inputmode="decimal" value="${p?(p.cur==='usd'?(p.cu||''):(p.cost||'')):''}" placeholder="100000" oninput="pfProfit()"><em class="pf-u">so'm</em></div></div>
       </div>
       <div class="field" style="margin:0"><label>Soni</label>
         <div class="pf-step"><button aria-label="Kamaytirish" onclick="pfQty(-1)">−</button><input id="f_qty" type="number" inputmode="numeric" value="${p?p.qty:''}" placeholder="0"><button aria-label="Ko'paytirish" onclick="pfQty(1)">+</button><span>dona</span></div>
@@ -4143,19 +4162,55 @@ function openPartModal(pid){
       <button class="btn-cancel" onclick="closeModal()">Bekor</button>
       <button class="btn-save" onclick="savePart('${p?p.id:''}')">Saqlash</button>
     </div>`;
-  openModal();pfProfit();
+  openModal();pfCur(val('f_cur'),1);
 }
 const PF_CAM='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 const PF_SCAN='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M8 8v8M12 8v8M16 8v8"/></svg>';
 function pfCat(b,c){document.getElementById('f_cat').value=c;document.querySelectorAll('.pf-cat').forEach(x=>x.classList.toggle('on',x===b));}
 function pfQty(d){const i=document.getElementById('f_qty');i.value=Math.max(0,(+i.value||0)+d);}
+/* ===== DOLLAR ===== */
+function pnum(v){return parseFloat(String(v==null?'':v).replace(/[\s\u00a0]/g,'').replace(',','.'))||0;}
+function usdRate(){return pnum(SHOP.usd);}
+function usdPrice(u,r){const n=u*r;return n>=10000?Math.round(n/1000)*1000:Math.round(n/100)*100;}
+function usdCost(u,r){return Math.round(u*r/100)*100;}
+function usdFmt(u){return '$'+(Math.round(u*100)/100).toLocaleString('en-US');}
+// kurs o'zgarsa: dollardagi hamma tovar so'm narxini qayta hisoblaymiz
+function usdApply(){const r=usdRate();if(!r)return 0;let n=0;DB.forEach(p=>{if(p.cur==='usd'){p.price=usdPrice(p.pu||0,r);p.cost=usdCost(p.cu||0,r);n++;}});return n;}
+// so'mda o'zgargan bo'lsa (kirim hujjati) — dollar qiymatini moslaymiz
+function usdSync(p){const r=usdRate();if(p&&p.cur==='usd'&&r){p.pu=Math.round(p.price/r*100)/100;p.cu=Math.round((p.cost||0)/r*100)/100;}}
+function usdCbu(inp){
+  toast(SHOP.lang==='ru'?'Загружаю курс ЦБ…':'Markaziy bank kursi olinmoqda…');
+  fetch('https://cbu.uz/uz/arkhiv-kursov-valyut/json/USD/').then(r=>r.json()).then(j=>{
+    const r=pnum(j&&j[0]&&j[0].Rate);if(!r)throw 0;
+    const el=document.getElementById(inp);if(el){el.value=r;el.dispatchEvent(new Event('input'));}
+    toast((SHOP.lang==='ru'?'Курс ЦБ: ':'MB kursi: ')+r.toLocaleString('ru-RU')+(SHOP.lang==='ru'?' сум':' so\'m'));
+  }).catch(()=>toast(SHOP.lang==='ru'?'Не удалось загрузить — впишите курс сами':'Kurs olinmadi — o\'zingiz yozing'));
+}
+function pfCur(c,init){
+  const old=val('f_cur');document.getElementById('f_cur').value=c;
+  document.querySelectorAll('#pfCur button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
+  document.getElementById('pfRate').style.display=c==='usd'?'':'none';
+  document.querySelectorAll('.pf-u').forEach(e=>e.textContent=c==='usd'?'$':'so\'m');
+  const fp=document.getElementById('f_price'),fc=document.getElementById('f_cost');
+  fp.placeholder=c==='usd'?'12':'145000';fc.placeholder=c==='usd'?'8':'100000';
+  fp.inputMode=fc.inputMode=c==='usd'?'decimal':'numeric';
+  if(!init&&old!==c){const r=pnum(val('f_rate'));
+    if(r)[fp,fc].forEach(el=>{const v=pnum(el.value);if(!v)return;el.value=c==='usd'?Math.round(v/r*100)/100:(el===fp?usdPrice(v,r):usdCost(v,r));});
+    if(c==='usd'&&!r)setTimeout(()=>document.getElementById('f_rate').focus(),50);}
+  pfProfit();
+}
 function pfProfit(){
   const el=document.getElementById('pfProfit');if(!el)return;
-  const pr=+val('f_price')||0,co=+val('f_cost')||0;
-  if(!pr||!co){el.innerHTML='<span>Ikkala narxni yozsangiz, foyda shu yerda chiqadi</span>';el.className='pf-profit';return;}
+  const usd=val('f_cur')==='usd',r=pnum(val('f_rate'));
+  let pr=pnum(val('f_price')),co=pnum(val('f_cost'));
+  let conv='';
+  if(usd){if(!r){el.className='pf-profit';el.innerHTML='<span>Dollar kursini yozing — narx so\'mga o\'zi aylanadi</span>';return;}
+    if(pr)conv='<span class="pf-conv">Mijoz ko\'radi: <b>'+usdPrice(pr,r).toLocaleString('ru-RU')+' so\'m</b></span>';
+    pr=pr?usdPrice(pr,r):0;co=co?usdCost(co,r):0;}
+  if(!pr||!co){el.innerHTML=conv+'<span>Ikkala narxni yozsangiz, foyda shu yerda chiqadi</span>';el.className='pf-profit'+(conv?' two':'');return;}
   const f=pr-co,pc=Math.round(f/co*100);
-  el.className='pf-profit '+(f>=0?'ok':'bad');
-  el.innerHTML='<span>Har donadan foyda</span><b>'+(f>=0?'+':'')+f.toLocaleString('ru-RU')+' so\'m · '+pc+'%</b>';
+  el.className='pf-profit two '+(f>=0?'ok':'bad');
+  el.innerHTML=conv+'<span>Har donadan foyda</span><b>'+(f>=0?'+':'')+f.toLocaleString('ru-RU')+' so\'m · '+pc+'%</b>';
 }
 let _pfDelT=0;
 function pfDelete(pid){const b=document.getElementById('pfDel');if(Date.now()-_pfDelT<3000){delPart(pid);return;}_pfDelT=Date.now();b.textContent='Aniqmi? Yana bir bosing';b.classList.add('arm');setTimeout(()=>{if(b.isConnected){b.textContent='Tovarni o\'chirish';b.classList.remove('arm');}},3000);}
@@ -4248,9 +4303,30 @@ function removePartImg(){
 }
 function savePart(pid){
   const name=val('f_name').trim();if(!name){toast('Nomni kiriting');return;}
-  const obj={name,art:val('f_art').trim()||'—',barcode:val('f_barcode').trim(),cat:val('f_cat'),cars:val('f_cars').split(',').map(s=>s.trim()).filter(Boolean),price:+val('f_price')||0,cost:+val('f_cost')||0,qty:+val('f_qty')||0,img:_tmpPartImg};
-  if(pid){Object.assign(DB.find(x=>x.id===pid),obj);}else{obj.id=id();DB.unshift(obj);}
+  const usd=val('f_cur')==='usd',rate=pnum(val('f_rate'));
+  if(usd&&!rate){toast('Dollar kursini yozing');document.getElementById('f_rate').focus();return;}
+  const ip=pnum(val('f_price')),ic=pnum(val('f_cost'));
+  const obj={name,art:val('f_art').trim()||'—',barcode:val('f_barcode').trim(),cat:val('f_cat'),cars:val('f_cars').split(',').map(s=>s.trim()).filter(Boolean),price:usd?usdPrice(ip,rate):Math.round(ip),cost:usd?usdCost(ic,rate):Math.round(ic),qty:+val('f_qty')||0,img:_tmpPartImg,cur:usd?'usd':'uzs'};
+  if(usd){obj.pu=ip;obj.cu=ic;}
+  let tgt;if(pid){tgt=DB.find(x=>x.id===pid);Object.assign(tgt,obj);}else{obj.id=id();DB.unshift(obj);tgt=obj;}
+  if(!usd){delete tgt.pu;delete tgt.cu;}
+  if(usd&&rate!==usdRate()){SHOP.usd=rate;save('zp_shop',SHOP);const n=usdApply()-1;if(n>0)setTimeout(()=>toast('Kurs yangilandi: yana '+n+' ta dollardagi tovar narxi qayta hisoblandi'),1400);}
   save('zp_parts',DB);closeModal();renderAll();toast('Saqlandi ✓');
+}
+function openUsdRate(){
+  const n=DB.filter(p=>p.cur==='usd').length;
+  document.getElementById('modalBox').innerHTML=`<h3>💵 Dollar kursi</h3>
+    <div style="font-size:13px;color:var(--smoke);margin:-4px 0 12px;">Dollarda yozilgan tovarlar narxi shu kurs bo'yicha so'mga aylanadi. Mijoz so'mda ko'radi.</div>
+    <div class="pf-rate" style="display:flex"><span>1 $ =</span><input id="u_rate" type="text" inputmode="decimal" value="${usdRate()||''}" placeholder="12 800"><span>so'm</span><button onclick="usdCbu('u_rate')">MB kursi</button></div>
+    <div style="font-size:13px;color:var(--smoke);margin-top:10px;">${n?'Dollardagi tovarlar: <b>'+n+' ta</b> — saqlasangiz hammasining narxi yangilanadi.':'Hozircha dollarda tovar yo\'q. Tovar qo\'shganda «$ dollar» ni tanlang.'}</div>
+    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Bekor</button><button class="btn-save" onclick="saveUsdRate()">Saqlash</button></div>`;
+  openModal();
+}
+function saveUsdRate(){
+  const r=pnum(val('u_rate'));if(!r||r<100){toast('Kursni to\'g\'ri yozing');return;}
+  SHOP.usd=r;save('zp_shop',SHOP);const n=usdApply();if(n)save('zp_parts',DB);
+  closeModal();renderAll();if(typeof renderShopProfile==='function')renderShopProfile();
+  toast(n?n+' ta tovar narxi yangilandi ✓':'Kurs saqlandi ✓');
 }
 function delPart(pid){DB=DB.filter(x=>x.id!==pid);save('zp_parts',DB);closeModal();renderAll();toast('O\'chirildi');}
 function restock(pid){
@@ -4282,8 +4358,8 @@ function openPartDetail(pid){
 
     <div class="prof-section" style="margin-bottom:12px;">
       <h4>Narx va foyda</h4>
-      <div class="prof-row"><span class="pk">Sotuv narxi</span><span class="pv">${p.price?money(p.price):'—'}</span></div>
-      <div class="prof-row"><span class="pk">Tan narx</span><span class="pv">${p.cost?money(p.cost):'—'}</span></div>
+      <div class="prof-row"><span class="pk">Sotuv narxi</span><span class="pv">${p.price?money(p.price):'—'}${p.cur==='usd'&&p.pu?' <small class="usd-tag">'+usdFmt(p.pu)+'</small>':''}</span></div>
+      <div class="prof-row"><span class="pk">Tan narx</span><span class="pv">${p.cost?money(p.cost):'—'}${p.cur==='usd'&&p.cu?' <small class="usd-tag">'+usdFmt(p.cu)+'</small>':''}</span></div>
       <div class="prof-row"><span class="pk">Foyda (dona)</span><span class="pv" style="color:var(--green)">${profit?money(profit)+' ('+margin+'%)':'—'}</span></div>
       <div class="prof-row"><span class="pk">Omborda</span><span class="pv"><span class="stock ${stockClass(p.qty)}">${stockText(p.qty)}</span></span></div>
       <div class="prof-row"><span class="pk">Ombor qiymati</span><span class="pv">${money(p.price*p.qty)}</span></div>
@@ -5282,7 +5358,7 @@ function openCustPart(pid){
     <div class="cp-img" ${p.img?'onclick="openLightbox(this.querySelector(\'img\').src,\''+p.name.replace(/'/g,'').replace(/"/g,'')+'\')" style="cursor:zoom-in;"':''}>
       ${p.img?'<img src="'+p.img+'">':'<div style="font-size:80px;">'+CAT_ICON[p.cat]+'</div>'}
     </div>
-    <div class="cp-price">${money(p.price)}</div>
+    <div class="cp-price">${money(p.price)}${p.cur==='usd'&&p.pu?' <small class="usd-tag">'+usdFmt(p.pu)+'</small>':''}</div>
     <h3 style="margin:6px 0;">${p.name}</h3>
     ${fits?'<div style="display:inline-block;font-size:12px;background:rgba(45,212,167,.15);color:var(--green);padding:4px 10px;border-radius:8px;font-weight:700;margin-bottom:8px;">✓ Mashinangizga mos</div>':''}
     <div class="rating-row" style="margin-bottom:10px;">${starsHtml(rt.avg)}${rt.count?'<span class="rnum">'+rt.avg.toFixed(1)+'</span><span class="rcount">('+rt.count+' baho)</span>':'<span class="rcount">Baho yo\'q</span>'}</div>
@@ -7024,7 +7100,7 @@ window.saveReceipt=function(){
     var p=DB.find(function(x){return x.name===l.name;});
     if(!p){p={id:id(),name:l.name,art:'',cat:'Boshqa',price:l.price||0,cost:l.cost,qty:0,cars:[],img:'',barcode:''};DB.unshift(p);}
     var oq=Math.max(0,p.qty||0);p.cost=Math.round(((oq*(p.cost||0))+(l.qty*l.cost))/(oq+l.qty)); // o'rtacha tan narx
-    p.qty=(p.qty||0)+l.qty;if(l.price)p.price=l.price;
+    p.qty=(p.qty||0)+l.qty;if(l.price)p.price=l.price;if(window.usdSync)usdSync(p);
     MOVES.unshift({id:id(),pid:p.id,name:p.name,type:'in',qty:l.qty,date:RC.date,time:nowT(),note:L('Kirim №','Поступление №')+RC.no});
     total+=l.qty*l.cost;items.push({pid:p.id,name:p.name,qty:l.qty,cost:l.cost});
   });
