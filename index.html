@@ -1764,6 +1764,8 @@ html:not([data-theme="light"]) .pf-cur button.on{background:rgba(255,255,255,.1)
 .pf-conv{flex-basis:100%;padding-bottom:8px;margin-bottom:2px;border-bottom:1px dashed var(--line);color:var(--chrome);}
 .pf-conv b{font-size:14px!important;color:var(--amber)!important;}
 .usd-tag{font-size:.62em;font-weight:700;color:var(--smoke);background:var(--fld);padding:2px 7px;border-radius:7px;vertical-align:middle;white-space:nowrap;}
+.usd-sub{display:block;font-size:11px;font-weight:600;color:var(--smoke);margin-top:1px;line-height:1.2;white-space:nowrap;-webkit-text-fill-color:currentColor;}
+.usd-tag,.usd-sub{-webkit-text-fill-color:var(--smoke)!important;}
 
 </style>
 </head>
@@ -4002,7 +4004,7 @@ function renderCatalog(){
           ${(SHOP.topParts||{})[p.id]>Date.now()?'<span class="pc-top">TOP</span>':''}</div>
         <div class="pc-n">${chEsc(p.name)}</div>
         <div class="pc-c">${chEsc((p.cars||[]).join(', ')||p.cat||'')}</div>
-        <div class="pc-p${p.price>0?'':' unset'}">${p.price>0?money(p.price):'Narxsiz'}</div>
+        <div class="pc-p${p.price>0?'':' unset'}">${p.price>0?pmoney(p)+psub(p):'Narxsiz'}</div>
       </div>`).join('')+'</div>';
     return;
   }
@@ -4014,7 +4016,7 @@ function renderCatalog(){
         <div class="part-meta">Artikul: <b>${p.art}</b> · ${p.cat}</div>
         <div class="part-cars">${p.cars.map(c=>'<span class="tag">'+c+'</span>').join('')}</div>
         <div class="part-bottom">
-          ${p.price>0?'<div class="price">'+money(p.price)+'</div>':'<div class="price unset">⚠ Narx qo\'yilmagan</div>'}
+          ${p.price>0?'<div class="price">'+pmoney(p)+psub(p)+'</div>':'<div class="price unset">⚠ Narx qo\'yilmagan</div>'}
           <span class="stock ${stockClass(p.qty)}">${stockText(p.qty)}</span>
         </div>
         <div style="display:flex;gap:8px;margin-top:10px;" onclick="event.stopPropagation();">
@@ -4178,6 +4180,11 @@ function usdFmt(u){return '$'+(Math.round(u*100)/100).toLocaleString('en-US');}
 function usdApply(){const r=usdRate();if(!r)return 0;let n=0;DB.forEach(p=>{if(p.cur==='usd'){p.price=usdPrice(p.pu||0,r);p.cost=usdCost(p.cu||0,r);n++;}});return n;}
 // so'mda o'zgargan bo'lsa (kirim hujjati) — dollar qiymatini moslaymiz
 function usdSync(p){const r=usdRate();if(p&&p.cur==='usd'&&r){p.pu=Math.round(p.price/r*100)/100;p.cu=Math.round((p.cost||0)/r*100)/100;}}
+// dollardagi tovar: asosiy narx $, ostida so'm
+function isUsd(p){return p&&p.cur==='usd'&&p.pu>0;}
+function pmoney(p){return isUsd(p)?usdFmt(p.pu):money(p.price);}
+function pboth(p){return isUsd(p)?usdFmt(p.pu)+' · '+money(p.price):money(p.price);}
+function psub(p){return isUsd(p)?'<small class="usd-sub">'+money(p.price)+'</small>':'';}
 function usdCbu(inp){
   toast(SHOP.lang==='ru'?'Загружаю курс ЦБ…':'Markaziy bank kursi olinmoqda…');
   fetch('https://cbu.uz/uz/arkhiv-kursov-valyut/json/USD/').then(r=>r.json()).then(j=>{
@@ -5331,7 +5338,7 @@ function renderCustCatalog(){
         ${p.qty<=0?'<span class="mkt-out">Tugadi</span>':''}
       </div>
       <div class="mkt-body">
-        <div class="mkt-price">${money(p.price)}</div>
+        <div class="mkt-price">${pmoney(p)}${psub(p)}</div>
         <div class="mkt-name">${p.name}</div>
         <div class="mkt-rating">${rt.count?'⭐ '+rt.avg.toFixed(1)+' <span class="mg-rc">('+rt.count+')</span>':'<span class="mg-rc">Baho yo\'q</span>'}</div>
         <div class="mkt-tags">${profit}</div>
@@ -5358,7 +5365,7 @@ function openCustPart(pid){
     <div class="cp-img" ${p.img?'onclick="openLightbox(this.querySelector(\'img\').src,\''+p.name.replace(/'/g,'').replace(/"/g,'')+'\')" style="cursor:zoom-in;"':''}>
       ${p.img?'<img src="'+p.img+'">':'<div style="font-size:80px;">'+CAT_ICON[p.cat]+'</div>'}
     </div>
-    <div class="cp-price">${money(p.price)}${p.cur==='usd'&&p.pu?' <small class="usd-tag">'+usdFmt(p.pu)+'</small>':''}</div>
+    <div class="cp-price">${pmoney(p)}${isUsd(p)?' <small class="usd-tag">'+money(p.price)+'</small>':''}</div>
     <h3 style="margin:6px 0;">${p.name}</h3>
     ${fits?'<div style="display:inline-block;font-size:12px;background:rgba(45,212,167,.15);color:var(--green);padding:4px 10px;border-radius:8px;font-weight:700;margin-bottom:8px;">✓ Mashinangizga mos</div>':''}
     <div class="rating-row" style="margin-bottom:10px;">${starsHtml(rt.avg)}${rt.count?'<span class="rnum">'+rt.avg.toFixed(1)+'</span><span class="rcount">('+rt.count+' baho)</span>':'<span class="rcount">Baho yo\'q</span>'}</div>
@@ -5401,7 +5408,7 @@ function renderCustCart(){
   updateCustBadge();
   if(!ids.length){el.innerHTML=emptyBox('🛒','Savat bo\'sh.<br>Katalogdan zapchast tanlang.');return;}
   let total=0;
-  let html=ids.map(pid=>{const p=findCartPart(pid);const q=custCart[pid];total+=p.price*q;return `<div class="cart-line"><div class="nm"><b>${p.name}</b><small>${money(p.price)}</small></div><div class="qty"><button onclick="custQty('${pid}',-1)">−</button><span>${q}</span><button onclick="custQty('${pid}',1)">+</button></div></div>`;}).join('');
+  let html=ids.map(pid=>{const p=findCartPart(pid);const q=custCart[pid];total+=p.price*q;return `<div class="cart-line"><div class="nm"><b>${p.name}</b><small>${pboth(p)}</small></div><div class="qty"><button onclick="custQty('${pid}',-1)">−</button><span>${q}</span><button onclick="custQty('${pid}',1)">+</button></div></div>`;}).join('');
   html+=`<div class="cart-total"><div class="row big"><span>Jami</span><span>${money(total)}</span></div><button class="big-btn" onclick="openOrderModal()">${t('place_order')}</button></div>`;
   el.innerHTML=html;
 }
