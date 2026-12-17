@@ -138,6 +138,101 @@ async function topReq(env, b) {
   return { ok: !!res.ok };
 }
 
+// ===== Mijoz so'rovi ("Topolmadim"): hamma do'konlarga Telegram xabar =====
+async function wantNew(env, b) {
+  if (!okId(b.wid)) return { ok: false, e: 'bad id' };
+  const u = await whoIs(b.token);
+  if (!u) return { ok: false, e: 'auth' };
+  if (!(await dayLimit(env, 'want:' + u.localId, 10))) return { ok: false, e: 'limit' };
+  if (await env.SUBS.get('wn:' + b.wid)) return { ok: true, dup: true };
+  const r = await fetch(`${FS}/wants/${b.wid}`, { headers: { Authorization: 'Bearer ' + b.token } });
+  if (!r.ok) return { ok: false, e: 'no want' };
+  const d = await r.json(), w = {};
+  for (const k in (d.fields || {})) w[k] = fv(d.fields[k]);
+  if (w.uid !== u.localId || w.status !== 'open') return { ok: false, e: 'bad want' };
+  await env.SUBS.put('wn:' + b.wid, '1', { expirationTtl: 60 * 60 * 24 * 7 });
+  const t = `📣 <b>Mijoz zapchast qidiryapti</b>\n\n🔧 ${esc(String(w.text || '').slice(0, 300))}` +
+    (w.car ? `\n🚗 ${esc(String(w.car).slice(0, 60))}` : '') + (w.city ? `\n📍 ${esc(String(w.city).slice(0, 40))}` : '') +
+    (w.img ? '\n📷 Rasm bor' : '') + `\n\nSizda bo'lsa — ilovada narx yozing: Zakazlar → Mijozlar so'rovi`;
+  const keys = [];
+  let cur;
+  do { const l = await env.SUBS.list({ prefix: 'shop:', cursor: cur }); keys.push(...l.keys.map(k => k.name)); cur = l.list_complete ? null : l.cursor; } while (cur && keys.length < 2000);
+  // bepul tarifda bitta so'rovda ~45 ta tashqi chaqiruv — qolganlari navbat bilan cron orqali
+  const own = 'shop:' + u.localId, list = keys.filter(k => k !== own);
+  let sent = 0;
+  for (const k of list.slice(0, 35)) { const chat = await env.SUBS.get(k); if (chat) { await tg(env, 'sendMessage', { chat_id: chat, text: t, parse_mode: 'HTML' }); sent++; } }
+  if (list.length > 35) await env.SUBS.put('wq:' + b.wid, JSON.stringify({ t, rest: list.slice(35) }), { expirationTtl: 60 * 60 * 24 });
+  return { ok: true, sent };
+}
+
+// ===== Kunlik hisobot: ilova bugungi natijani yuboradi, kechqurun bot xabar qiladi =====
+const tzDay = (ms) => new Date((ms || Date.now()) + 5 * 3600e3).toISOString().slice(0, 10); // Toshkent
+async function daySum(env, b) {
+  const u = await whoIs(b.token);
+  if (!u || !u.email) return { ok: false, e: 'auth' };
+  const o = { d: tzDay(), n: Math.max(0, Number(b.n) || 0), sum: Number(b.sum) || 0, profit: Number(b.profit) || 0, debt: Number(b.debt) || 0, orders: Number(b.orders) || 0,
+    low: Array.isArray(b.low) ? b.low.slice(0, 6).map(x => String(x).slice(0, 40)) : [], off: !!b.off, ru: b.lang === 'ru', name: String(b.name || '').slice(0, 60) };
+  await env.SUBS.put('ds:' + u.localId, JSON.stringify(o), { expirationTtl: 60 * 60 * 48 });
+  return { ok: true };
+}
+function dayText(o) {
+  const R = o.ru, d = o.d.slice(8, 10) + '.' + o.d.slice(5, 7);
+  let t = (R ? `📊 <b>Итог дня — ${d}</b>` : `📊 <b>Bugungi hisobot — ${d}</b>`) + (o.name ? `\n🏪 ${esc(o.name)}` : '') + '\n\n';
+  t += R ? `🧾 Продаж: <b>${o.n}</b>\n💰 Выручка: <b>${sum(o.sum)} сум</b>\n📈 Прибыль: <b>${sum(o.profit)} сум</b>`
+         : `🧾 Sotuvlar: <b>${o.n} ta</b>\n💰 Tushum: <b>${sum(o.sum)} so'm</b>\n📈 Foyda: <b>${sum(o.profit)} so'm</b>`;
+  if (o.orders) t += R ? `\n📦 Новых заказов: ${o.orders}` : `\n📦 Yangi buyurtma: ${o.orders} ta`;
+  if (o.debt) t += R ? `\n📒 Долги клиентов: ${sum(o.debt)} сум` : `\n📒 Mijozlar qarzi: ${sum(o.debt)} so'm`;
+  if (o.low.length) t += (R ? '\n\n⚠️ Заканчивается: ' : '\n\n⚠️ Tugayapti: ') + o.low.map(esc).join(', ');
+  return t;
+}
+async function cron(env) {
+  let budget = 40;
+  // 1) kutib qolgan "Topolmadim" xabarlari
+  const wq = await env.SUBS.list({ prefix: 'wq:' });
+  for (const k of wq.keys) {
+    if (budget <= 0) return;
+    const q = JSON.parse(await env.SUBS.get(k.name) || 'null'); if (!q) continue;
+    while (q.rest.length && budget > 0) { const c = await env.SUBS.get(q.rest.shift()); if (c) { await tg(env, 'sendMessage', { chat_id: c, text: q.t, parse_mode: 'HTML' }); budget--; } }
+    if (q.rest.length) await env.SUBS.put(k.name, JSON.stringify(q), { expirationTtl: 60 * 60 * 24 }); else await env.SUBS.delete(k.name);
+  }
+  // 2) kunlik hisobot (21:00 dan keyin, kuniga bir marta)
+  const h = new Date(Date.now() + 5 * 3600e3).getUTCHours();
+  if (h < 21) return;
+  const day = tzDay();
+  let cur;
+  do {
+    const l = await env.SUBS.list({ prefix: 'ds:', cursor: cur });
+    for (const k of l.keys) {
+      if (budget <= 0) return;
+      const uid = k.name.slice(3), mark = 'dsent:' + day + ':' + uid;
+      if (await env.SUBS.get(mark)) continue;
+      const o = JSON.parse(await env.SUBS.get(k.name) || 'null');
+      await env.SUBS.put(mark, '1', { expirationTtl: 60 * 60 * 30 });
+      if (!o || o.off || o.d !== day) continue;
+      const chat = await env.SUBS.get('shop:' + uid); if (!chat) continue;
+      await tg(env, 'sendMessage', { chat_id: chat, text: dayText(o), parse_mode: 'HTML' }); budget--;
+    }
+    cur = l.list_complete ? null : l.cursor;
+  } while (cur);
+}
+
+// ===== Rasm bo'yicha qidiruv: rasmdagi detal nomini aniqlash =====
+async function vision(env, b) {
+  if (!env.AI) return { ok: false, e: 'AI' };
+  const u = await whoIs(b.token);
+  if (!u) return { ok: false, e: 'auth' };
+  if (typeof b.img !== 'string' || b.img.length < 500 || b.img.length > 1500000) return { ok: false, e: 'img' };
+  if (!(await dayLimit(env, 'vis:' + u.localId, 40))) return { ok: false, e: 'limit' };
+  const bin = atob(b.img.replace(/^data:[^,]+,/, '')), img = new Array(bin.length);
+  for (let i = 0; i < bin.length; i++) img[i] = bin.charCodeAt(i);
+  const prompt = 'This is a photo of a car spare part. What part is it? Answer with only the part name in English, 1-4 words (for example: brake pads, oil filter, spark plug, shock absorber, timing belt, headlight, radiator, alternator).';
+  let txt = '';
+  for (const m of ['@cf/llava-hf/llava-1.5-7b-hf', '@cf/unum/uform-gen2-qwen-500m']) {
+    try { const r = await env.AI.run(m, { image: img, prompt, max_tokens: 30 }); txt = ((r && (r.description || r.response)) || '').trim(); if (txt) break; } catch (e) { txt = ''; }
+  }
+  return { ok: !!txt, text: txt.slice(0, 120) };
+}
+
 async function onUpdate(env, u) {
   const m = u.message; if (!m || !m.text) return;
   const chat = m.chat.id, txt = m.text.trim();
@@ -194,10 +289,16 @@ export default {
       let b = {}; try { b = await req.json(); } catch (e) {}
       try { return J(url.pathname === '/topreq' ? await topReq(env, b) : await adminLink(env, b)); } catch (e) { return J({ ok: false, e: String(e && e.message || e).slice(0, 200) }); }
     }
+    if (['/want', '/daysum', '/vision'].includes(url.pathname) && req.method === 'POST') {
+      let b = {}; try { b = await req.json(); } catch (e) {}
+      const f = { '/want': wantNew, '/daysum': daySum, '/vision': vision }[url.pathname];
+      try { return J(await f(env, b)); } catch (e) { return J({ ok: false, e: String(e && e.message || e).slice(0, 200) }); }
+    }
     if (url.pathname === '/status') {
       const s = url.searchParams.get('shop');
       return J({ linked: okId(s) && !!(await env.SUBS.get('shop:' + s)) });
     }
     return ok('ZAPCHAST BOZOR bot serveri ishlayapti ✓');
-  }
+  },
+  async scheduled(ev, env, ctx) { if (env.TOKEN && env.SUBS) ctx.waitUntil(cron(env)); }
 };

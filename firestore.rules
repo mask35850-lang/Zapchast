@@ -19,6 +19,17 @@ service cloud.firestore {
         allow get: if rid.matches('orders~.*');
       }
     }
+    match /wants/{wid} {
+      allow read: if signed();
+      allow create: if signed() && request.resource.data.uid == request.auth.uid && request.resource.data.status == 'open' && request.resource.data.text is string && request.resource.data.text.size() <= 300 && (!('img' in request.resource.data) || request.resource.data.img.size() < 300000);
+      allow update: if signed() && (resource.data.uid == request.auth.uid || isAdmin()) && request.resource.data.uid == resource.data.uid;
+      allow delete: if signed() && (resource.data.uid == request.auth.uid || isAdmin());
+      match /offers/{sid} {
+        allow read: if signed();
+        allow create, update: if owner(sid) && request.resource.data.price is number && request.resource.data.note is string && request.resource.data.note.size() <= 300;
+        allow delete: if owner(sid) || isAdmin();
+      }
+    }
     match /threads/{tid} {
       allow get: if resource == null || party(resource.data);
       allow list: if party(resource.data);
