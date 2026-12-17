@@ -8266,7 +8266,10 @@ cprof:{name:['Profil','Профиль'],pre:function(){try{closeModal();cgo('pro
 
 /* ---------- qo'shimcha bo'limlar ---------- */
 function act(){return document.querySelector('#modalBg.on #modalBox')||document.querySelector('#shopWrap .screen.on, #custWrap .screen.on')||document;}
-function oc(k){return function(){var a=document.querySelectorAll('#modalBg.on #modalBox [onclick*="'+k+'"], .screen.on [onclick*="'+k+'"]');for(var i=0;i<a.length;i++)if(vis(a[i]))return a[i];return null;};}
+function oc(k){return function(){ // avval ochiq oyna ichidan qidiramiz — orqadagi sahifadagi xuddi shunday tugma emas
+  var sels=['#modalBg.on #modalBox [onclick*="'+k+'"]','.screen.on [onclick*="'+k+'"]'];
+  for(var z=0;z<sels.length;z++){var a=document.querySelectorAll(sels[z]);for(var i=0;i<a.length;i++)if(vis(a[i]))return a[i];}
+  return null;};}
 function par(f){return function(){var e=q(f);return e?e.parentNode:null;};}
 function sec(em){return function(){var a=act().querySelectorAll('h4');for(var i=0;i<a.length;i++)if(a[i].textContent.indexOf(em)>=0){var p=a[i].parentNode;return (p&&p.id!=='reportBody'&&p.id!=='modalBox')?p:a[i];}return null;};}
 function inAct(sel){return function(){return act().querySelector(sel);};}
