@@ -3217,7 +3217,7 @@ function chart7days(){
   return `<div class="chart-box">
     <h4>📈 Oxirgi 7 kun savdosi</h4>
     ${anySales?`<div class="bars">${days.map(d=>`<div class="bar-col">
-      <div class="bv">${d.sum>0?(d.sum>=1000?Math.round(d.sum/1000)+'k':d.sum):''}</div>
+      <div class="bv">${d.sum>0?shortSum(d.sum):''}</div>
       <div class="bar" style="height:${d.sum/max*100}%"></div>
       <div class="bl">${d.lbl}</div></div>`).join('')}</div>`:'<div style="text-align:center;color:#8b909e;font-size:13px;padding:20px;">Hali sotuv yo\'q</div>'}
   </div>`;
@@ -4492,8 +4492,8 @@ function openPartDetail(pid){
       <h4>Sotuv tarixi</h4>
       <div class="prof-mini-stats">
         <div class="pms"><div class="n">${soldQty}</div><div class="l">Sotilgan</div></div>
-        <div class="pms"><div class="n">${soldSum>=1000000?(soldSum/1000000).toFixed(1)+'M':Math.round(soldSum/1000)+'k'}</div><div class="l">Tushum</div></div>
-        <div class="pms"><div class="n">${soldQty*profit>=1000?Math.round(soldQty*profit/1000)+'k':soldQty*profit}</div><div class="l">Foyda</div></div>
+        <div class="pms"><div class="n">${shortSum(soldSum)}</div><div class="l">Tushum</div></div>
+        <div class="pms"><div class="n">${shortSum(soldQty*profit)}</div><div class="l">Foyda</div></div>
       </div>
     </div>
 
@@ -4784,6 +4784,8 @@ function renderSaleCart(){
 let saleDiscount=0,salePayMethod='naqd',saleStaffId='',saleGiven=0;
 function saleQty(pid,d){const p=DB.find(x=>x.id===pid);saleCart[pid]+=d;if(saleCart[pid]>p.qty){saleCart[pid]=p.qty;toast('Omborda faqat '+p.qty+' bor');}if(saleCart[pid]<=0)delete saleCart[pid];renderSaleCart();}
 let saleOpt=false;function sp(p){return saleOpt&&p.opt>0?p.opt:p.price;}
+// qisqa summa: 3,8 mln / 750 ming
+function shortSum(v){const ru=SHOP.lang==='ru';v=Math.round(v||0);if(Math.abs(v)>=1e6){const m=v/1e6;return (Math.abs(m)>=10?Math.round(m*10)/10:Math.round(m*100)/100).toString().replace('.',',')+(ru?' млн':' mln');}if(Math.abs(v)>=1000)return Math.round(v/1000)+(ru?' тыс':' ming');return String(v);}
 function saleSubtotal(){return Object.keys(saleCart).reduce((a,pid)=>{const p=DB.find(x=>x.id===pid);return a+(p?sp(p)*saleCart[pid]:0);},0);}
 function openCheckout(){
   salePayMethod='naqd';saleGiven=0;
@@ -5199,7 +5201,7 @@ function reportChart(inPeriod){
   const max=Math.max(...days.map(d=>d.sum),1);
   const any=days.some(d=>d.sum>0);
   return `<div class="chart-box"><h4>📈 Savdo dinamikasi (${n} kun)</h4>
-    ${any?`<div class="bars">${days.map(d=>`<div class="bar-col"><div class="bv">${d.sum>0?(d.sum>=1000?Math.round(d.sum/1000)+'k':d.sum):''}</div><div class="bar" style="height:${d.sum/max*100}%"></div><div class="bl">${d.lbl}</div></div>`).join('')}</div>`:'<div style="text-align:center;color:var(--smoke);padding:20px;">Ma\'lumot yo\'q</div>'}
+    ${any?`<div class="bars">${days.map(d=>`<div class="bar-col"><div class="bv">${d.sum>0?shortSum(d.sum):''}</div><div class="bar" style="height:${d.sum/max*100}%"></div><div class="bl">${d.lbl}</div></div>`).join('')}</div>`:'<div style="text-align:center;color:var(--smoke);padding:20px;">Ma\'lumot yo\'q</div>'}
   </div>`;
 }
 function topSellHtml(sales){
