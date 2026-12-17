@@ -1839,7 +1839,7 @@ html:not([data-theme="light"]) .fd-card,html:not([data-theme="light"]) .pcard{bo
 html:not([data-theme="light"]) .login-screen{--oil:#f1f5fa;--steel:#ffffff;--panel:#ffffff;--line:#dfe6ef;--amber:#0a66e5;--amber-dim:#0849a8;--chrome:#10202f;--smoke:#52606f;--red:#c0262d;--green:#0b7a53;--blue:#0a66e5;--glow:rgba(10,102,229,.24);--ink:#fff;--soft:#c9d3e0;--glass:#ffffff;--glass-brd:#dfe6ef;--fld:#eef2f8;--card:#fff;color:#10202f;}
 html:not([data-theme="light"]) .login-screen .role-card{background:#fff!important;box-shadow:0 8px 24px rgba(16,32,47,.08);}
 html:not([data-theme="light"]) .login-screen :is(input,select){background:#eef2f8!important;color:#10202f!important;}
-html:has(#loginScreen:not(.hide)),html:has(#loginScreen:not(.hide)) body{background:#f5f8fd!important;}
+html:not(.has-sess):has(#loginScreen:not(.hide)),html:not(.has-sess):has(#loginScreen:not(.hide)) body{background:#f5f8fd!important;}
 .cur-t{flex:none;border:none;border-radius:10px;margin:4px;padding:0 12px;background:rgba(10,102,229,.12);color:var(--amber);font:inherit;font-size:13px;font-weight:800;white-space:nowrap;}
 .wa-conv{font-size:12px;color:var(--amber);font-weight:700;margin-top:6px;}.wa-conv:empty{display:none;}
 .wo-p small{display:block;font-size:10px;font-weight:600;color:var(--smoke);text-align:right;}
@@ -1889,7 +1889,7 @@ html:has(#loginScreen:not(.hide)),html:has(#loginScreen:not(.hide)) body{backgro
 html:not([data-theme="light"]){background:#0a121e!important;}
 html:not([data-theme="light"]).sp-on.sp-on{background:#0a1c4d!important;}
 html:not([data-theme="light"]).sp-on.sp-b{background:#000!important;}
-html:not([data-theme="light"]):has(#loginScreen:not(.hide)){background:#f5f8fd!important;}
+html:not([data-theme="light"]):not(.has-sess):has(#loginScreen:not(.hide)){background:#f5f8fd!important;}
 /* hisobga kirilgan bo'lsa, yangilanganda kirish ekrani lip etib ko'rinmasin */
 html.has-sess #loginScreen{visibility:hidden!important;}
 html.has-sess:not([data-theme="light"]),html.has-sess:not([data-theme="light"]) body{background:#0a121e!important;}
