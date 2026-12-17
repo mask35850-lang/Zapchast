@@ -1830,10 +1830,16 @@ html:not([data-theme="light"]) .cmp{background:rgba(255,255,255,.05);}
 /* ===== tungi rejim: oq kartalar qorong'i bo'ladi (aks holda oq ustida oq yozuv) ===== */
 :root{--card:#fff;}
 html:not([data-theme="light"]){--card:#172235;--fld:#1f2c43;}
-html:not([data-theme="light"]) :is(.fd-card,.fd-cat span,.fd-t,.fd-t.car.add,.pcard,.sm-card,.hb-t,.hb-line,.rc,.ks-card,.cloud-banner,.v-hint,.rt-b,.akt,.tp-img,.gr-b.top,.cp-top .cp-ic,.rcl-top input,.rcl-g input,.hb-bar button,.aq-s.w,.aq-k.p){background:var(--card)!important;color:var(--chrome);}
+html:not([data-theme="light"]) :is(.fd-card,.fd-cat span,.fd-t,.fd-t.car.add,.pcard,.sm-card,.hb-t,.hb-line,.ks-card,.cloud-banner,.v-hint,.rt-b,.akt,.tp-img,.gr-b.top,.cp-top .cp-ic,.rcl-top input,.rcl-g input,.hb-bar button,.aq-s.w,.aq-k.p){background:var(--card)!important;color:var(--chrome);}
 html:not([data-theme="light"]) .akt tfoot td{background:#1f2c43!important;}
 html:not([data-theme="light"]) :is(.fd-img,.fd-ph,.pc-img,.cp-img){background-color:#1f2c43!important;}
 html:not([data-theme="light"]) .fd-card,html:not([data-theme="light"]) .pcard{box-shadow:0 4px 18px rgba(0,0,0,.35)!important;}
+
+/* kirish ekrani doim yorug' — tungi rejimda ham yozuvlar qorong'i, pastki chiziq ham yorug' */
+html:not([data-theme="light"]) .login-screen{--oil:#f1f5fa;--steel:#ffffff;--panel:#ffffff;--line:#dfe6ef;--amber:#0a66e5;--amber-dim:#0849a8;--chrome:#10202f;--smoke:#52606f;--red:#c0262d;--green:#0b7a53;--blue:#0a66e5;--glow:rgba(10,102,229,.24);--ink:#fff;--soft:#c9d3e0;--glass:#ffffff;--glass-brd:#dfe6ef;--fld:#eef2f8;--card:#fff;color:#10202f;}
+html:not([data-theme="light"]) .login-screen .role-card{background:#fff!important;box-shadow:0 8px 24px rgba(16,32,47,.08);}
+html:not([data-theme="light"]) .login-screen :is(input,select){background:#eef2f8!important;color:#10202f!important;}
+html:has(#loginScreen:not(.hide)),html:has(#loginScreen:not(.hide)) body{background:#f5f8fd!important;}
 
 </style>
 </head>
