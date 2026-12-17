@@ -6,7 +6,7 @@
 <title>Carmart</title>
 <!-- iPhone/Android ilova kabi ochilishi uchun -->
 <!--sp-start-->
-<script>window.__spT=Date.now();try{(function(h){if(sessionStorage.getItem('zp_sp')){h.classList.add('sp-skip');return;}h.classList.add('sp-on','sp-b');var r=window.requestAnimationFrame||function(f){setTimeout(f,30)};r(function(){r(function(){h.classList.remove('sp-b');});});})(document.documentElement);}catch(e){}try{var _t=JSON.parse(localStorage.getItem('zp_theme')||'"light"');if(_t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
+<script>try{if(localStorage.getItem('zp_session')&&localStorage.getItem('zp_session')!=='null'){document.documentElement.classList.add('has-sess');var __hs=function(){document.documentElement.classList.remove('has-sess')};setTimeout(__hs,2500);}}catch(e){}window.__spT=Date.now();try{(function(h){if(sessionStorage.getItem('zp_sp')){h.classList.add('sp-skip');return;}h.classList.add('sp-on','sp-b');var r=window.requestAnimationFrame||function(f){setTimeout(f,30)};r(function(){r(function(){h.classList.remove('sp-b');});});})(document.documentElement);}catch(e){}try{var _t=JSON.parse(localStorage.getItem('zp_theme')||'"light"');if(_t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
 <style id="sp-css">html{background:#f5f8fd}html.sp-on.sp-on,html.sp-on.sp-on body{background:#0a1c4d!important;transition:background-color .6s ease!important}html.sp-on.sp-b,html.sp-on.sp-b body{background:#000!important}#splash:before{content:'';position:absolute;inset:0;z-index:9;background:#000;pointer-events:none;transition:opacity .6s ease}html:not(.sp-b) #splash:before{opacity:0}html.sp-skip #splash{display:none!important}html.sp-on:not(.sp-fade) body>*:not(#splash){visibility:hidden!important}html.sp-fade,html.sp-fade body{transition:background-color .5s ease!important}
 #splash{position:fixed;inset:-100px 0;z-index:2147483000;overflow:hidden;background:linear-gradient(165deg,#12307a 0%,#0a1c4d 45%,#050d26 100%);color:#fff;font-family:-apple-system,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;transition:opacity .5s ease,transform .5s ease;}
 #splash.out{opacity:0;transform:scale(1.04);pointer-events:none;}
@@ -1885,6 +1885,15 @@ html:has(#loginScreen:not(.hide)),html:has(#loginScreen:not(.hide)) body{backgro
 #ptr.rdy i{border-color:var(--amber);border-right-color:transparent;}
 #ptr.spin i{animation:ptrSpin .7s linear infinite;border-color:var(--amber);border-right-color:transparent;}
 @keyframes ptrSpin{to{transform:rotate(360deg)}}
+/* tungi rejim: sahifa ostidagi fon (pastga tortganda ko'rinadigan joy) body bilan bir xil */
+html:not([data-theme="light"]){background:#0a121e!important;}
+html:not([data-theme="light"]).sp-on.sp-on{background:#0a1c4d!important;}
+html:not([data-theme="light"]).sp-on.sp-b{background:#000!important;}
+html:not([data-theme="light"]):has(#loginScreen:not(.hide)){background:#f5f8fd!important;}
+/* hisobga kirilgan bo'lsa, yangilanganda kirish ekrani lip etib ko'rinmasin */
+html.has-sess #loginScreen{visibility:hidden!important;}
+html.has-sess:not([data-theme="light"]),html.has-sess:not([data-theme="light"]) body{background:#0a121e!important;}
+html.has-sess[data-theme="light"],html.has-sess[data-theme="light"] body{background:#f0f4f9!important;}
 
 </style>
 </head>
@@ -2998,6 +3007,7 @@ function enterApp(){
   setTimeout(chatInit,600);
   document.getElementById('loginScreen').classList.add('hide');
   document.getElementById('app').style.display='block';
+  document.documentElement.classList.remove('has-sess');
   const isShop=session.role==='shop';
   if(!isShop){
     FAVS=load('zp_favs_'+session.phone,[]);
@@ -8323,6 +8333,9 @@ window.NK=NK;window.OB=OB;
     if(dy<0||Math.abs(t.clientX-x0)>Math.abs(dy)||(window.scrollY||0)>0){on=false;dy=0;el.style.cssText='';return;}
     var d=Math.min(110,dy*0.5);el.style.transition='none';el.style.opacity=Math.min(1,d/40);el.style.transform='translate(-50%,'+(d-50)+'px) rotate('+(d*4)+'deg)';el.classList.toggle('rdy',dy*0.5>=TH*0.6);},{passive:true});
   function done(){el.classList.remove('spin','rdy');el.style.cssText='';busy=false;}
+  // iPhone sahifani o'zi aylantira boshlasa touchend emas, touchcancel keladi — belgi osilib qolmasin
+  document.addEventListener('touchcancel',function(){on=false;dy=0;if(!busy){el.classList.remove('rdy');el.style.cssText='';}},{passive:true});
+  window.addEventListener('scroll',function(){if(!busy&&(window.scrollY||0)>0&&el.style.cssText){on=false;el.classList.remove('rdy');el.style.cssText='';}},{passive:true});
   document.addEventListener('touchend',function(){if(!on)return;on=false;
     if(dy*0.5<TH*0.6){el.style.cssText='';el.classList.remove('rdy');return;}
     busy=true;el.style.transition='transform .2s';el.style.opacity=1;el.style.transform='translate(-50%,24px)';el.classList.add('spin');
