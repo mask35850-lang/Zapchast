@@ -8413,8 +8413,11 @@ function show(){
   if(!S)return;var st=S.list[S.i],el=st[0]===null?null:q(st[0]);
   ov.classList.remove('show');
   if(el){
-    var r=el.getBoundingClientRect(),vh=window.innerHeight;
-    if(r.top<70||r.bottom>vh-150){try{el.scrollIntoView({block:'center',behavior:'auto'});}catch(e){el.scrollIntoView();}}
+    var r=el.getBoundingClientRect(),vh=window.innerHeight,m=el.closest('.modal');
+    if(m){ // oyna ichida — faqat oynaning o'zini aylantiramiz (iPhone'da scrollIntoView butun sahifani siljitib yuboradi)
+      var mr=m.getBoundingClientRect();
+      if(r.top<mr.top+10||r.bottom>Math.min(mr.bottom,vh)-140)m.scrollTop+=Math.round(r.top-mr.top-Math.max(20,(Math.min(mr.bottom,vh)-mr.top-r.height)/3));
+    }else if(r.top<70||r.bottom>vh-150){try{el.scrollIntoView({block:'center',behavior:'auto'});}catch(e){el.scrollIntoView();}}
   }
   setTimeout(function(){place(el,st);},el?180:20);
 }
@@ -8436,6 +8439,7 @@ function place(el,st){
   S.el=el;var t0=Date.now(),me=S.i;(function trk(){if(!S||S.i!==me||S.el!==el)return;geo(el);if(Date.now()-t0<1600)requestAnimationFrame(trk);})();
 }
 function geo(el){
+  if(el&&!el.isConnected&&S){var st=S.list[S.i],n=st&&st[0]!==null?q(st[0]):null;if(n){el=n;S.el=n;}}
   var hole=ov.querySelector('.tr-hole'),card=ov.querySelector('.tr-card'),vw=window.innerWidth,vh=window.innerHeight;
   var ch=card.offsetHeight,cw=card.offsetWidth;
   if(!el){
@@ -8454,6 +8458,8 @@ function geo(el){
   }
 }
 document.addEventListener('scroll',function(){if(S&&S.el&&ov&&ov.classList.contains('show'))geo(S.el);},true);
+setInterval(function(){if(S&&S.el&&ov&&ov.classList.contains('show'))geo(S.el);},250);
+if(window.visualViewport){visualViewport.addEventListener('resize',function(){if(S&&S.el)geo(S.el);});visualViewport.addEventListener('scroll',function(){if(S&&S.el)geo(S.el);});}
 window.addEventListener('resize',function(){if(S)show();});
 
 /* ---------- avtomatik: har bir bo'limga birinchi marta kirilganda; va doimiy "?" yordamchi tugma ---------- */
