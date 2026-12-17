@@ -6491,7 +6491,20 @@ function tgNotify(sid,oid){var u=botUrl();
   if(!u){if(C._setLoaded||!C.ok)return;C._setLoaded=1;F.getDoc(F.doc(C.db,'settings','main')).then(function(d){if(d.exists())C.settings=Object.assign(C.settings,d.data());if(botUrl())tgNotify(sid,oid);}).catch(function(){});return;}
   try{fetch(u+'/notify',{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({shopId:sid,orderId:oid})}).catch(function(){});}catch(e){}}
 C.tgLinked=null;
-function tgCheck(){var u=botUrl();if(!u||!C.uid)return;fetch(u+'/status?shop='+encodeURIComponent(C.uid)).then(function(r){return r.json();}).then(function(j){var v=!!j.linked;if(v!==C.tgLinked){C.tgLinked=v;try{injectProfile();}catch(e){}}}).catch(function(){});}
+// oxirgi holat telefonda saqlanadi — ilova ochilganda darhol ko'rinadi
+function tgKey(){return 'zp_tg_'+(C.uid||'');}
+function tgSet(v){if(v===C.tgLinked)return;C.tgLinked=v;try{localStorage.setItem(tgKey(),v?'1':'0');}catch(e){}try{injectProfile();}catch(e){}
+  var mb=document.getElementById('modalBox');if(v&&mb&&mb.querySelector('.tg-btn')){toast('Telegram ulandi ✓');try{window.openTg();}catch(e){}}}
+function tgCheck(){var u=botUrl();if(!u||!C.uid)return;
+  if(C.tgLinked===null&&localStorage.getItem(tgKey())==='1'){C.tgLinked=true;try{injectProfile();}catch(e){}}
+  fetch(u+'/status?shop='+encodeURIComponent(C.uid)+'&t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){tgSet(!!j.linked);}).catch(function(){});}
+window.tgCheck=tgCheck;
+// Telegram'dan qaytganda darhol tekshiramiz; ulash bosilgach 1 daqiqa har 3 soniyada
+var tgPoll=0;
+window.tgWait=function(){clearInterval(tgPoll);var n=0;tgPoll=setInterval(function(){n++;if(C.tgLinked||n>20){clearInterval(tgPoll);return;}tgCheck();},3000);};
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&C.uid&&!C.tgLinked)tgCheck();});
+window.addEventListener('focus',function(){if(C.uid&&!C.tgLinked)tgCheck();});
+setTimeout(function w(){if(C.uid&&botUrl())tgCheck();else if((w.n=(w.n||0)+1)<20)setTimeout(w,1500);},1500);
 window.openTg=function(){
   if(!C.uid){toast('Avval hisobga kiring');return;}
   var link='https://t.me/'+TG_BOT+'?start='+C.uid;
@@ -6500,7 +6513,7 @@ window.openTg=function(){
    '<p>Yangi zakaz kelishi bilan Telegram\'ingizga darhol xabar keladi: haridor ismi, telefoni, tovarlar va summa.</p></div>'+
    (C.tgLinked?'<div class="tg-ok">✓ Telegram ulangan</div>':'')+
    '<ol class="tg-steps"><li>Pastdagi tugmani bosing — Telegram ochiladi</li><li><b>Start</b> (Запустить) tugmasini bosing</li><li>«Do\'koningiz ulandi» xabari keladi — tayyor</li></ol>'+
-   '<a class="big-btn tg-btn" href="'+link+'" target="_blank" rel="noopener">'+(C.tgLinked?'Qayta ulash':'Telegram\'ni ulash')+'</a>'+
+   '<a class="big-btn tg-btn" href="'+link+'" target="_blank" rel="noopener" onclick="tgWait()">'+(C.tgLinked?'Qayta ulash':'Telegram\'ni ulash')+'</a>'+
    '<button class="btn-cancel" onclick="closeModal();tgCheck()">Yopish</button>';
   openModal();
 };
