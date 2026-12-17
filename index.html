@@ -8431,6 +8431,12 @@ function place(el,st){
   ov.querySelector('.tr-next').textContent=last?L('Tushunarli','Понятно'):L('Keyingi','Далее');
   var dots='';for(var j=0;j<n;j++)dots+='<i'+(j===S.i?' class="on"':'')+'></i>';ov.querySelector('.tr-dots').innerHTML=n<=18?dots:'';
   card.style.width=Math.min(340,vw-24)+'px';
+  geo(el);ov.classList.add('show');
+  // oyna yoki tugma hali harakatlanayotgan bo'lishi mumkin (ochilish animatsiyasi) — joyini biroz kuzatib turamiz
+  S.el=el;var t0=Date.now(),me=S.i;(function trk(){if(!S||S.i!==me||S.el!==el)return;geo(el);if(Date.now()-t0<1600)requestAnimationFrame(trk);})();
+}
+function geo(el){
+  var hole=ov.querySelector('.tr-hole'),card=ov.querySelector('.tr-card'),vw=window.innerWidth,vh=window.innerHeight;
   var ch=card.offsetHeight,cw=card.offsetWidth;
   if(!el){
     hole.style.cssText='left:50%;top:50%;width:0;height:0;border-radius:50%';
@@ -8446,8 +8452,8 @@ function place(el,st){
     card.style.top=Math.round(top)+'px';
     card.style.left=Math.round(Math.min(Math.max(12,r.left+r.width/2-cw/2),vw-cw-12))+'px';
   }
-  ov.classList.add('show');
 }
+document.addEventListener('scroll',function(){if(S&&S.el&&ov&&ov.classList.contains('show'))geo(S.el);},true);
 window.addEventListener('resize',function(){if(S)show();});
 
 /* ---------- avtomatik: har bir bo'limga birinchi marta kirilganda; va doimiy "?" yordamchi tugma ---------- */
