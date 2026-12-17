@@ -8765,9 +8765,17 @@ new MutationObserver(function(){if(!scanQ)scanQ=requestAnimationFrame(scan);}).o
 setTimeout(scan,400);
 
 /* 4) Oyna ochiq paytida fon aylanmasin */
+// iPhone'da oyna ochilganda sahifa tepaga otilib ketadi — oyna yopilgach, turgan joyiga qaytaramiz
+var lkY=0,lkScr='',lkOn=false,lastY=0;
+function curScr(){var l=document.querySelectorAll('#shopWrap .screen.on,#custWrap .screen.on');for(var i=0;i<l.length;i++)if(l[i].offsetParent!==null)return l[i].id+'|'+((document.getElementById('catalogView')||{}).style||{}).display;return '';}
+window.addEventListener('scroll',function(){if(!lkOn)lastY=window.scrollY||document.documentElement.scrollTop||0;},{passive:true});
 function lockSync(){
-  var open=document.querySelector('.modal-bg.on');
-  document.documentElement.classList.toggle('lock',!!open);
+  var open=!!document.querySelector('.modal-bg.on');
+  if(open&&!lkOn){lkOn=true;lkY=lastY;lkScr=curScr();}
+  document.documentElement.classList.toggle('lock',open);
+  if(!open&&lkOn){lkOn=false;var y=lkY,sc=lkScr;
+    var back=function(){if(lkOn||curScr()!==sc)return;var c=window.scrollY||document.documentElement.scrollTop||0;if(Math.abs(c-y)>2)window.scrollTo(0,y);lastY=y;};
+    back();requestAnimationFrame(back);setTimeout(back,60);setTimeout(back,250);}
 }
 new MutationObserver(lockSync).observe(document.body,{attributes:true,attributeFilter:['class'],subtree:true,childList:true});
 
