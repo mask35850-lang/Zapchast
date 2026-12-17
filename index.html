@@ -1861,6 +1861,24 @@ html:has(#loginScreen:not(.hide)),html:has(#loginScreen:not(.hide)) body{backgro
 .sched-row input[type="time"]{font-size:14px!important;padding:0 6px!important;text-align:center;height:42px!important;line-height:42px!important;}
 .sched-row input[type="time"]::-webkit-calendar-picker-indicator{display:none;}
 .sched-row input[type="time"]::-webkit-date-and-time-value{text-align:center;line-height:42px;min-height:42px;}
+/* nakladnoy */
+.nk-doc{background:#fff;color:#111;border-radius:14px;padding:14px;margin:8px 0 4px;font-size:12px;box-shadow:0 1px 0 rgba(0,0,0,.05),0 0 0 1px #e3e8ef;}
+.nk-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px;}.nk-h b{font-size:14px;}.nk-h span{color:#555;white-space:nowrap;}
+.nk-p{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}.nk-p small{display:block;color:#777;font-size:10px;text-transform:uppercase;letter-spacing:.04em;}.nk-p b{display:block;font-size:13px;}.nk-p span{display:block;color:#555;font-size:11px;}
+.nk-t{width:100%;border-collapse:collapse;}.nk-t th,.nk-t td{border:1px solid #cfd6df;padding:5px 4px;text-align:right;}.nk-t th{background:#f1f4f8;font-size:11px;}.nk-t .l{text-align:left;}.nk-t td:first-child,.nk-t th:first-child{text-align:center;width:22px;}
+.nk-w{margin-top:8px;font-weight:700;}.nk-sg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;color:#333;}
+.nk-btn{margin-top:8px;}
+/* oborotka */
+.ob-chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none;}.ob-chips::-webkit-scrollbar{display:none;}
+.ob-chips button{flex:none;border:none;border-radius:11px;padding:8px 12px;background:var(--fld);font:inherit;font-size:13px;font-weight:700;color:var(--chrome);}.ob-chips button.on{background:var(--amber);color:#fff;}
+.ob-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}.ob-sum div{background:var(--fld);border-radius:12px;padding:8px 6px;text-align:center;min-width:0;}
+.ob-sum small{display:block;font-size:10px;color:var(--smoke);font-weight:700;}.ob-sum b{display:block;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ob-sum .g b,.ob-t .g{color:#0b7a53;}.ob-sum .r b,.ob-t .r{color:#c0262d;}
+.ob-note{font-size:11px;color:var(--smoke);margin:8px 0 10px;}
+.ob-tw{max-height:46vh;overflow:auto;border-radius:12px;border:1px solid var(--line);}
+.ob-t{width:100%;border-collapse:collapse;font-size:12px;}.ob-t th,.ob-t td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;}
+.ob-t th{position:sticky;top:0;background:var(--card);font-size:11px;color:var(--smoke);}.ob-t .l{text-align:left;white-space:normal;}.ob-t tfoot td{font-weight:800;background:var(--fld);}
+.ck-opt{margin-bottom:12px;}
 
 </style>
 </head>
@@ -2478,7 +2496,7 @@ const RU_DICT={"Ovoz bilan":"Голосом","Shablonni to'ldirish":"Запол�
 "Buyurtmalarim":"Мои заказы","Hali buyurtma bermagansiz":"Вы ещё не делали заказов",
 "birinchi mashina bo'yicha katalog saralanadi.":"каталог сортируется по первой машине.",
 "⭐ birinchi mashina bo'yicha katalog saralanadi.":"⭐ каталог сортируется по первой машине.",
-"Tungi rejim":"Тёмный режим","$ dollar":"$ доллар","MB kursi":"Курс ЦБ","Dollar kursi":"Курс доллара","💵 Dollar kursi":"💵 Курс доллара","Dollar kursini yozing":"Впишите курс доллара",
+"Tungi rejim":"Тёмный режим","Chakana narx":"Розничная цена","Ulgurji narx":"Оптовая цена","(ixtiyoriy — optom sotganda)":"(необязательно — при продаже оптом)","$ dollar":"$ доллар","MB kursi":"Курс ЦБ","Dollar kursi":"Курс доллара","💵 Dollar kursi":"💵 Курс доллара","Dollar kursini yozing":"Впишите курс доллара",
 "Dollar kursini yozing — narx so'mga o'zi aylanadi":"Впишите курс доллара — цена сама переведётся в сумы","Mijoz ko'radi:":"Покупатель видит:",
 "Dollarda yozilgan tovarlar narxi shu kurs bo'yicha so'mga aylanadi. Mijoz so'mda ko'radi.":"Цены товаров в долларах переводятся в сумы по этому курсу. Покупатель видит цену в сумах.",
 "Hozircha dollarda tovar yo'q. Tovar qo'shganda «$ dollar» ni tanlang.":"Пока нет товаров в долларах. При добавлении товара выберите «$ доллар».","Kunduzgi rejim":"Светлый режим",
@@ -4249,6 +4267,7 @@ function openPartModal(pid){
         <div class="field"><label>Sotuv narxi</label><div class="pf-inb"><input id="f_price" type="text" inputmode="decimal" value="${p?(p.cur==='usd'?(p.pu||''):(p.price||'')):''}" placeholder="145000" oninput="pfProfit()"><em class="pf-u">so'm</em></div></div>
         <div class="field"><label>Tan narx</label><div class="pf-inb"><input id="f_cost" type="text" inputmode="decimal" value="${p?(p.cur==='usd'?(p.cu||''):(p.cost||'')):''}" placeholder="100000" oninput="pfProfit()"><em class="pf-u">so'm</em></div></div>
       </div>
+      <div class="field"><label>Ulgurji narx <small style="font-weight:500;color:var(--smoke)">(ixtiyoriy — optom sotganda)</small></label><div class="pf-inb"><input id="f_opt" type="text" inputmode="decimal" value="${p?(p.cur==='usd'?(p.po||''):(p.opt||'')):''}" placeholder="—"><em class="pf-u">so'm</em></div></div>
       <div class="field" style="margin:0"><label>Soni</label>
         <div class="pf-step"><button aria-label="Kamaytirish" onclick="pfQty(-1)">−</button><input id="f_qty" type="number" inputmode="numeric" value="${p?p.qty:''}" placeholder="0"><button aria-label="Ko'paytirish" onclick="pfQty(1)">+</button><span>dona</span></div>
       </div>
@@ -4272,9 +4291,9 @@ function usdPrice(u,r){const n=u*r;return n>=10000?Math.round(n/1000)*1000:Math.
 function usdCost(u,r){return Math.round(u*r/100)*100;}
 function usdFmt(u){return '$'+(Math.round(u*100)/100).toLocaleString('en-US');}
 // kurs o'zgarsa: dollardagi hamma tovar so'm narxini qayta hisoblaymiz
-function usdApply(){const r=usdRate();if(!r)return 0;let n=0;DB.forEach(p=>{if(p.cur==='usd'){p.price=usdPrice(p.pu||0,r);p.cost=usdCost(p.cu||0,r);n++;}});return n;}
+function usdApply(){const r=usdRate();if(!r)return 0;let n=0;DB.forEach(p=>{if(p.cur==='usd'){p.price=usdPrice(p.pu||0,r);p.cost=usdCost(p.cu||0,r);if(p.po)p.opt=usdPrice(p.po,r);n++;}});return n;}
 // so'mda o'zgargan bo'lsa (kirim hujjati) — dollar qiymatini moslaymiz
-function usdSync(p){const r=usdRate();if(p&&p.cur==='usd'&&r){p.pu=Math.round(p.price/r*100)/100;p.cu=Math.round((p.cost||0)/r*100)/100;}}
+function usdSync(p){const r=usdRate();if(p&&p.cur==='usd'&&r){p.pu=Math.round(p.price/r*100)/100;p.cu=Math.round((p.cost||0)/r*100)/100;if(p.opt)p.po=Math.round(p.opt/r*100)/100;}}
 // dollardagi tovar: asosiy narx $, ostida so'm
 function isUsd(p){return p&&p.cur==='usd'&&p.pu>0;}
 function pmoney(p){return isUsd(p)?usdFmt(p.pu):money(p.price);}
@@ -4297,7 +4316,8 @@ function pfCur(c,init){
   fp.placeholder=c==='usd'?'12':'145000';fc.placeholder=c==='usd'?'8':'100000';
   fp.inputMode=fc.inputMode=c==='usd'?'decimal':'numeric';
   if(!init&&old!==c){const r=pnum(val('f_rate'));
-    if(r)[fp,fc].forEach(el=>{const v=pnum(el.value);if(!v)return;el.value=c==='usd'?Math.round(v/r*100)/100:(el===fp?usdPrice(v,r):usdCost(v,r));});
+    const fo=document.getElementById('f_opt');
+    if(r)[fp,fc,fo].forEach(el=>{if(!el)return;const v=pnum(el.value);if(!v)return;el.value=c==='usd'?Math.round(v/r*100)/100:(el===fc?usdCost(v,r):usdPrice(v,r));});
     if(c==='usd'&&!r)setTimeout(()=>document.getElementById('f_rate').focus(),50);}
   pfProfit();
 }
@@ -4409,9 +4429,10 @@ function savePart(pid){
   if(usd&&!rate){toast('Dollar kursini yozing');document.getElementById('f_rate').focus();return;}
   const ip=pnum(val('f_price')),ic=pnum(val('f_cost'));
   const obj={name,art:val('f_art').trim()||'—',barcode:val('f_barcode').trim(),cat:val('f_cat'),cars:val('f_cars').split(',').map(s=>s.trim()).filter(Boolean),price:usd?usdPrice(ip,rate):Math.round(ip),cost:usd?usdCost(ic,rate):Math.round(ic),qty:+val('f_qty')||0,img:_tmpPartImg,cur:usd?'usd':'uzs'};
-  if(usd){obj.pu=ip;obj.cu=ic;}
+  const io=pnum(val('f_opt'));obj.opt=io?(usd?usdPrice(io,rate):Math.round(io)):0;
+  if(usd){obj.pu=ip;obj.cu=ic;obj.po=io||0;}
   let tgt;if(pid){tgt=DB.find(x=>x.id===pid);Object.assign(tgt,obj);}else{obj.id=id();DB.unshift(obj);tgt=obj;}
-  if(!usd){delete tgt.pu;delete tgt.cu;}
+  if(!usd){delete tgt.pu;delete tgt.cu;delete tgt.po;}
   if(usd&&rate!==usdRate()){SHOP.usd=rate;save('zp_shop',SHOP);const n=usdApply()-1;if(n>0)setTimeout(()=>toast('Kurs yangilandi: yana '+n+' ta dollardagi tovar narxi qayta hisoblandi'),1400);}
   save('zp_parts',DB);closeModal();renderAll();toast('Saqlandi ✓');
 }
@@ -4461,7 +4482,7 @@ function openPartDetail(pid){
     <div class="prof-section" style="margin-bottom:12px;">
       <h4>Narx va foyda</h4>
       <div class="prof-row"><span class="pk">Sotuv narxi</span><span class="pv">${p.price?money(p.price):'—'}${p.cur==='usd'&&p.pu?' <small class="usd-tag">'+usdFmt(p.pu)+'</small>':''}</span></div>
-      <div class="prof-row"><span class="pk">Tan narx</span><span class="pv">${p.cost?money(p.cost):'—'}${p.cur==='usd'&&p.cu?' <small class="usd-tag">'+usdFmt(p.cu)+'</small>':''}</span></div>
+      <div class="prof-row"><span class="pk">Ulgurji narx</span><span class="pv">${p.opt?money(p.opt):'—'}</span></div><div class="prof-row"><span class="pk">Tan narx</span><span class="pv">${p.cost?money(p.cost):'—'}${p.cur==='usd'&&p.cu?' <small class="usd-tag">'+usdFmt(p.cu)+'</small>':''}</span></div>
       <div class="prof-row"><span class="pk">Foyda (dona)</span><span class="pv" style="color:var(--green)">${profit?money(profit)+' ('+margin+'%)':'—'}</span></div>
       <div class="prof-row"><span class="pk">Omborda</span><span class="pv"><span class="stock ${stockClass(p.qty)}">${stockText(p.qty)}</span></span></div>
       <div class="prof-row"><span class="pk">Ombor qiymati</span><span class="pv">${money(p.price*p.qty)}</span></div>
@@ -4751,7 +4772,7 @@ function renderSaleCart(){
   if(!ids.length){el.innerHTML='';saleDiscount=0;return;}
   let total=0;
   let html='<div style="margin:16px 0 10px;font-size:13px;font-weight:700;color:var(--smoke);">SAVAT</div>';
-  html+=ids.map(pid=>{const p=DB.find(x=>x.id===pid);const q=saleCart[pid];total+=p.price*q;return `<div class="cart-line"><div class="nm"><b>${p.name}</b><small>${money(p.price)} × ${q}</small></div><div class="qty"><button onclick="saleQty('${pid}',-1)">−</button><span>${q}</span><button onclick="saleQty('${pid}',1)">+</button></div></div>`;}).join('');
+  html+=ids.map(pid=>{const p=DB.find(x=>x.id===pid);const q=saleCart[pid];total+=sp(p)*q;return `<div class="cart-line"><div class="nm"><b>${p.name}</b><small>${money(p.price)} × ${q}</small></div><div class="qty"><button onclick="saleQty('${pid}',-1)">−</button><span>${q}</span><button onclick="saleQty('${pid}',1)">+</button></div></div>`;}).join('');
   const afterDisc=Math.max(0,total-saleDiscount);
   html+=`<div class="cart-total">
     ${saleDiscount>0?'<div class="row"><span>Chegirma</span><span style="color:var(--red)">−'+money(saleDiscount)+'</span></div>':''}
@@ -4762,7 +4783,8 @@ function renderSaleCart(){
 }
 let saleDiscount=0,salePayMethod='naqd',saleStaffId='',saleGiven=0;
 function saleQty(pid,d){const p=DB.find(x=>x.id===pid);saleCart[pid]+=d;if(saleCart[pid]>p.qty){saleCart[pid]=p.qty;toast('Omborda faqat '+p.qty+' bor');}if(saleCart[pid]<=0)delete saleCart[pid];renderSaleCart();}
-function saleSubtotal(){return Object.keys(saleCart).reduce((a,pid)=>{const p=DB.find(x=>x.id===pid);return a+(p?p.price*saleCart[pid]:0);},0);}
+let saleOpt=false;function sp(p){return saleOpt&&p.opt>0?p.opt:p.price;}
+function saleSubtotal(){return Object.keys(saleCart).reduce((a,pid)=>{const p=DB.find(x=>x.id===pid);return a+(p?sp(p)*saleCart[pid]:0);},0);}
 function openCheckout(){
   salePayMethod='naqd';saleGiven=0;
   const sub=saleSubtotal();
@@ -4774,7 +4796,9 @@ function openCheckout(){
   if(payAvail.click)methods.push(['click','Click']);
   if(!methods.length)methods.push(['naqd','💵 Naqd']);
   methods.push(['qarz','📋 Qarzga']);
+  const hasOpt=Object.keys(saleCart).some(pid=>{const p=DB.find(x=>x.id===pid);return p&&p.opt>0;});
   document.getElementById('modalBox').innerHTML=`<h3>${t('checkout_title')}</h3>
+    ${hasOpt?`<div class="pf-cur ck-opt"><button class="${saleOpt?'':'on'}" onclick="setSaleOpt(false)">Chakana narx</button><button class="${saleOpt?'on':''}" onclick="setSaleOpt(true)">Ulgurji narx</button></div>`:''}
     <div class="prof-section" style="margin-bottom:12px;">
       <div class="prof-row"><span class="pk">${t('items_sum')}</span><span class="pv">${money(sub)}</span></div>
       <div class="prof-row"><span class="pk">${t('discount')}</span><span class="pv" id="ck_disc_lbl">${saleDiscount>0?'−'+money(saleDiscount):'—'}</span></div>
@@ -4796,6 +4820,7 @@ function openCheckout(){
   openModal();
   setTimeout(()=>{const g=document.getElementById('ck_given');if(g)g.focus();},100);
 }
+function setSaleOpt(v){saleOpt=!!v;renderSaleCart&&renderSaleCart();openCheckout();}
 function pickPayMethod(btn){
   salePayMethod=btn.getAttribute('data-pay');
   btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
@@ -4820,12 +4845,12 @@ function updateCheckout(){
 function finishSale(){
   const ids=Object.keys(saleCart);if(!ids.length){toast('Savat bo\'sh');return;}
   let subtotal=0,cost=0;const items=[];
-  ids.forEach(pid=>{const p=DB.find(x=>x.id===pid);const q=saleCart[pid];p.qty-=q;subtotal+=p.price*q;cost+=(p.cost||0)*q;items.push({pid:p.id,name:p.name,qty:q,price:p.price,cost:p.cost||0});});
+  ids.forEach(pid=>{const p=DB.find(x=>x.id===pid);const q=saleCart[pid];p.qty-=q;subtotal+=sp(p)*q;cost+=(p.cost||0)*q;items.push({pid:p.id,name:p.name,qty:q,price:sp(p),cost:p.cost||0});});
   const total=Math.max(0,subtotal-saleDiscount);
   const staffId=document.getElementById('ck_staff')?val('ck_staff'):'';
   const staffName=staffId?(STAFF.find(s=>s.id===staffId)||{}).name:'';
   const given=+((document.getElementById('ck_given')||{}).value)||0;
-  const sale={id:id(),date:today(),time:new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}),items,subtotal,discount:saleDiscount,total,cost,profit:total-cost,pay:salePayMethod,staffId,staffName,given,change:given?given-total:0};
+  const sale={id:id(),date:today(),time:new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}),items,subtotal,discount:saleDiscount,total,cost,profit:total-cost,pay:salePayMethod,staffId,staffName,given,change:given?given-total:0,opt:saleOpt||undefined};
   SALES.unshift(sale);
   // qarzga sotilgan bo'lsa
   if(salePayMethod==='qarz'){
@@ -4836,7 +4861,7 @@ function finishSale(){
   }
   save('zp_sales',SALES);save('zp_parts',DB);
   const lastSale=sale;
-  saleCart={};saleDiscount=0;salePayMethod='naqd';document.getElementById('saleSearch').value='';
+  saleCart={};saleDiscount=0;salePayMethod='naqd';saleOpt=false;document.getElementById('saleSearch').value='';
   closeModal();renderSaleSearch();renderAll();
   // chek taklif qilish
   showSaleDone(lastSale);
@@ -7691,6 +7716,8 @@ window.exportStock=function(){
     deliver(X,keep,'Ombor_'+ymd(new Date())+'.xlsx');
   }).catch(function(){toast('Internetni tekshiring');});
 };
+// boshqa modullar uchun: bitta jadvalli Excel
+window.xlTable=function(sheet,title,sub,cols,rows,sumCols,file){loadXL().then(function(X){var wb=X.utils.book_new();X.utils.book_append_sheet(wb,tableSheet(X,title,sub,cols,rows,sumCols),sheet);deliver(X,wb,file);}).catch(function(){toast('Internetni tekshiring');});};
 window.__xlBuild=function(p){XP.p=p||'all';return loadXL().then(function(X){return build(X);});};
 })();
 (function(){
@@ -8175,6 +8202,76 @@ if(typeof window.openTg==='function'){var _otg=window.openTg;window.openTg=funct
   var h='<label class="dr-tog" id="drTog"><input type="checkbox" '+(SHOP.dayRep===false?'':'checked')+' onchange="dayRepToggle(this.checked)"><span><b>'+L('Kunlik hisobot','Ежедневный отчёт')+'</b><small>'+L('Har kuni 21:00 da: savdo, foyda, tugayotgan tovarlar','Каждый день в 21:00: продажи, прибыль, что заканчивается')+'</small></span></label>';
   var act=mb.querySelector('.modal-actions')||mb.lastElementChild;act.insertAdjacentHTML('beforebegin',h);};}
 
+
+/* ---------- 8. NAKLADNOY (sotuv bo'yicha yuk xati) ---------- */
+function dmy(d){var m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+'.'+m[2]+'.'+m[1]:String(d||'');}
+function N(v){return Math.round(v||0).toLocaleString('ru-RU');}
+var NK={};
+window.openNakl=function(sid){
+  var s=SALES.find(function(x){return x.id===sid;});if(!s)return;NK.sid=sid;
+  var no=String(s.id).slice(-6).toUpperCase();
+  var deb=DEBTS.find(function(d){return d.saleId===s.id;});
+  NK.buyer=NK.buyer!=null&&NK.for===sid?NK.buyer:(deb?deb.name:'');NK.for=sid;
+  var rows=s.items.map(function(it,i){return '<tr><td>'+(i+1)+'</td><td class="l">'+e(it.name)+'</td><td>'+L('dona','шт')+'</td><td>'+it.qty+'</td><td>'+N(it.price)+'</td><td>'+N(it.price*it.qty)+'</td></tr>';}).join('');
+  q('modalBox').innerHTML='<h3>'+L('Nakladnoy','Накладная')+'</h3>'+
+    '<div class="field"><label>'+L('Kimga (xaridor yoki firma)','Кому (покупатель или фирма)')+'</label><input id="nk_b" maxlength="80" value="'+e(NK.buyer)+'" placeholder="'+L('masalan: Avto Servis MChJ','например: ООО Авто Сервис')+'" oninput="NK.buyer=this.value;var t=document.getElementById(\'nkTo\');if(t)t.textContent=this.value||\'____________\'"></div>'+
+    '<div id="printArea" class="nk-doc"><div class="nk-h"><b>'+L('YUK XATI (NAKLADNOY) №','НАКЛАДНАЯ №')+no+'</b><span>'+dmy(s.date)+(s.time?' '+e(s.time):'')+'</span></div>'+
+    '<div class="nk-p"><div><small>'+L('Yuboruvchi','Отправитель')+'</small><b>'+e(SHOP.name||'')+'</b><span>'+e([SHOP.address,SHOP.phone].filter(Boolean).join(' · '))+'</span></div><div><small>'+L('Qabul qiluvchi','Получатель')+'</small><b id="nkTo">'+(e(NK.buyer)||'____________')+'</b></div></div>'+
+    '<table class="nk-t"><thead><tr><th>№</th><th class="l">'+L('Tovar nomi','Наименование')+'</th><th>'+L('O\'lch.','Ед.')+'</th><th>'+L('Soni','Кол.')+'</th><th>'+L('Narxi','Цена')+'</th><th>'+L('Summa','Сумма')+'</th></tr></thead><tbody>'+rows+'</tbody>'+
+    '<tfoot>'+(s.discount?'<tr><td colspan="5" class="l">'+L('Chegirma','Скидка')+'</td><td>−'+N(s.discount)+'</td></tr>':'')+'<tr><td colspan="5" class="l"><b>'+L('Jami','Итого')+'</b></td><td><b>'+N(s.total)+'</b></td></tr></tfoot></table>'+
+    '<div class="nk-w">'+L('Jami: ','Всего: ')+s.items.reduce(function(a,x){return a+x.qty;},0)+L(' dona, ',' шт., ')+N(s.total)+' '+L('so\'m','сум')+(s.opt?' · '+L('ulgurji narxda','по оптовой цене'):'')+'</div>'+
+    '<div class="nk-sg"><div>'+L('Topshirdi','Отпустил')+'<br>____________</div><div>'+L('Qabul qildi','Получил')+'<br>____________</div></div></div>'+
+    '<div class="modal-actions"><button class="btn-cancel" onclick="showCheck(\''+e(sid)+'\')">'+L('Ortga','Назад')+'</button><button class="btn-save" onclick="prPrint()">🖨 '+L('Chop etish / PDF','Печать / PDF')+'</button></div>';
+  openModal();ru(q('modalBox'));
+};
+if(typeof showCheck==='function'){var _sc=showCheck;showCheck=function(sid){_sc.apply(this,arguments);var mb=q('modalBox');if(!mb||mb.querySelector('.nk-btn'))return;
+  var b=mb.querySelector('.modal-actions')||mb.lastElementChild;if(b)b.insertAdjacentHTML('beforebegin','<button class="prof-btn nk-btn" onclick="openNakl(\''+e(sid)+'\')">📄 '+L('Nakladnoy','Накладная')+'</button>');};}
+
+/* ---------- 9. OBOROTKA (tovar aylanmasi): boshida · kirim · chiqim · oxirida ---------- */
+var OB={p:'month',from:'',to:''};
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function obRange(){var n=new Date(),t=ymd(n);
+  if(OB.p==='today')return [t,t];if(OB.p==='week'){var w=new Date(n);w.setDate(n.getDate()-6);return [ymd(w),t];}
+  if(OB.p==='month')return [ymd(new Date(n.getFullYear(),n.getMonth(),1)),t];
+  if(OB.p==='prev')return [ymd(new Date(n.getFullYear(),n.getMonth()-1,1)),ymd(new Date(n.getFullYear(),n.getMonth(),0))];
+  return [OB.from||t,OB.to||t];}
+// har bir tovar harakati: + kirim, − chiqim (sotuv, hisobdan chiqarish), inventarizatsiya farqi
+function obMoves(){var l=[];
+  MOVES.forEach(function(m){var q=+m.qty||0;if(!m.pid||!q)return;var d=String(m.date||'').slice(0,10);
+    if(m.type==='in')l.push([m.pid,d,q,0]);else if(m.type==='out')l.push([m.pid,d,0,q]);else if(m.type==='adjust'){if(q>0)l.push([m.pid,d,q,0]);else l.push([m.pid,d,0,-q]);}});
+  SALES.forEach(function(s){var d=String(s.date||'').slice(0,10);(s.items||[]).forEach(function(it){if(it.pid&&it.qty)l.push([it.pid,d,0,+it.qty]);});});
+  return l;}
+function obCalc(){
+  var r=obRange(),mv=obMoves(),M={};
+  DB.forEach(function(p){M[p.id]={p:p,end:p.qty||0,inP:0,outP:0,inA:0,outA:0};});
+  mv.forEach(function(x){var o=M[x[0]];if(!o)return;if(x[1]>r[1]){o.inA+=x[2];o.outA+=x[3];}else if(x[1]>=r[0]){o.inP+=x[2];o.outP+=x[3];}});
+  return {r:r,rows:Object.keys(M).map(function(k){var o=M[k],close=o.end-o.inA+o.outA,open=close-o.inP+o.outP;return {p:o.p,open:open,inn:o.inP,out:o.outP,close:close};})
+    .filter(function(x){return x.open||x.inn||x.out||x.close;}).sort(function(a,b){return (b.inn+b.out)-(a.inn+a.out)||String(a.p.name).localeCompare(String(b.p.name));})};
+}
+window.openOborot=function(){
+  var c=obCalc(),r=c.r,T={open:0,inn:0,out:0,close:0},S={open:0,inn:0,out:0,close:0};
+  c.rows.forEach(function(x){var k=x.p.cost||0;['open','inn','out','close'].forEach(function(f){T[f]+=x[f];S[f]+=x[f]*k;});});
+  var chip=function(k,t){return '<button class="'+(OB.p===k?'on':'')+'" onclick="OB_p(\''+k+'\')">'+t+'</button>';};
+  q('modalBox').innerHTML='<h3>'+L('Oborotka (tovar aylanmasi)','Оборотка (движение товаров)')+'</h3>'+
+    '<div class="ob-chips">'+chip('today',L('Bugun','Сегодня'))+chip('week',L('7 kun','7 дней'))+chip('month',L('Shu oy','Этот месяц'))+chip('prev',L('O\'tgan oy','Прошлый месяц'))+chip('custom',L('Sana','Даты'))+'</div>'+
+    (OB.p==='custom'?'<div class="field-row"><div class="field"><label>'+L('Dan','С')+'</label><input type="date" id="ob_f" value="'+r[0]+'" onchange="OB.from=this.value;openOborot()"></div><div class="field"><label>'+L('Gacha','По')+'</label><input type="date" id="ob_t" value="'+r[1]+'" onchange="OB.to=this.value;openOborot()"></div></div>':'')+
+    '<div class="ob-sum"><div><small>'+L('Boshida','Начало')+'</small><b>'+N(S.open)+'</b></div><div class="g"><small>'+L('Kirim','Приход')+'</small><b>+'+N(S.inn)+'</b></div><div class="r"><small>'+L('Chiqim','Расход')+'</small><b>−'+N(S.out)+'</b></div><div><small>'+L('Oxirida','Конец')+'</small><b>'+N(S.close)+'</b></div></div>'+
+    '<div class="ob-note">'+dmy(r[0])+' — '+dmy(r[1])+' · '+L('summalar tan narxda, so\'m','суммы по себестоимости, сум')+'</div>'+
+    (c.rows.length?'<div class="ob-tw"><table class="ob-t"><thead><tr><th class="l">'+L('Tovar','Товар')+'</th><th>'+L('Bosh.','Нач.')+'</th><th>'+L('Kirim','Приход')+'</th><th>'+L('Chiqim','Расход')+'</th><th>'+L('Oxiri','Кон.')+'</th></tr></thead><tbody>'+
+      c.rows.map(function(x){return '<tr><td class="l">'+e(x.p.name)+'</td><td>'+x.open+'</td><td class="g">'+(x.inn?'+'+x.inn:'·')+'</td><td class="r">'+(x.out?'−'+x.out:'·')+'</td><td><b>'+x.close+'</b></td></tr>';}).join('')+
+      '</tbody><tfoot><tr><td class="l">'+L('Jami (dona)','Итого (шт)')+'</td><td>'+T.open+'</td><td class="g">+'+T.inn+'</td><td class="r">−'+T.out+'</td><td><b>'+T.close+'</b></td></tr></tfoot></table></div>':'<div class="wn-empty">'+L('Bu davrda harakat yo\'q','За период движений нет')+'</div>')+
+    '<div class="modal-actions"><button class="btn-cancel" onclick="openHisob()">'+L('Ortga','Назад')+'</button><button class="btn-save" onclick="obExcel()">⬇ Excel</button></div>';
+  openModal();ru(q('modalBox'));
+};
+window.OB_p=function(k){OB.p=k;openOborot();};
+window.obExcel=function(){if(!window.xlTable){toast('Excel yuklanmadi');return;}var c=obCalc(),r=c.r;
+  xlTable('Oborotka',L('Tovar aylanmasi (oborotka)','Оборотная ведомость по товарам')+' — '+(SHOP.name||''),dmy(r[0])+' — '+dmy(r[1]),
+   [{h:L('Tovar','Товар'),w:34},{h:L('Artikul','Артикул'),w:16},{h:L('Tan narx','Себест.'),w:12},{h:L('Boshida','Начало'),w:10},{h:L('Kirim','Приход'),w:10},{h:L('Chiqim','Расход'),w:10},{h:L('Oxirida','Конец'),w:10},{h:L('Oxirida, so\'m','Конец, сум'),w:16}],
+   c.rows.map(function(x){return [x.p.name,x.p.art&&x.p.art!=='—'?x.p.art:'',x.p.cost||0,x.open,x.inn,x.out,x.close,x.close*(x.p.cost||0)];}),[3,4,5,6,7],
+   'Oborotka_'+r[0]+'_'+r[1]+'.xlsx');};
+if(typeof window.openHisob==='function'){var _oh=window.openHisob;window.openHisob=function(){_oh.apply(this,arguments);var g=document.querySelector('#modalBox .hb-grid');if(!g||g.querySelector('.ob-tile'))return;
+  g.insertAdjacentHTML('beforeend','<button class="hb-t ob-tile" onclick="openOborot()"><span style="--c:#0f9d7a"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></span><b>'+L('Oborotka','Оборотка')+'</b><small>'+L('Kirim / chiqim / qoldiq','Приход / расход / остаток')+'</small></button>');};}
+window.NK=NK;window.OB=OB;
 window.__extra={same:same,qaFind:qaFind,guess:guess,catOf:catOf,daySig:daySig,sw:function(l){SW.list=l;SW.frozen=1;drawShopWants();},mw:function(l){l.forEach(function(w){WC[w.id]=w;});localStorage.setItem('zp_wants',JSON.stringify(l.map(function(w){return w.id;})));drawMyWants();}};
 })();
 
@@ -8314,7 +8411,8 @@ T.hisob={name:['Hisob-kitob','Учёт'],pre:function(){shopHome();try{openHisob
  [oc('openReceipt()'),'Kirim hujjati','Поступление','Yangi mol kelganda shu yerda yozasiz: kimdan, nechta, qanchaga. Ombor qoldig\'i va kirim narxi o\'zi yangilanadi.','Когда пришёл товар, записываете здесь: от кого, сколько, по какой цене. Остаток и закупочная цена обновятся сами.'],
  [oc('openSuppliers()'),'Yetkazib beruvchilar','Поставщики','Kimdan mol olasiz, kimga qancha qarzsiz. Har biri bilan hisob-kitob (akt sverki) shu yerda.','У кого берёте товар и кому сколько должны. Сверка с каждым (акт сверки) — здесь.'],
  [oc('openReturnPick()'),'Qaytarish','Возврат','Mijoz tovarni qaytarsa: chekni tanlaysiz, tovar omborga, pul mijozga qaytadi.','Если покупатель вернул товар: выбираете чек — товар вернётся на склад, деньги покупателю.'],
- [oc('openCash()'),'Kassa','Касса','Naqd pul qancha kirdi, qancha chiqdi va hozir kassada qancha borligi.','Сколько наличных пришло, сколько ушло и сколько сейчас в кассе.']
+ [oc('openCash()'),'Kassa','Касса','Naqd pul qancha kirdi, qancha chiqdi va hozir kassada qancha borligi.','Сколько наличных пришло, сколько ушло и сколько сейчас в кассе.'],
+ [oc('openOborot()'),'Oborotka','Оборотка','Har bir tovar bo\'yicha: davr boshida qancha bor edi, qancha kirdi, qancha chiqdi va oxirida qancha qoldi. Excel\'ga ham chiqadi.','По каждому товару: сколько было в начале периода, сколько пришло, ушло и осталось в конце. Выгружается в Excel.'],
 ]};
 T.rc={name:['Kirim hujjati','Поступление товара'],pre:function(){shopHome();try{openReceipt();}catch(e){}},steps:[
  ['#modalBox .rc-sup','Yetkazib beruvchi','Поставщик','Molni kimdan oldingiz. Ro\'yxatda yo\'q bo\'lsa, yonidagi «+» bilan yangisini qo\'shing.','У кого взяли товар. Если его нет в списке — добавьте кнопкой «+» рядом.'],
