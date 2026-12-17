@@ -8303,7 +8303,13 @@ window.NK=NK;window.OB=OB;
       if(el.classList.contains('on'))ok++;else{ok=0;var nav=m[1]==='s'?'#shopNav':'#custNav',f=m[1]==='s'?'go':'cgo';
         var b=document.querySelector(nav+' button[onclick*="'+f+"('"+m[2]+"'"+'"]')||document.createElement('button');
         try{window[f](m[2],b);}catch(x){}}}
-    if(++n<50&&ok<12)setTimeout(w,150);})();})();
+    if(++n<50&&ok<12)setTimeout(w,150);})();
+  // mijoz do'kon ichida turgan bo'lsa — o'sha do'konni qayta ochamiz (do'konlar ro'yxati yuklangach)
+  if(st.store){var k=0;(function ws(){if(stop)return;var cw=document.getElementById('custWrap'),ready=cw&&cw.offsetParent!==null&&(st.store==='my'||(typeof REMOTE_SHOPS!=='undefined'&&REMOTE_SHOPS.some(function(x){return x.id===st.store;}))||(typeof DEMO_STORES!=='undefined'&&DEMO_STORES.some(function(x){return x.id===st.store;})));
+    var cur='';try{cur=_currentStore?(_currentStore==='my'?'my':_currentStore.id):'';}catch(z){}
+    if(ready&&cur!==st.store&&document.getElementById('c-shop').classList.contains('on')){try{openStore(st.store);}catch(z){}}
+    if(cur===st.store&&k>8)return;if(++k<60)setTimeout(ws,200);})();}
+})();
 (function(){
   var el=document.createElement('div');el.id='ptr';el.innerHTML='<i></i>';document.body.appendChild(el);
   var y0=0,x0=0,dy=0,on=false,busy=false,TH=78;
@@ -8321,7 +8327,7 @@ window.NK=NK;window.OB=OB;
     if(dy*0.5<TH*0.6){el.style.cssText='';el.classList.remove('rdy');return;}
     busy=true;el.style.transition='transform .2s';el.style.opacity=1;el.style.transform='translate(-50%,24px)';el.classList.add('spin');
     try{sessionStorage.setItem('zp_sp','1');}catch(x){}
-    var go=function(){try{var sc=[].slice.call(document.querySelectorAll('#shopWrap .screen.on,#custWrap .screen.on')).filter(function(x){return x.offsetParent!==null;})[0];if(sc)sessionStorage.setItem('zp_ptr',JSON.stringify({id:sc.id,t:Date.now()}));}catch(x){}location.reload();};
+    var go=function(){try{var sc=[].slice.call(document.querySelectorAll('#shopWrap .screen.on,#custWrap .screen.on')).filter(function(x){return x.offsetParent!==null;})[0];if(sc){var sid='';try{if(sc.id==='c-shop'&&_currentStore)sid=_currentStore==='my'?'my':(_currentStore.id||'');}catch(z){}sessionStorage.setItem('zp_ptr',JSON.stringify({id:sc.id,t:Date.now(),store:sid}));}}catch(x){}location.reload();};
     if(!navigator.onLine){toast(L('Internet yo\'q','Нет интернета'));setTimeout(done,600);return;}
     var t=setTimeout(go,2500);
     try{navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update();}).catch(function(){}).then(function(){clearTimeout(t);setTimeout(go,350);});}catch(x){clearTimeout(t);setTimeout(go,350);}
