@@ -1827,6 +1827,13 @@ html:not([data-theme="light"]) .cmp{background:rgba(255,255,255,.05);}
 .im-seg{margin-bottom:8px;}.im-hint{font-size:11px;color:var(--smoke);margin-bottom:12px;line-height:1.45;}
 .dr-tog{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--fld);margin:12px 0;}
 .dr-tog input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--amber);}.dr-tog b{display:block;font-size:14px;}.dr-tog small{display:block;font-size:12px;color:var(--smoke);margin-top:2px;}
+/* ===== tungi rejim: oq kartalar qorong'i bo'ladi (aks holda oq ustida oq yozuv) ===== */
+:root{--card:#fff;}
+html:not([data-theme="light"]){--card:#172235;--fld:#1f2c43;}
+html:not([data-theme="light"]) :is(.fd-card,.fd-cat span,.fd-t,.fd-t.car.add,.pcard,.sm-card,.hb-t,.hb-line,.rc,.ks-card,.cloud-banner,.v-hint,.rt-b,.akt,.tp-img,.gr-b.top,.cp-top .cp-ic,.rcl-top input,.rcl-g input,.hb-bar button,.aq-s.w,.aq-k.p){background:var(--card)!important;color:var(--chrome);}
+html:not([data-theme="light"]) .akt tfoot td{background:#1f2c43!important;}
+html:not([data-theme="light"]) :is(.fd-img,.fd-ph,.pc-img,.cp-img){background-color:#1f2c43!important;}
+html:not([data-theme="light"]) .fd-card,html:not([data-theme="light"]) .pcard{box-shadow:0 4px 18px rgba(0,0,0,.35)!important;}
 
 </style>
 </head>
