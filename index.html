@@ -1844,6 +1844,23 @@ html:has(#loginScreen:not(.hide)),html:has(#loginScreen:not(.hide)) body{backgro
 .wa-conv{font-size:12px;color:var(--amber);font-weight:700;margin-top:6px;}.wa-conv:empty{display:none;}
 .wo-p small{display:block;font-size:10px;font-weight:600;color:var(--smoke);text-align:right;}
 .rc-cur{margin:12px 0 10px;}
+/* yolg'iz turgan "Ortga"/"Bekor" tugmasi — to'liq kenglikda, chiroyli */
+#modalBox>.btn-cancel,#modalBox>.btn-save{display:block;width:100%;min-height:50px;margin-top:12px;border-radius:14px;font-size:15px;font-weight:700;}
+/* sana maydoni: iPhone'da yozuv tepaga yopishib qolmasin — o'rtada tursin */
+.modal input[type="date"],.modal input[type="time"]{height:48px;line-height:48px;padding-top:0!important;padding-bottom:0!important;}
+.modal input[type="date"]::-webkit-date-and-time-value,.modal input[type="time"]::-webkit-date-and-time-value{line-height:48px;min-height:48px;margin:0;}
+.ks-day{align-items:stretch;}
+.ks-day button{height:46px;flex:0 0 46px;display:flex;align-items:center;justify-content:center;}
+.ks-day input[type="date"]{height:46px!important;min-height:46px;line-height:46px!important;text-align:center!important;padding:0 10px!important;font-size:16px;}
+.ks-day input[type="date"]::-webkit-date-and-time-value{text-align:center!important;line-height:46px;min-height:46px;}
+/* katta summalar: "so'm" alohida qatorga tushib ketmasin */
+.hb-sum b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px;}
+.ks-tot{gap:10px;}.ks-tot span{flex:1;min-width:0;line-height:1.25;}.ks-tot b{font-size:18px;white-space:nowrap;}
+.xl-sum b{font-size:13px;white-space:normal;overflow:visible;line-height:1.25;}
+/* ish jadvali: vaqt to'liq ko'rinsin */
+.sched-row input[type="time"]{font-size:14px!important;padding:0 6px!important;text-align:center;height:42px!important;line-height:42px!important;}
+.sched-row input[type="time"]::-webkit-calendar-picker-indicator{display:none;}
+.sched-row input[type="time"]::-webkit-date-and-time-value{text-align:center;line-height:42px;min-height:42px;}
 
 </style>
 </head>
