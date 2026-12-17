@@ -1840,6 +1840,10 @@ html:not([data-theme="light"]) .login-screen{--oil:#f1f5fa;--steel:#ffffff;--pan
 html:not([data-theme="light"]) .login-screen .role-card{background:#fff!important;box-shadow:0 8px 24px rgba(16,32,47,.08);}
 html:not([data-theme="light"]) .login-screen :is(input,select){background:#eef2f8!important;color:#10202f!important;}
 html:has(#loginScreen:not(.hide)),html:has(#loginScreen:not(.hide)) body{background:#f5f8fd!important;}
+.cur-t{flex:none;border:none;border-radius:10px;margin:4px;padding:0 12px;background:rgba(10,102,229,.12);color:var(--amber);font:inherit;font-size:13px;font-weight:800;white-space:nowrap;}
+.wa-conv{font-size:12px;color:var(--amber);font-weight:700;margin-top:6px;}.wa-conv:empty{display:none;}
+.wo-p small{display:block;font-size:10px;font-weight:600;color:var(--smoke);text-align:right;}
+.rc-cur{margin:12px 0 10px;}
 
 </style>
 </head>
@@ -7192,24 +7196,26 @@ function rcRow(r){var s=SUPPLIERS.find(function(x){return x.id===r.supplierId;})
 window.RC=null;
 window.openReceipt=function(supId){
   if(!owner())return;
-  RC={supplierId:supId||(SUPPLIERS[0]&&SUPPLIERS[0].id)||'',date:today(),no:String(RECEIPTS.length+1),lines:[{name:'',qty:1,cost:0,price:0}],paid:'all',pay:'naqd'};
+  RC={supplierId:supId||(SUPPLIERS[0]&&SUPPLIERS[0].id)||'',date:today(),no:String(RECEIPTS.length+1),lines:[{name:'',qty:1,cost:0,price:0}],paid:'all',pay:'naqd',cur:'uzs'};
   drawReceipt();
 };
 function drawReceipt(){
   var opts=SUPPLIERS.map(function(s){return '<option value="'+s.id+'"'+(s.id===RC.supplierId?' selected':'')+'>'+e(s.name)+'</option>';}).join('');
-  var tot=RC.lines.reduce(function(a,l){return a+(+l.qty||0)*(+l.cost||0);},0);
+  var tot=RC.lines.reduce(function(a,l){return a+(+l.qty||0)*(+l.cost||0);},0),U=RC.cur==='usd',IM=U?'decimal':'numeric',TY=U?'text':'number';
   M('<h3>'+L('Kirim hujjati','Поступление товаров')+'</h3>'+
     '<datalist id="rcParts">'+DB.map(function(p){return '<option value="'+e(p.name)+'">';}).join('')+'</datalist>'+
     '<div class="rc2"><div class="field" style="margin:0"><label>'+L('Yetkazib beruvchi','Поставщик')+'</label><div class="rc-sup"><select id="rc_sup" onchange="RCset(\'supplierId\',this.value)">'+(opts||'<option value="">—</option>')+'</select><button class="rc-plus" onclick="newSupplier(true)">+</button></div></div>'+
     '<div class="rc2b"><div class="field" style="margin:0"><label>№</label><input value="'+e(RC.no)+'" oninput="RCset(\'no\',this.value)"></div><div class="field" style="margin:0"><label>'+L('Sana','Дата')+'</label><input type="date" value="'+RC.date+'" onchange="RCset(\'date\',this.value)"></div></div></div>'+
-    '<div class="hb-h">'+L('Tovarlar','Товары')+'</div>'+
+    '<div class="pf-cur rc-cur"><button class="'+(U?'':'on')+'" onclick="RCcur(\'uzs\')">so\'m</button><button class="'+(U?'on':'')+'" onclick="RCcur(\'usd\')">$ '+L('dollar','доллар')+'</button></div>'+
+    (U?'<div class="pf-rate"><span>1 $ =</span><input id="rc_rate" type="text" inputmode="decimal" value="'+(RC.rate||(window.usdRate?usdRate():0)||'')+'" placeholder="12 800" oninput="RC.rate=pnum(this.value);RCtot()"><span>'+L('so\'m','сум')+'</span><button onclick="usdCbu(\'rc_rate\')">'+L('MB kursi','Курс ЦБ')+'</button></div>':'')+
+    '<div class="hb-h">'+L('Tovarlar','Товары')+(U?' <small>($)</small>':'')+'</div>'+
     RC.lines.map(function(l,i){var p=DB.find(function(x){return x.name===l.name;});
       return '<div class="rcl"><div class="rcl-top"><input list="rcParts" placeholder="'+L('Tovar nomi (bor yoki yangi)','Название (есть или новый)')+'" value="'+e(l.name)+'" onchange="RCline('+i+',\'name\',this.value)">'+(RC.lines.length>1?'<button class="rcl-x" onclick="RCdel('+i+')">×</button>':'')+'</div>'+
-        '<div class="rcl-g"><label>'+L('Soni','Кол-во')+'<input type="number" inputmode="numeric" value="'+(l.qty||'')+'" oninput="RCline('+i+',\'qty\',this.value,1)"></label><label>'+L('Kirim narxi','Цена закупки')+'<input type="number" inputmode="numeric" value="'+(l.cost||'')+'" oninput="RCline('+i+',\'cost\',this.value,1)"></label>'+
-        '<label>'+L('Sotuv narxi','Цена продажи')+'<input type="number" inputmode="numeric" placeholder="'+(p?p.price:'')+'" value="'+(l.price||'')+'" oninput="RCline('+i+',\'price\',this.value,1)"></label></div>'+
-        '<div class="rcl-s">'+(p?L('Omborda: ','На складе: ')+p.qty+' · ':'<i class="new">'+L('Yangi tovar','Новый товар')+'</i> · ')+'<b id="rcs'+i+'">'+N((+l.qty||0)*(+l.cost||0))+'</b></div></div>';}).join('')+
+        '<div class="rcl-g"><label>'+L('Soni','Кол-во')+'<input type="number" inputmode="numeric" value="'+(l.qty||'')+'" oninput="RCline('+i+',\'qty\',this.value,1)"></label><label>'+L('Kirim narxi','Цена закупки')+'<input type="'+TY+'" inputmode="'+IM+'" value="'+(l.cost||'')+'" oninput="RCline('+i+',\'cost\',this.value,1)"></label>'+
+        '<label>'+L('Sotuv narxi','Цена продажи')+'<input type="'+TY+'" inputmode="'+IM+'" placeholder="'+(p?(U?(p.cur==='usd'?p.pu:''):p.price):'')+'" value="'+(l.price||'')+'" oninput="RCline('+i+',\'price\',this.value,1)"></label></div>'+
+        '<div class="rcl-s">'+(p?L('Omborda: ','На складе: ')+p.qty+' · ':'<i class="new">'+L('Yangi tovar','Новый товар')+'</i> · ')+'<b id="rcs'+i+'">'+RCm((+l.qty||0)*(+l.cost||0))+'</b></div></div>';}).join('')+
     '<button class="gr-b" style="width:100%;margin:2px 0 12px" onclick="RCadd()">+ '+L('Yana tovar','Ещё товар')+'</button>'+
-    '<div class="rc-tot"><span>'+L('JAMI','ИТОГО')+'</span><b id="rcTot">'+N(tot)+' '+cur()+'</b></div>'+
+    '<div class="rc-tot"><span>'+L('JAMI','ИТОГО')+'</span><b id="rcTot">'+RCm(tot,1)+'</b></div>'+
     '<div class="xl-lbl">'+L('To\'lov','Оплата')+'</div>'+
     '<div class="xl-per" style="grid-template-columns:repeat(3,1fr)">'+[['all',L('To\'liq','Полностью')],['part',L('Qisman','Частично')],['none',L('Qarzga','В долг')]].map(function(o){return '<button class="'+(RC.paid===o[0]?'on':'')+'" onclick="RCset(\'paid\',\''+o[0]+'\',1)">'+o[1]+'</button>';}).join('')+'</div>'+
     (RC.paid==='part'?'<div class="field"><label>'+L('To\'langan summa','Оплачено')+'</label><input id="rc_paid" type="number" inputmode="numeric" value="'+(RC.paidAmt||'')+'" oninput="RC.paidAmt=+this.value||0"></div>':'')+
@@ -7219,18 +7225,28 @@ function drawReceipt(){
 window.RCset=function(k,v,redraw){RC[k]=v;if(redraw)drawReceipt();};
 window.RCadd=function(){RC.lines.push({name:'',qty:1,cost:0,price:0});drawReceipt();setTimeout(function(){var a=document.querySelectorAll('.rcl input[list]');if(a.length)a[a.length-1].focus();},100);};
 window.RCdel=function(i){RC.lines.splice(i,1);drawReceipt();};
-window.RCline=function(i,k,v,num){var l=RC.lines[i];l[k]=num?(+v||0):v.trim();
-  if(k==='name'){var p=DB.find(function(x){return x.name===l.name;});if(p&&!l.cost)l.cost=p.cost||0;drawReceipt();return;}
-  var s=document.getElementById('rcs'+i);if(s)s.textContent=N(l.qty*l.cost);
-  var t=document.getElementById('rcTot');if(t)t.textContent=N(RC.lines.reduce(function(a,x){return a+(+x.qty||0)*(+x.cost||0);},0))+' '+cur();};
+function RCrate(){return RC.rate||(window.usdRate?usdRate():0);}
+function RCm(v,full){if(RC.cur!=='usd')return N(v)+(full?' '+cur():'');var r=RCrate(),u='$'+(Math.round(v*100)/100).toLocaleString('en-US');return full&&r?u+' · '+N(Math.round(v*r))+' '+cur():u;}
+window.RCtot=function(){var t=document.getElementById('rcTot');if(t)t.textContent=RCm(RC.lines.reduce(function(a,x){return a+(+x.qty||0)*(+x.cost||0);},0),1);};
+window.RCcur=function(c){if(RC.cur===c)return;var r=RCrate();
+  RC.lines.forEach(function(l){if(!r)return;['cost','price'].forEach(function(k){if(!l[k])return;l[k]=c==='usd'?Math.round(l[k]/r*100)/100:(k==='cost'?usdCost(l[k],r):usdPrice(l[k],r));});});
+  RC.cur=c;drawReceipt();if(c==='usd'&&!r)setTimeout(function(){var x=document.getElementById('rc_rate');if(x)x.focus();},80);};
+window.RCline=function(i,k,v,num){var l=RC.lines[i];l[k]=num?(window.pnum?pnum(v):(+v||0)):v.trim();
+  if(k==='name'){var p=DB.find(function(x){return x.name===l.name;});if(p&&!l.cost){var r=RCrate();l.cost=RC.cur==='usd'?(p.cur==='usd'?(p.cu||0):(r?Math.round((p.cost||0)/r*100)/100:0)):(p.cost||0);}drawReceipt();return;}
+  var s=document.getElementById('rcs'+i);if(s)s.textContent=RCm(l.qty*l.cost);
+  RCtot();};
 window.saveReceipt=function(){
   var lines=RC.lines.filter(function(l){return l.name&&l.qty>0;});
   if(!lines.length){toast(L('Kamida bitta tovar yozing','Добавьте хотя бы один товар'));return;}
   if(!RC.supplierId){toast(L('Yetkazib beruvchini tanlang','Выберите поставщика'));return;}
+  var U=RC.cur==='usd',rate=RCrate();
+  if(U&&!rate){toast(L('Dollar kursini yozing','Впишите курс доллара'));var rr=document.getElementById('rc_rate');if(rr)rr.focus();return;}
+  if(U&&rate!==usdRate()){SHOP.usd=rate;sv('zp_shop',SHOP);if(window.usdApply)usdApply();}
   var total=0,items=[];
+  lines=lines.map(function(l){if(!U)return l;return {name:l.name,qty:l.qty,cost:usdCost(l.cost||0,rate),price:l.price?usdPrice(l.price,rate):0,pu:l.price||0,cu:l.cost||0};});
   lines.forEach(function(l){
     var p=DB.find(function(x){return x.name===l.name;});
-    if(!p){p={id:id(),name:l.name,art:'',cat:'Boshqa',price:l.price||0,cost:l.cost,qty:0,cars:[],img:'',barcode:''};DB.unshift(p);}
+    if(!p){p={id:id(),name:l.name,art:'',cat:'Boshqa',price:l.price||0,cost:l.cost,qty:0,cars:[],img:'',barcode:''};if(U){p.cur='usd';p.pu=l.pu;p.cu=l.cu;}DB.unshift(p);}
     var oq=Math.max(0,p.qty||0);p.cost=Math.round(((oq*(p.cost||0))+(l.qty*l.cost))/(oq+l.qty)); // o'rtacha tan narx
     p.qty=(p.qty||0)+l.qty;if(l.price)p.price=l.price;if(window.usdSync)usdSync(p);
     MOVES.unshift({id:id(),pid:p.id,name:p.name,type:'in',qty:l.qty,date:RC.date,time:nowT(),note:L('Kirim №','Поступление №')+RC.no});
@@ -7879,7 +7895,7 @@ function wantCard(w){
     '<div class="wn-m"><b>'+e(w.text)+'</b><small>'+(w.car?e(w.car)+' · ':'')+ago(w.createdAt)+(open?'':' · '+L('yopilgan','закрыт'))+'</small></div></div>';
   if(!n)h+='<div class="wn-wait">'+(open?L('Do\'konlar javobini kutyapmiz…','Ждём ответы магазинов…'):L('Javob bo\'lmadi','Ответов не было'))+'</div>';
   else h+='<div class="wn-offs">'+w.offers.map(function(o,i){
-    return '<div class="wn-off'+(i===0&&n>1?' best':'')+'"><div class="wo-m"><b>'+e(o.shopName||L('Do\'kon','Магазин'))+(i===0&&n>1?' <em>'+L('eng arzon','дешевле всех')+'</em>':'')+'</b>'+(o.note?'<small>'+e(o.note)+'</small>':'')+'</div><div class="wo-p">'+(o.price?money(o.price):'—')+'</div>'+
+    return '<div class="wn-off'+(i===0&&n>1?' best':'')+'"><div class="wo-m"><b>'+e(o.shopName||L('Do\'kon','Магазин'))+(i===0&&n>1?' <em>'+L('eng arzon','дешевле всех')+'</em>':'')+'</b>'+(o.note?'<small>'+e(o.note)+'</small>':'')+'</div><div class="wo-p">'+(o.price?(o.cur==='usd'&&o.pu?'$'+e(o.pu)+'<small>'+money(o.price)+'</small>':money(o.price)):'—')+'</div>'+
       '<div class="wo-a">'+(o.phone?'<a href="tel:'+e(o.phone)+'">📞</a>':'')+'<button onclick="wantChat(\''+e(o.sid)+'\')">💬</button><button onclick="wantStore(\''+e(o.sid)+'\',\''+e(o.partId||'')+'\')">🏪</button></div></div>';}).join('')+'</div>';
   if(open)h+='<button class="wn-close" onclick="wantClose(\''+e(w.id)+'\')">'+L('Topdim, so\'rovni yopish','Нашёл, закрыть запрос')+'</button>';
   seen[w.id]=n;try{localStorage.setItem('zp_wseen',JSON.stringify(seen));}catch(x){}
@@ -7930,7 +7946,7 @@ function drawShopWants(){
   box.className='wn-shop'+(openB?' open':'');
   box.innerHTML='<button class="wn-sh" onclick="this.parentNode.classList.toggle(\'open\');localStorage.setItem(\'zp_wshop_seen\',Date.now())"><span>📣</span><b>'+L('Mijozlar so\'rovi','Запросы покупателей')+'</b><em>'+l.length+(nw?' · '+nw+' '+L('yangi','новых'):'')+'</em><i>›</i></button><div class="wn-sl">'+
     l.map(function(w){return '<div class="wn-card"><div class="wn-top">'+(w.img?'<img src="'+w.img+'" alt="" onclick="wantImg(\''+e(w.id)+'\')">':'<span class="wn-ic">🔧</span>')+'<div class="wn-m"><b>'+e(w.text)+'</b><small>'+(w.car?'🚗 '+e(w.car)+' · ':'')+(w.city?e(w.city)+' · ':'')+ago(w.createdAt)+'</small></div></div>'+
-      (w.my?'<div class="wn-myoff">✓ '+L('Javob berdingiz: ','Вы ответили: ')+(w.my.price?money(w.my.price):'')+' <button onclick="wantAnswer(\''+e(w.id)+'\')">'+L('O\'zgartirish','Изменить')+'</button></div>':'<button class="wn-ans" onclick="wantAnswer(\''+e(w.id)+'\')">'+L('Menda bor — narx yozish','У меня есть — указать цену')+'</button>')+'</div>';}).join('')+'</div>';
+      (w.my?'<div class="wn-myoff">✓ '+L('Javob berdingiz: ','Вы ответили: ')+(w.my.price?(w.my.cur==='usd'&&w.my.pu?'$'+w.my.pu+' · ':'')+money(w.my.price):'')+' <button onclick="wantAnswer(\''+e(w.id)+'\')">'+L('O\'zgartirish','Изменить')+'</button></div>':'<button class="wn-ans" onclick="wantAnswer(\''+e(w.id)+'\')">'+L('Menda bor — narx yozish','У меня есть — указать цену')+'</button>')+'</div>';}).join('')+'</div>';
   ru(box);
 }
 window.wantImg=function(wid){var w=SW.list.find(function(x){return x.id===wid;});if(!w||!w.img)return;q('modalBox').innerHTML='<img src="'+w.img+'" style="width:100%;border-radius:14px" alt=""><div class="modal-actions"><button class="btn-save" onclick="closeModal()">OK</button></div>';openModal();};
@@ -7940,16 +7956,29 @@ window.wantAnswer=function(wid){
   var cand=DB.filter(function(p){var n=(p.name+' '+p.art+' '+(p.cars||[]).join(' ')).toLowerCase();return p.qty>0&&words.some(function(wd){return n.indexOf(wd.slice(0,5))>=0;});}).slice(0,12);
   q('modalBox').innerHTML='<h3>'+L('Mijozga javob','Ответ покупателю')+'</h3><div class="wn-q"><b>'+e(w.text)+'</b>'+(w.car?'<small>🚗 '+e(w.car)+'</small>':'')+'</div>'+
     (cand.length?'<div class="field"><label>'+L('Omboringizdan tanlang (ixtiyoriy)','Выберите со склада (необязательно)')+'</label><select id="wa_p" onchange="wantPick(this.value)"><option value="">—</option>'+cand.map(function(p){return '<option value="'+e(p.id)+'"'+(my.partId===p.id?' selected':'')+'>'+e(p.name)+' · '+money(p.price)+' · '+p.qty+' '+L('dona','шт')+'</option>';}).join('')+'</select></div>':'')+
-    '<div class="field"><label>'+L('Narxi (so\'m)','Цена (сум)')+'</label><input id="wa_pr" type="text" inputmode="numeric" value="'+(my.price||'')+'" placeholder="150000"></div>'+
+    '<div class="field"><label>'+L('Narxi','Цена')+'</label><div class="pf-inb"><input id="wa_pr" type="text" inputmode="decimal" value="'+(my.cur==='usd'?(my.pu||''):(my.price||''))+'" placeholder="150000"><button type="button" class="cur-t" id="waCur" data-c="'+(my.cur==='usd'?'usd':'uzs')+'" onclick="waCur()">'+(my.cur==='usd'?'$':L('so\'m','сум'))+' ⇄</button></div>'+
+      '<div class="pf-rate" id="waRate" style="display:'+(my.cur==='usd'&&!usdRate()?'flex':'none')+';margin-top:8px"><span>1 $ =</span><input id="wa_rate" type="text" inputmode="decimal" value="'+(usdRate()||'')+'" placeholder="12 800"><span>'+L('so\'m','сум')+'</span><button onclick="usdCbu(\'wa_rate\')">'+L('MB kursi','Курс ЦБ')+'</button></div><div class="wa-conv" id="waConv"></div></div>'+
     '<div class="field"><label>'+L('Izoh','Комментарий')+'</label><input id="wa_n" maxlength="200" value="'+e(my.note||'')+'" placeholder="'+L('masalan: original, Koreya, bugun olib ketsa bo\'ladi','например: оригинал, Корея, можно забрать сегодня')+'"></div>'+
     '<div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">'+L('Bekor','Отмена')+'</button><button class="btn-save" id="waBtn" onclick="wantSend(\''+e(wid)+'\')">'+L('Yuborish','Отправить')+'</button></div>';
   openModal();ru(q('modalBox'));
 };
-window.wantPick=function(pid){var p=DB.find(function(x){return x.id===pid;});if(p&&p.price)q('wa_pr').value=p.price;};
+function waUsd(){var b=q('waCur');return b&&b.dataset.c==='usd';}
+function waRate(){var r=q('wa_rate');return (r&&pnum(r.value))||usdRate();}
+function waConv(){var c=q('waConv');if(!c)return;var v=pnum(q('wa_pr').value),r=waRate();c.textContent=waUsd()&&v&&r?L('Mijoz ko\'radi: $','Покупатель увидит: $')+v+' · '+money(usdPrice(v,r)):'';}
+window.waCur=function(){var b=q('waCur'),u=!waUsd(),r=waRate(),inp=q('wa_pr'),v=pnum(inp.value);
+  b.dataset.c=u?'usd':'uzs';b.textContent=(u?'$':L('so\'m','сум'))+' ⇄';
+  if(v&&r)inp.value=u?Math.round(v/r*100)/100:usdPrice(v,r);
+  q('waRate').style.display=u&&!usdRate()?'flex':'none';inp.placeholder=u?'12':'150000';waConv();};
+document.addEventListener('input',function(ev){if(ev.target&&(ev.target.id==='wa_pr'||ev.target.id==='wa_rate'))waConv();});
+window.wantPick=function(pid){var p=DB.find(function(x){return x.id===pid;});if(!p||!p.price)return;var r=waRate();
+  q('wa_pr').value=waUsd()?(p.cur==='usd'&&p.pu?p.pu:(r?Math.round(p.price/r*100)/100:'')):p.price;waConv();};
 window.wantSend=function(wid){
-  var pr=parseInt(String(q('wa_pr').value).replace(/\D/g,''),10)||0;if(!pr){toast(L('Narxni yozing','Укажите цену'));return;}
+  var raw=pnum(q('wa_pr').value),U=waUsd(),rate=waRate();if(!raw){toast(L('Narxni yozing','Укажите цену'));return;}
+  if(U&&!rate){toast(L('Dollar kursini yozing','Впишите курс доллара'));q('waRate').style.display='flex';q('wa_rate').focus();return;}
+  if(U&&rate!==usdRate()){SHOP.usd=rate;save('zp_shop',SHOP);if(window.usdApply&&usdApply())save('zp_parts',DB);}
+  var pr=U?usdPrice(raw,rate):Math.round(raw);
   var sel=q('wa_p'),pid=sel?sel.value:'',b=q('waBtn');b.disabled=true;
-  var o={shopId:C.uid,shopName:String(SHOP.name||'').slice(0,60),phone:String(SHOP.phone||(session&&session.phone)||''),price:pr,note:(q('wa_n').value||'').trim().slice(0,200),partId:pid||'',at:Date.now()};
+  var o={shopId:C.uid,shopName:String(SHOP.name||'').slice(0,60),phone:String(SHOP.phone||(session&&session.phone)||''),price:pr,note:(q('wa_n').value||'').trim().slice(0,200),partId:pid||'',at:Date.now(),cur:U?'usd':'uzs',pu:U?raw:0};
   F.setDoc(F.doc(C.db,'wants',wid,'offers',C.uid),o).then(function(){var w=SW.list.find(function(x){return x.id===wid;});if(w)w.my=o;closeModal();drawShopWants();toast(L('Javob yuborildi ✓ Mijoz ko\'radi','Ответ отправлен ✓'));})
    .catch(function(err){b.disabled=false;toast(String(err&&err.code).indexOf('permission')>=0?L('Server hali sozlanmagan (qoidalar)','Сервер ещё не настроен (правила)'):L('Yuborilmadi','Не отправлено'));});
 };
