@@ -8294,6 +8294,16 @@ if(typeof window.openHisob==='function'){var _oh=window.openHisob;window.openHis
   g.insertAdjacentHTML('beforeend','<button class="hb-t ob-tile" onclick="openOborot()"><span style="--c:#0f9d7a"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></span><b>'+L('Oborotka','Оборотка')+'</b><small>'+L('Kirim / chiqim / qoldiq','Приход / расход / остаток')+'</small></button>');};}
 window.NK=NK;window.OB=OB;
 /* ---------- 10. PASTGA TORTIB YANGILASH ---------- */
+// yangilangandan keyin o'sha bo'limda qolamiz
+(function(){var st;try{st=JSON.parse(sessionStorage.getItem('zp_ptr')||'null');sessionStorage.removeItem('zp_ptr');}catch(x){}
+  if(!st||!st.id||Date.now()-st.t>30000)return;var m=st.id.match(/^([sc])-(.+)$/);if(!m)return;var n=0;
+  var stop=false,ok=0;document.addEventListener('touchstart',function(){stop=true;},{once:true,passive:true});
+  (function w(){if(stop)return;var el=document.getElementById(st.id);
+    if(el&&el.parentElement&&el.parentElement.offsetParent!==null){
+      if(el.classList.contains('on'))ok++;else{ok=0;var nav=m[1]==='s'?'#shopNav':'#custNav',f=m[1]==='s'?'go':'cgo';
+        var b=document.querySelector(nav+' button[onclick*="'+f+"('"+m[2]+"'"+'"]')||document.createElement('button');
+        try{window[f](m[2],b);}catch(x){}}}
+    if(++n<50&&ok<12)setTimeout(w,150);})();})();
 (function(){
   var el=document.createElement('div');el.id='ptr';el.innerHTML='<i></i>';document.body.appendChild(el);
   var y0=0,x0=0,dy=0,on=false,busy=false,TH=78;
@@ -8311,7 +8321,7 @@ window.NK=NK;window.OB=OB;
     if(dy*0.5<TH*0.6){el.style.cssText='';el.classList.remove('rdy');return;}
     busy=true;el.style.transition='transform .2s';el.style.opacity=1;el.style.transform='translate(-50%,24px)';el.classList.add('spin');
     try{sessionStorage.setItem('zp_sp','1');}catch(x){}
-    var go=function(){location.reload();};
+    var go=function(){try{var sc=[].slice.call(document.querySelectorAll('#shopWrap .screen.on,#custWrap .screen.on')).filter(function(x){return x.offsetParent!==null;})[0];if(sc)sessionStorage.setItem('zp_ptr',JSON.stringify({id:sc.id,t:Date.now()}));}catch(x){}location.reload();};
     if(!navigator.onLine){toast(L('Internet yo\'q','Нет интернета'));setTimeout(done,600);return;}
     var t=setTimeout(go,2500);
     try{navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update();}).catch(function(){}).then(function(){clearTimeout(t);setTimeout(go,350);});}catch(x){clearTimeout(t);setTimeout(go,350);}
