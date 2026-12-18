@@ -6537,7 +6537,7 @@ renderCustOrders=function(){
   if(!C.ok||Date.now()-_rcoT<8000)return;_rcoT=Date.now();
   var mine=ORDERS.filter(function(o){return o.online&&o.shopId&&o.phone===session.phone&&o.status!=='done'&&o.status!=='cancel';});
   if(!mine.length)return;
-  Promise.all(mine.map(function(o){return F.getDoc(F.doc(C.db,'shops',o.shopId,'rows','orders~'+o.id)).then(function(d){if(d.exists()){var v=d.data().v;if(v&&v.status!==o.status){o.status=v.status;o.paid=v.paid;return 1;}}return 0;}).catch(function(){return 0;});}))
+  Promise.all(mine.map(function(o){return F.getDoc(F.doc(C.db,'shops',o.shopId,'rows','orders~'+o.id)).then(function(d){if(d.exists()){var v=d.data().v;var ch=0;if(v&&v.pin&&!o.pin){o.pin=String(v.pin);ch=1;}if(v&&v.status!==o.status){o.status=v.status;o.paid=v.paid;ch=1;}if(ch)return 1;}return 0;}).catch(function(){return 0;});}))
   .then(function(r){if(r.some(Boolean)){C._applying=true;try{_save('zp_orders',ORDERS);}finally{C._applying=false;}_rco();}});
 };
 
@@ -8102,7 +8102,10 @@ window.wantSend=function(wid){
   F.setDoc(F.doc(C.db,'wants',wid,'offers',C.uid),o).then(function(){var w=SW.list.find(function(x){return x.id===wid;});if(w)w.my=o;closeModal();drawShopWants();toast(L('Javob yuborildi ✓ Mijoz ko\'radi','Ответ отправлен ✓'));})
    .catch(function(err){b.disabled=false;toast(String(err&&err.code).indexOf('permission')>=0?L('Server hali sozlanmagan (qoidalar)','Сервер ещё не настроен (правила)'):L('Yuborilmadi','Не отправлено'));});
 };
-if(typeof renderOrders==='function'){var _ro=renderOrders;renderOrders=function(){var r=_ro.apply(this,arguments);try{drawShopWants();loadShopWants().then(drawShopWants).catch(function(){});}catch(x){}return r;};}
+// kod chiqmasdan oldin berilgan faol zakazlarga ham kod beramiz (mijoz ilovasi uni serverdan oladi)
+function pinBackfill(){if(isCust()||typeof newPin!=='function')return;var n=0;ORDERS.forEach(function(o){if(o.online&&!o.pin&&o.status!=='done'&&o.status!=='cancel'){o.pin=newPin();n++;}});if(n)save('zp_orders',ORDERS);}
+setTimeout(pinBackfill,6000);
+if(typeof renderOrders==='function'){var _ro=renderOrders;renderOrders=function(){var r=_ro.apply(this,arguments);try{pinBackfill();}catch(x){}try{drawShopWants();loadShopWants().then(drawShopWants).catch(function(){});}catch(x){}return r;};}
 setTimeout(function(){if(isCust()||!C||!C.uid)return;loadShopWants(true).then(function(l){var seen=+(localStorage.getItem('zp_wshop_seen')||0),n=l.filter(function(w){return w.createdAt>seen&&!w.my;}).length;
   if(n){var b=document.querySelectorAll('#shopNav button')[3];if(b&&!b.querySelector('.wn-dot'))b.insertAdjacentHTML('beforeend','<i class="wn-dot"></i>');}}).catch(function(){});},5000);
 
