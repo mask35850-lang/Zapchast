@@ -1894,6 +1894,19 @@ html:not([data-theme="light"]):not(.has-sess):has(#loginScreen:not(.hide)){backg
 html.has-sess #loginScreen{visibility:hidden!important;}
 html.has-sess:not([data-theme="light"]),html.has-sess:not([data-theme="light"]) body{background:#0a121e!important;}
 html.has-sess[data-theme="light"],html.has-sess[data-theme="light"] body{background:#f0f4f9!important;}
+/* olib ketish kodi */
+.pin-box{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--fld);}
+.pin-box.rdy{background:linear-gradient(135deg,rgba(22,163,74,.14),rgba(10,102,229,.1));}
+.pin-box small{display:block;font-size:13px;font-weight:800;color:var(--chrome);}.pin-box span{display:block;font-size:11px;color:var(--smoke);margin-top:2px;line-height:1.3;}
+.pin-box b{flex:none;font-size:26px;font-weight:800;letter-spacing:1px;color:var(--amber);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.pin-ask{font-size:13px;color:var(--smoke);line-height:1.5;margin:-4px 0 12px;}.pin-ask b{color:var(--chrome);}
+.pin-who{background:var(--fld);border-radius:12px;padding:10px 12px;margin-bottom:14px;}.pin-who b{display:block;font-size:15px;}.pin-who span{font-size:12px;color:var(--smoke);}
+.pin-in{display:block;width:100%;height:68px!important;border-radius:16px;border:2px solid var(--line);background:var(--fld);text-align:center;font:inherit;font-size:34px!important;font-weight:800;letter-spacing:14px;color:var(--chrome);padding:0 0 0 14px!important;}
+.pin-in:focus{border-color:var(--amber);outline:none;}
+.pin-in.bad{border-color:#e11d48;animation:pinShake .35s;}
+@keyframes pinShake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.pin-err{min-height:18px;font-size:12px;font-weight:700;color:#e11d48;margin:8px 0 4px;text-align:center;}
+.pin-skip{display:block;width:100%;margin-top:10px;border:none;background:none;font:inherit;font-size:13px;color:var(--smoke);text-decoration:underline;padding:8px;}
 
 </style>
 </head>
@@ -2511,7 +2524,7 @@ const RU_DICT={"Ovoz bilan":"Голосом","Shablonni to'ldirish":"Запол�
 "Buyurtmalarim":"Мои заказы","Hali buyurtma bermagansiz":"Вы ещё не делали заказов",
 "birinchi mashina bo'yicha katalog saralanadi.":"каталог сортируется по первой машине.",
 "⭐ birinchi mashina bo'yicha katalog saralanadi.":"⭐ каталог сортируется по первой машине.",
-"Tungi rejim":"Тёмный режим","Chakana narx":"Розничная цена","Ulgurji narx":"Оптовая цена","(ixtiyoriy — optom sotganda)":"(необязательно — при продаже оптом)","$ dollar":"$ доллар","MB kursi":"Курс ЦБ","Dollar kursi":"Курс доллара","💵 Dollar kursi":"💵 Курс доллара","Dollar kursini yozing":"Впишите курс доллара",
+"Tungi rejim":"Тёмный режим","Olib ketish kodi":"Код получения","Qabul qilish kodi":"Код получения","Tovarni olayotganda sotuvchiga ayting":"Назовите продавцу при получении","Tovar tayyor bo'lganda sotuvchiga aytasiz":"Назовёте продавцу, когда товар будет готов","🔐 Mijoz kodi":"🔐 Код покупателя","Tasdiqlash":"Подтвердить","Mijoz kodni ko'rsata olmayapti":"Покупатель не может показать код","Kod noto'g'ri. Mijozdan qayta so'rang.":"Неверный код. Спросите у покупателя ещё раз.","Kod yana noto'g'ri. Bu boshqa odam bo'lishi mumkin — tovarni bermang.":"Код снова неверный. Возможно, это другой человек — не выдавайте товар.","Chakana narx":"Розничная цена","Ulgurji narx":"Оптовая цена","(ixtiyoriy — optom sotganda)":"(необязательно — при продаже оптом)","$ dollar":"$ доллар","MB kursi":"Курс ЦБ","Dollar kursi":"Курс доллара","💵 Dollar kursi":"💵 Курс доллара","Dollar kursini yozing":"Впишите курс доллара",
 "Dollar kursini yozing — narx so'mga o'zi aylanadi":"Впишите курс доллара — цена сама переведётся в сумы","Mijoz ko'radi:":"Покупатель видит:",
 "Dollarda yozilgan tovarlar narxi shu kurs bo'yicha so'mga aylanadi. Mijoz so'mda ko'radi.":"Цены товаров в долларах переводятся в сумы по этому курсу. Покупатель видит цену в сумах.",
 "Hozircha dollarda tovar yo'q. Tovar qo'shganda «$ dollar» ni tanlang.":"Пока нет товаров в долларах. При добавлении товара выберите «$ доллар».","Kunduzgi rejim":"Светлый режим",
@@ -5044,9 +5057,10 @@ function openOrderDetail(oid){
     <button class="prof-btn" style="margin-top:8px;" onclick="closeModal()">Yopish</button>`;
   openModal();
 }
-function advanceOrder(oid){
+function advanceOrder(oid,pinOk){
   const o=ORDERS.find(x=>x.id===oid);if(!o)return;
   const s=ostat(o);if(!s.next)return;
+  if(s.next==='done'&&o.pin&&!pinOk){askPin(oid);return;}
   // "ready"dan "done"ga o'tganda ombordan kamaytirish
   if(o.status==='ready'&&s.next==='done'&&!o.stockCut){
     o.items.forEach(i=>{const p=DB.find(x=>x.id===i.pid);if(p)p.qty=Math.max(0,p.qty-i.qty);});
@@ -5063,6 +5077,33 @@ function advanceOrder(oid){
   save('zp_orders',ORDERS);openOrderDetail(oid);renderOrders();renderAll();
   toast(ostatLabel(o)+' ✓');
 }
+// tovarni berishdan oldin mijozning kodini tekshirish
+let _pinTry=0;
+function askPin(oid){
+  const o=ORDERS.find(x=>x.id===oid);if(!o)return;_pinTry=0;
+  document.getElementById('modalBox').innerHTML=`<h3>🔐 Mijoz kodi</h3>
+    <div class="pin-ask">${tr2("Tovarni berishdan oldin mijozdan <b>4 xonali kodni</b> so'rang. Kod uning ilovasida, «Zakazlarim» bo'limida turadi.","Перед выдачей спросите у покупателя <b>4-значный код</b>. Он в его приложении, в разделе «Мои заказы».")}</div>
+    <div class="pin-who"><b>${o.name||''}</b><span>#${o.id} · ${money(o.total)}</span></div>
+    <input id="pin_in" class="pin-in" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="• • • •" oninput="this.value=this.value.replace(/\\D/g,'');if(this.value.length===4)checkPin('${oid}')">
+    <div class="pin-err" id="pinErr"></div>
+    <div class="modal-actions"><button class="btn-cancel" onclick="openOrderDetail('${oid}')">Ortga</button><button class="btn-save" onclick="checkPin('${oid}')">Tasdiqlash</button></div>
+    <button class="pin-skip" onclick="skipPin('${oid}')">Mijoz kodni ko'rsata olmayapti</button>`;
+  openModal();setTimeout(()=>{const i=document.getElementById('pin_in');if(i)i.focus();},350);
+}
+function checkPin(oid){
+  const o=ORDERS.find(x=>x.id===oid),inp=document.getElementById('pin_in');if(!o||!inp)return;
+  if(inp.value.length<4){inp.focus();return;}
+  if(inp.value===String(o.pin)){o.pinAt=Date.now();advanceOrder(oid,true);return;}
+  _pinTry++;inp.value='';inp.classList.remove('bad');void inp.offsetWidth;inp.classList.add('bad');
+  const e=document.getElementById('pinErr');if(e){e.textContent=_pinTry>=3?'Kod yana noto\'g\'ri. Bu boshqa odam bo\'lishi mumkin — tovarni bermang.':'Kod noto\'g\'ri. Mijozdan qayta so\'rang.';ruTranslate(e);}
+  inp.focus();
+}
+function skipPin(oid){
+  const o=ORDERS.find(x=>x.id===oid);if(!o)return;
+  if(!confirm(tr2('Kodsiz berasizmi? Avval mijozning telefon raqamini tekshiring: ','Выдать без кода? Сначала проверьте номер телефона покупателя: ')+(o.phone||'')))return;
+  o.noPin=true;advanceOrder(oid,true);
+}
+function tr2(u,r){return SHOP.lang==='ru'?r:u;}
 function setPaid(oid,v){const o=ORDERS.find(x=>x.id===oid);o.paid=v;save('zp_orders',ORDERS);openOrderDetail(oid);renderOrders();toast(v?'To\'landi deb belgilandi':'To\'lanmadi');}
 function showOrderMap(oid){
   const o=ORDERS.find(x=>x.id===oid);if(!o||!o.lat)return;
@@ -5667,7 +5708,7 @@ function placeOrder(){
   const ids=Object.keys(custCart).filter(k=>custCart[k]>0);
   if(!ids.length){toast('Savat bo\'sh');return;}
   let total=0;const items=ids.map(pid=>{const p=findCartPart(pid);total+=p.price*custCart[pid];return{pid,name:p.name,qty:custCart[pid],price:p.price};});
-  const order={id:id(),name,phone,note:val('o_note').trim(),items,total,status:'new',created:today(),paid:false};
+  const order={id:id(),name,phone,note:val('o_note').trim(),items,total,status:'new',created:today(),paid:false,pin:newPin()};
   if(_tmpDel){
     order.delivery=true;order.deliveryPrice=(SHOP.delivery&&SHOP.delivery.price)||0;
     const sel=document.getElementById('o_addr');
@@ -5681,6 +5722,9 @@ function placeOrder(){
   custCart={};_tmpDel=0;_tmpAddrLat=null;_tmpAddrLng=null;_tmpMapAddr='';closeModal();updateCustBadge();renderCustCart();
   toast('Buyurtma yuborildi! Do\'kon aloqaga chiqadi ✓');
 }
+function newPin(){return String(1000+Math.floor(Math.random()*9000));}
+function pinBlock(o){if(!o.pin||o.status==='done'||o.status==='cancel')return '';const rdy=o.status==='ready';
+  return `<div class="pin-box${rdy?' rdy':''}"><div><small>${o.delivery?'Qabul qilish kodi':'Olib ketish kodi'}</small><span>${rdy?'Tovarni olayotganda sotuvchiga ayting':'Tovar tayyor bo\'lganda sotuvchiga aytasiz'}</span></div><b>${o.pin.split('').join(' ')}</b></div>`;}
 function renderCustOrders(){
   const el=document.getElementById('custOrders');
   const mine=ORDERS.filter(o=>o.phone===session.phone);
@@ -5691,6 +5735,7 @@ function renderCustOrders(){
     return `<div class="order-card">
     <div class="oh"><span class="oid">#${o.id}</span><span class="badge ${s.cls}">${ostatLabel(o).toUpperCase()}</span></div>
     ${prog}
+    ${pinBlock(o)}
     <div class="oitems" style="margin-top:8px;">${o.items.map(i=>i.name+' × '+i.qty).join('<br>')}</div>
     <div class="ofoot"><span class="osum">${money(o.total+(o.delivery&&o.deliveryPrice?o.deliveryPrice:0))}</span><span style="font-size:11px;color:${o.paid?'var(--green)':'var(--smoke)'};">${o.delivery?'🚚 Yetkazish':'🏪 Olib ketish'}${o.paid?' · ✓ To\'landi':''}</span></div>
   </div>`;}).join('');
@@ -6469,7 +6514,7 @@ placeOrder=function(){
   var note=val('o_note').trim(),jobs=[],mine=[];
   Object.keys(groups).forEach(function(sid){
     var total=0,items=groups[sid].map(function(p){total+=p.price*custCart[p.id];return {pid:p.id,name:p.name,qty:custCart[p.id],price:p.price};});
-    var o={id:id(),name:name,phone:phone,note:note,items:items,total:total,status:'new',created:today(),paid:false,shopId:sid,shopName:groups[sid][0]._shopName||'',online:true};
+    var o={id:id(),name:name,phone:phone,note:note,items:items,total:total,status:'new',created:today(),paid:false,shopId:sid,shopName:groups[sid][0]._shopName||'',online:true,pin:newPin()};
     if(_tmpDel){o.delivery=true;o.deliveryPrice=0;o.addr=addr;if(_tmpAddrLat){o.lat=_tmpAddrLat;o.lng=_tmpAddrLng;}}
     jobs.push(F.setDoc(F.doc(C.db,'shops',sid,'rows','orders~'+o.id),{k:'orders',v:clean(o),t:Date.now(),u:Date.now()}));
     mine.push(o);
@@ -8522,6 +8567,7 @@ T.ccart={name:['Savat','Корзина'],pre:function(){try{closeModal();cgo('ca
 ]};
 T.cord={name:['Buyurtmalarim','Мои заказы'],pre:function(){try{closeModal();cgo('myorders',document.querySelectorAll('#custNav button')[2]);}catch(e){}},steps:[
  ['#wnMine','So\'rovlarim','Мои запросы','«Topolmadim» so\'rovlaringiz va do\'konlar javobi: narx, izoh, qo\'ng\'iroq va chat. Eng arzoni yashil bilan belgilanadi.','Ваши запросы «Не нашёл» и ответы магазинов: цена, комментарий, звонок и чат. Самый дешёвый отмечен зелёным.'],
+ ['#custOrders .pin-box','Olib ketish kodi','Код получения','Har bir buyurtmaning 4 xonali kodi bor. Tovarni olayotganda shu kodni sotuvchiga aytasiz — tovar faqat sizga beriladi. Kodni boshqalarga bermang.','У каждого заказа есть 4-значный код. Назовите его продавцу при получении — товар выдадут только вам. Никому не сообщайте код.'],
  ['#custOrders','Buyurtmalarim','Мои заказы','Bergan buyurtmalaringiz va holati: yangi, qabul qilindi, tayyor, berildi. Bossangiz, tafsiloti va do\'kon bilan aloqa ochiladi.','Ваши заказы и их статус: новый, принят, готов, выдан. Нажмите — откроются подробности и связь с магазином.']
 ]};
 
