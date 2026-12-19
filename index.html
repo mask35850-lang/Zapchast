@@ -1949,6 +1949,14 @@ html.has-sess[data-theme="light"],html.has-sess[data-theme="light"] body{backgro
 .ar-x button{min-height:48px;border:none;border-radius:12px;background:var(--fld);font:inherit;font-size:14px;font-weight:700;color:var(--chrome);text-align:left;padding:0 14px;}
 .ar-x .x-top{background:rgba(255,207,61,.3);}.ar-x .x-del{color:#c0262d;background:rgba(192,38,45,.08);margin-top:8px;}
 #topSlots,#tpSlots{background:none!important;padding:0!important;margin:0 0 4px!important;}
+/* xayriya */
+.dn-row .tr-hi{background:rgba(225,29,72,.1)!important;font-size:18px;}
+.dn-top{text-align:center;}.dn-h{width:64px;height:64px;border-radius:50%;background:rgba(225,29,72,.1);font-size:30px;display:grid;place-items:center;margin:4px auto 10px;}
+.dn-top h3{margin:0 0 8px;}.dn-top p{font-size:14px;line-height:1.5;color:var(--smoke);margin:0 0 14px;}
+.dn-am{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:6px;}.dn-am span{font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;background:var(--fld);color:var(--chrome);}
+.dn-note{font-size:12px;color:var(--smoke);text-align:center;line-height:1.45;margin:14px 0;}
+.tr-help.dn-row{background:var(--card,#fff)!important;box-shadow:0 2px 10px rgba(16,32,47,.06)!important;margin-top:10px;}
+.tr-help.dn-row b{color:var(--chrome)!important;}.tr-help.dn-row small{color:var(--smoke)!important;}.tr-help.dn-row .tr-hc{color:var(--smoke)!important;}
 
 </style>
 </head>
@@ -6645,9 +6653,10 @@ var _rsp=renderShopProfile;
 renderShopProfile=function(){_rsp.apply(this,arguments);try{injectProfile();}catch(e){}};
 
 /* TOP to'lov oynasi — do'kon TOP va tovar TOP uchun bitta ko'rinish: narx → karta → "To'ladim" */
-function payParts(){var raw=String(C.settings.payInfo||'').trim(),m=raw.match(/\d[\d ]{11,}\d/),num=m?m[0].replace(/\s/g,''):'';
+function payParts(src){var raw=String(src!=null?src:(C.settings.payInfo||'')).trim(),m=raw.match(/\d[\d ]{11,}\d/),num=m?m[0].replace(/\s/g,''):'';
   var rest=num?raw.replace(m[0],'\n').split('\n').map(function(x){return x.replace(/^[\s:,\-–—]+|[\s:,\-–—(]+$/g,'').trim();}).filter(Boolean).join('\n'):raw;
   return {raw:raw,num:num,fmt:num.replace(/(.{4})/g,'$1 ').trim(),rest:rest};}
+window.payParts=payParts;
 window.topCopy=function(){var p=payParts(),t=p.num||p.raw;if(!t)return;var ok=function(){toast(LA('Nusxalandi ✓','Скопировано ✓'));var b=document.getElementById('tsCopy');if(b){b.classList.add('ok');b.textContent=LA('Nusxalandi ✓','Скопировано ✓');}};
   try{navigator.clipboard.writeText(t).then(ok,function(){});}catch(x){}};
 window.topSheet=function(o){
@@ -6712,7 +6721,7 @@ window.admTab=function(t){
       return '<div class="adm-row v2'+(bl?' bl':'')+(op?' open':'')+'"><button class="ar-h" onclick="admOpen(\''+s.id+'\')"><div class="ar-m"><b>'+esc(s.name||'Nomsiz')+(top?' <span class="store-badge store-top">'+(qd?LA('Navbat: ','Очередь: ')+dIn(shopFrom(s))+'k':'TOP '+dleft(s.topUntil)+'k')+'</span>':'')+(bl?' <span class="ar-s no">'+LA('Bloklangan','Заблокирован')+'</span>':'')+(s.id===C.uid?' <span class="ar-s ok">'+LA('Sizniki','Ваш')+'</span>':'')+'</b><small>'+esc(s.phone||'')+' · '+(s.partsCount||0)+' '+LA('tovar','товаров')+'</small></div><i>›</i></button>'+
       (op?'<div class="ar-x"><button class="x-top" onclick="admTop(\''+s.id+'\')">⭐ '+(top?LA('TOP\'ni 7 kunga uzaytirish','Продлить ТОП на 7 дней'):LA('TOP yoqish (7 kun, bepul)','Включить ТОП (7 дней, бесплатно)'))+'</button><button onclick="admBlock(\''+s.id+'\','+(bl?0:1)+')">'+(bl?'🔓 '+LA('Blokdan chiqarish','Разблокировать'):'🚫 '+LA('Bloklash','Заблокировать'))+'</button>'+(s.id===C.uid?'':'<button class="x-del" onclick="admDel(\''+s.id+'\')">🗑 '+LA('Do\'konni o\'chirish','Удалить магазин')+'</button>')+'</div>':'')+'</div>';}).join(''):'<div class="adm-load">Do\'kon yo\'q</div>';
   }else{
-    b.innerHTML='<div class="field"><label>TOP uchun to\'lov ma\'lumoti (sotuvchilar ko\'radi)</label><textarea id="adm_pay" rows="4" placeholder="masalan: Click/Payme: +998 90 123 45 67 (Ism)&#10;Karta: 8600 ...">'+esc(C.settings.payInfo||'')+'</textarea></div><div class="field"><label>Telegram bot server manzili</label><input id="adm_bot" inputmode="url" autocapitalize="off" placeholder="https://zapchast-bot....workers.dev" value="'+esc(C.settings.botUrl||'')+'"></div><div class="field-row"><div class="field"><label>Bir vaqtda TOP do\'kon</label><input id="adm_mxs" type="number" inputmode="numeric" value="'+tMax('shops')+'"></div><div class="field"><label>Bir vaqtda TOP tovar</label><input id="adm_mxp" type="number" inputmode="numeric" value="'+tMax('parts')+'"></div></div><div class="top-slot">'+LA('Hozir band','Сейчас занято')+': '+LA('do\'kon','магазины')+' <b>'+(tMax('shops')-topFree(topIv(ADM.shops,'shops'),tMax('shops')))+'/'+tMax('shops')+'</b> · '+LA('tovar','товары')+' <b>'+(tMax('parts')-topFree(topIv(ADM.shops,'parts'),tMax('parts')))+'/'+tMax('parts')+'</b>. '+LA('Joy to\'lsa, yangi TOP navbat bilan boshlanadi.','Если мест нет, новый ТОП встаёт в очередь.')+'</div><button class="big-btn" onclick="admSaveSet()">Saqlash</button>';
+    b.innerHTML='<div class="field"><label>TOP uchun to\'lov ma\'lumoti (sotuvchilar ko\'radi)</label><textarea id="adm_pay" rows="4" placeholder="masalan: Click/Payme: +998 90 123 45 67 (Ism)&#10;Karta: 8600 ...">'+esc(C.settings.payInfo||'')+'</textarea></div><div class="field"><label>'+LA('Xayriya (donat) uchun karta — bo\'sh qolsa, yuqoridagi karta ishlatiladi','Карта для донатов — если пусто, используется карта выше')+'</label><textarea id="adm_don" rows="2" placeholder="8600 ...">'+esc(C.settings.donateInfo||'')+'</textarea></div><div class="field"><label>Telegram bot server manzili</label><input id="adm_bot" inputmode="url" autocapitalize="off" placeholder="https://zapchast-bot....workers.dev" value="'+esc(C.settings.botUrl||'')+'"></div><div class="field-row"><div class="field"><label>Bir vaqtda TOP do\'kon</label><input id="adm_mxs" type="number" inputmode="numeric" value="'+tMax('shops')+'"></div><div class="field"><label>Bir vaqtda TOP tovar</label><input id="adm_mxp" type="number" inputmode="numeric" value="'+tMax('parts')+'"></div></div><div class="top-slot">'+LA('Hozir band','Сейчас занято')+': '+LA('do\'kon','магазины')+' <b>'+(tMax('shops')-topFree(topIv(ADM.shops,'shops'),tMax('shops')))+'/'+tMax('shops')+'</b> · '+LA('tovar','товары')+' <b>'+(tMax('parts')-topFree(topIv(ADM.shops,'parts'),tMax('parts')))+'/'+tMax('parts')+'</b>. '+LA('Joy to\'lsa, yangi TOP navbat bilan boshlanadi.','Если мест нет, новый ТОП встаёт в очередь.')+'</div><button class="big-btn" onclick="admSaveSet()">Saqlash</button>';
   }
 };
 
@@ -6839,7 +6848,7 @@ window.admSaveSet=function(){
   var v=val('adm_pay'),bu=(val('adm_bot')||'').trim().replace(/\/+$/,'');
   if(bu&&!/^https:\/\/[^\s]+$/.test(bu)){toast('Manzil https:// bilan boshlanishi kerak');return;}
   var mxs=Math.max(1,parseInt(val('adm_mxs'),10)||TOPMAX.shops),mxp=Math.max(1,parseInt(val('adm_mxp'),10)||TOPMAX.parts);
-  F.setDoc(F.doc(C.db,'settings','main'),{payInfo:v,botUrl:bu,topMaxShops:mxs,topMaxParts:mxp,updatedAt:Date.now()},{merge:true}).then(function(){C.settings.payInfo=v;C.settings.botUrl=bu;C.settings.topMaxShops=mxs;C.settings.topMaxParts=mxp;toast('Saqlandi ✓');tgCheck();}).catch(function(e){toast('Xato: '+(e.code||e.message));});
+  F.setDoc(F.doc(C.db,'settings','main'),{payInfo:v,donateInfo:(val('adm_don')||'').trim(),botUrl:bu,topMaxShops:mxs,topMaxParts:mxp,updatedAt:Date.now()},{merge:true}).then(function(){C.settings.payInfo=v;C.settings.donateInfo=(val('adm_don')||'').trim();C.settings.botUrl=bu;C.settings.topMaxShops=mxs;C.settings.topMaxParts=mxp;toast('Saqlandi ✓');tgCheck();}).catch(function(e){toast('Xato: '+(e.code||e.message));});
 };
 
 /* ---------- start ---------- */
@@ -8456,6 +8465,26 @@ window.NK=NK;window.OB=OB;
   },{passive:true});
 })();
 
+
+/* ---------- 11. LOYIHANI QO'LLAB-QUVVATLASH (ixtiyoriy xayriya) ---------- */
+function donSrc(){var st=(C&&C.settings)||{};return String(st.donateInfo||st.payInfo||'').trim();}
+window.openDonate=function(){
+  var p=window.payParts?payParts(donSrc()):{raw:donSrc(),num:'',fmt:'',rest:donSrc()};
+  var pay=p.raw?(p.num?'<div class="ts-card"><span>'+e(p.fmt)+'</span><button id="dnCopy" onclick="donCopy()">'+L('Karta raqamini nusxalash','Скопировать номер карты')+'</button></div>'+(p.rest?'<div class="ts-rest">'+e(p.rest).replace(/\n/g,'<br>')+'</div>':''):'<div class="ts-rest big">'+e(p.raw).replace(/\n/g,'<br>')+'</div>'):'<div class="ts-rest">'+L('Karta ma\'lumoti tez orada qo\'shiladi.','Реквизиты скоро появятся.')+'</div>';
+  q('modalBox').innerHTML='<div class="dn-top"><div class="dn-h">❤️</div><h3>'+L('Loyihani qo\'llab-quvvatlang','Поддержите проект')+'</h3>'+
+    '<p>'+L('CarMart hamma uchun bepul. Ilova sizga foyda bergan bo\'lsa, uning rivojiga hissa qo\'shishingiz mumkin — bu mablag\' yangi imkoniyatlar va server xarajatlariga ketadi.','CarMart бесплатен для всех. Если приложение вам полезно, вы можете помочь его развитию — средства идут на новые функции и серверы.')+'</p></div>'+
+    '<div class="dn-am"><span>10 000</span><span>20 000</span><span>50 000</span><span>'+L('istalgan summa','любая сумма')+'</span></div>'+pay+
+    '<div class="dn-note">'+L('Bu ixtiyoriy. To\'lamasangiz ham ilovaning hamma imkoniyati ochiq qoladi.','Это добровольно. Все возможности приложения остаются доступны и без оплаты.')+'</div>'+
+    '<button class="big-btn" onclick="closeModal();toast(\''+L('Rahmat! ❤️','Спасибо! ❤️')+'\')">'+L('Yopish','Закрыть')+'</button>';
+  openModal();
+};
+window.donCopy=function(){var p=window.payParts?payParts(donSrc()):{num:'',raw:donSrc()},t=p.num||p.raw;try{navigator.clipboard.writeText(t).then(function(){toast(L('Nusxalandi ✓','Скопировано ✓'));var b=q('dnCopy');if(b){b.classList.add('ok');b.textContent=L('Nusxalandi ✓','Скопировано ✓');}},function(){});}catch(x){}};
+function donRow(){['shopProfileBody','custProfileBody'].forEach(function(id){var b=q(id);if(!b||b.querySelector('.dn-row')||!donSrc())return;
+  var at=b.querySelector('.tr-help')||b.querySelector('.mgrp');if(!at)return;
+  var d=document.createElement('div');d.className='tr-help dn-row';d.setAttribute('onclick','openDonate()');
+  d.innerHTML='<span class="tr-hi">❤️</span><span class="tr-ht"><b>'+L('Loyihani qo\'llab-quvvatlash','Поддержать проект')+'</b><small>'+L('Ilova rivojiga hissa qo\'shing','Помогите развитию приложения')+'</small></span><span class="tr-hc">›</span>';
+  at.parentNode.insertBefore(d,at.nextSibling);});}
+setInterval(function(){try{donRow();}catch(x){}},1200);
 window.__extra={same:same,qaFind:qaFind,guess:guess,catOf:catOf,daySig:daySig,sw:function(l){SW.list=l;SW.frozen=1;drawShopWants();},mw:function(l){l.forEach(function(w){WC[w.id]=w;});localStorage.setItem('zp_wants',JSON.stringify(l.map(function(w){return w.id;})));drawMyWants();}};
 })();
 
