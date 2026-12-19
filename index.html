@@ -1950,6 +1950,26 @@ html.has-sess[data-theme="light"],html.has-sess[data-theme="light"] body{backgro
 .ar-x .x-top{background:rgba(255,207,61,.3);}.ar-x .x-del{color:#c0262d;background:rgba(192,38,45,.08);margin-top:8px;}
 #topSlots,#tpSlots{background:none!important;padding:0!important;margin:0 0 4px!important;}
 .ts-thx{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(225,29,72,.07);font-size:13px;line-height:1.45;color:var(--chrome);margin-bottom:14px;}.ts-thx span{font-size:20px;flex:none;}
+/* ===== banner reklama ===== */
+.bn-car{position:relative;margin:12px 0 0;border-radius:18px;overflow:hidden;box-shadow:var(--gl-sh);background:var(--fld);}
+.bn-tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;}.bn-tr::-webkit-scrollbar{display:none;}
+.bn-sl{flex:0 0 100%;scroll-snap-align:start;cursor:pointer;}.bn-sl img{display:block;width:100%;aspect-ratio:5/2;object-fit:cover;}
+.bn-car>i,.bn-pv>i{position:absolute;right:8px;top:8px;background:rgba(16,32,47,.55);color:#fff;font:600 10px/1 -apple-system,system-ui,sans-serif;font-style:normal;padding:4px 7px;border-radius:7px;}
+.bn-dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px;pointer-events:none;}
+.bn-dots span{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 2px rgba(0,0,0,.4);transition:width .25s,background .25s;}.bn-dots span.on{width:18px;border-radius:4px;background:#fff;}
+.bn-pv{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:5/2;background:var(--fld);border:1.5px dashed var(--line);display:grid;place-items:center;margin:4px 0 10px;}
+.bn-pv.has{border:none;box-shadow:0 4px 14px rgba(16,32,47,.12);}.bn-pv img{width:100%;height:100%;object-fit:cover;display:block;}
+.bn-pv span{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--smoke);text-align:center;padding:0 16px;}
+.bn-pick{margin-bottom:8px;}
+.bn-st{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;}.bn-st div{background:var(--fld);border-radius:14px;padding:14px;text-align:center;}
+.bn-st b{display:block;font-size:26px;font-weight:800;color:var(--amber);}.bn-st span{font-size:12px;color:var(--smoke);}
+.cp-bn .cp-ic{background:rgba(10,102,229,.12)!important;color:var(--amber)!important;}
+.aq-k.b{background:rgba(124,58,237,.12);color:#6d28d9;}
+.aq-bn{margin-top:10px;border-radius:12px;overflow:hidden;}.aq-bn img{display:block;width:100%;aspect-ratio:5/2;object-fit:cover;}
+.bn-adm{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);}
+.bn-ar{display:flex;align-items:center;gap:10px;padding:8px 0;}.bn-ar img{flex:none;width:84px;aspect-ratio:5/2;object-fit:cover;border-radius:8px;}
+.bn-ar div{flex:1;min-width:0;}.bn-ar b{display:block;font-size:14px;color:var(--chrome);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.bn-ar small{font-size:12px;}
+.bn-ar button{flex:none;border:none;background:none;color:#c0262d;font:inherit;font-size:13px;font-weight:600;padding:8px;}
 
 </style>
 </head>
@@ -6657,7 +6677,7 @@ window.topSheet=function(o){
   var pay=p.raw?(p.num?'<div class="ts-card"><span>'+esc(p.fmt)+'</span><button id="tsCopy" onclick="topCopy()">'+LA('Nusxalash','Копировать')+'</button></div>'+(p.rest?'<div class="ts-rest">'+esc(p.rest).replace(/\n/g,'<br>')+'</div>':''):'<div class="ts-rest big">'+esc(p.raw).replace(/\n/g,'<br>')+'</div><button id="tsCopy" class="ts-cp2" onclick="topCopy()">'+LA('Nusxalash','Копировать')+'</button>'):'<div class="ts-rest">'+LA('To\'lov ma\'lumoti tez orada qo\'shiladi. Administrator bilan bog\'laning.','Реквизиты скоро появятся. Свяжитесь с администратором.')+'</div>';
   document.getElementById('modalBox').innerHTML='<h3>'+o.title+'</h3>'+
     '<div class="ts-hero">'+(o.img?'<div class="ts-img">'+o.img+'</div>':'')+'<div class="ts-hm"><small>'+o.sub+'</small><b>'+fmt(o.price)+' <i>'+LA('so\'m','сум')+'</i></b><span>'+o.days+' '+LA('kun','дн.')+' · '+o.benefit+'</span></div></div>'+
-    (o.status||'')+
+    (o.status||'')+(o.pre||'')+
     '<div class="ts-steps">'+
       '<div class="ts-st"><em>1</em><div><b>'+LA('Shu kartaga '+fmt(o.price)+' so\'m o\'tkazing','Переведите '+fmt(o.price)+' сум на эту карту')+'</b>'+pay+'</div></div>'+
       '<div class="ts-st"><em>2</em><div><b>'+LA('Pastdagi «To\'ladim» tugmasini bosing','Нажмите «Оплатил» ниже')+'</b><input id="'+o.noteId+'" class="ts-note" maxlength="120" placeholder="'+LA('Izoh (ixtiyoriy): soat yoki chek raqami','Комментарий (необязательно): время или номер чека')+'"></div></div>'+
@@ -6747,12 +6767,13 @@ function admReqList(){
   return l.map(function(r){
     var part=r.kind==='part',sh=ADM.shops.find(function(x){return x.id===r.shopId;})||{},tel=String(r.phone||sh.phone||'').replace(/[^\d+]/g,''),tgu=String(sh.telegram||'').replace(/^@/,'').replace(/^https?:\/\/t\.me\//,'').replace(/[^\w]/g,'');
     var dup=r.status==='pending'&&pendCnt[pk(r)]>1,n=okCnt[r.shopId]||0;
-    var h='<div class="aq '+esc(r.status)+'"><div class="aq-top"><span class="aq-k '+(part?'p':'s')+'">'+(part?LA('TOVAR TOP','ТОП ТОВАР'):LA('DO\'KON TOP','ТОП МАГАЗИН'))+'</span>'+
+    var h='<div class="aq '+esc(r.status)+'"><div class="aq-top"><span class="aq-k '+(r.kind==='banner'?'b':part?'p':'s')+'">'+(r.kind==='banner'?LA('BANNER','БАННЕР'):part?LA('TOVAR TOP','ТОП ТОВАР'):LA('DO\'KON TOP','ТОП МАГАЗИН'))+'</span>'+
       (n?'<span class="aq-n">'+LA(n+' marta olgan','покупал '+n+' раз')+'</span>':'<span class="aq-n new">'+LA('Yangi mijoz','Новый клиент')+'</span>')+
       (dup?'<span class="aq-n dup">'+LA('Takroriy','Повтор')+'</span>':'')+
       '<span class="aq-t">'+(r.status==='pending'?ago(r.createdAt):dts(r.createdAt))+'</span></div>'+
       '<div class="aq-mid"><div class="aq-who"><b>'+esc(r.shopName||sh.name||'—')+'</b>'+(part?'<small>'+esc(r.partName||'')+'</small>':'')+'<small>'+esc(r.phone||sh.phone||'')+'</small></div>'+
       '<div class="aq-sum"><b>'+fmt(r.amount)+'</b><small>'+LA('so\'m','сум')+' · '+(r.days||7)+' '+LA('kun','дн.')+'</small></div></div>'+
+      (r.kind==='banner'&&r.img?'<div class="aq-bn"><img src="'+r.img+'" alt=""></div>':'')+
       (r.note?'<div class="aq-note">'+esc(r.note)+'</div>':'');
     if(r.status==='pending'){
       h+='<button class="aq-ok" id="ok_'+esc(r.id)+'" onclick="admOk(\''+esc(r.id)+'\')">'+LA('Pul keldi — tasdiqlash','Деньги пришли — подтвердить')+'</button>'+
@@ -6830,12 +6851,13 @@ window.admReq=function(rid,ok){
   if(!ok&&!confirm(LA('Bu so\'rovni rad etasizmi?','Отклонить эту заявку?')))return;
   var p;
   if(!ok)p=Promise.resolve();
+  else if(r.kind==='banner')p=window.bnApprove(r);
   else if(r.kind==='part'){var pl=partTopPlan(r.shopId,r.partId,r.days),tp={};tp[r.partId]=pl.until;tp[r.partId+'@f']=pl.from;
     p=F.setDoc(F.doc(C.db,'shops',r.shopId),{topParts:tp},{merge:true}).then(function(){var s2=ADM.shops.find(function(x){return x.id===r.shopId;});if(s2){s2.topParts=s2.topParts||{};s2.topParts[r.partId]=pl.until;s2.topParts[r.partId+'@f']=pl.from;}return pl;});}
   else p=window.admTop(r.shopId,true,r.days);
   var plan=null;p=p.then(function(x){plan=x;});
-  p.then(function(){return F.setDoc(F.doc(C.db,'topRequests',rid),{status:ok?'ok':'no',doneAt:Date.now()},{merge:true});})
-   .then(function(){r.status=ok?'ok':'no';r.doneAt=Date.now();toast(ok?(plan?planMsg(plan):LA('Tasdiqlandi ✓','Подтверждено ✓')):LA('Rad etildi','Отклонено'));admBadge();admReqRefresh();})
+  p.then(function(){return F.setDoc(F.doc(C.db,'topRequests',rid),r.kind==='banner'?{status:ok?'ok':'no',doneAt:Date.now(),img:''}:{status:ok?'ok':'no',doneAt:Date.now()},{merge:true});})
+   .then(function(){r.status=ok?'ok':'no';r.doneAt=Date.now();if(r.kind==='banner')r.img='';toast(ok?(plan?planMsg(plan):LA('Tasdiqlandi ✓','Подтверждено ✓')):LA('Rad etildi','Отклонено'));admBadge();admReqRefresh();})
    .catch(function(e){toast('Xato: '+(e.code||e.message));});
 };
 window.admSaveSet=function(){
@@ -7056,8 +7078,8 @@ function render(){
   var list=FEED.filter(function(p){return (!mCar||fits(p))&&(!mFav||FAVS.includes(p.id))&&(!mCity||p._city===mCity)&&(!mCat||p.cat===mCat)&&(!q||matchPart(p,q)||(p._shopName||'').toLowerCase().indexOf(q)>=0);});
   var cats=[''].concat(CATS);
   var h='<div class="fd-cats">'+cats.map(function(c){return '<button class="fd-cat'+(mCat===c?' on':'')+'" onclick="mkCat(\''+c+'\')"><span style="--cc:'+CC[c]+'">'+ic(c)+'</span><em>'+(c||'Hammasi')+'</em></button>';}).join('')+'</div>';
-  var bn=window.GROW&&GROW.banner;
-  if(bn&&bn.img&&!q)h+='<div class="fd-bn" onclick="bnGo()"><img src="'+bn.img+'" alt=""><i>Reklama</i></div>';
+  if(!q&&window.bnHtml)h+=bnHtml();else{var bn=window.GROW&&GROW.banner;
+  if(bn&&bn.img&&!q)h+='<div class="fd-bn" onclick="bnGo()"><img src="'+bn.img+'" alt=""><i>Reklama</i></div>';}
   var car=myCar(),nfit=car?FEED.filter(fits).length:0,cset={};FEED.forEach(function(p){if(p._city)cset[p._city]=1;});REMOTE_SHOPS.forEach(function(s){var c=cityOf(s);if(c)cset[c]=1;});
   var cl=Object.keys(cset).sort();if(mCity&&cl.indexOf(mCity)<0)cl.push(mCity);
   h+='<div class="fd-tools">'+
@@ -8460,7 +8482,119 @@ window.NK=NK;window.OB=OB;
 })();
 
 
-window.__extra={same:same,qaFind:qaFind,guess:guess,catOf:catOf,daySig:daySig,sw:function(l){SW.list=l;SW.frozen=1;drawShopWants();},mw:function(l){l.forEach(function(w){WC[w.id]=w;});localStorage.setItem('zp_wants',JSON.stringify(l.map(function(w){return w.id;})));drawMyWants();}};
+
+/* ---------- 11. BANNER REKLAMA: do'kon buyurtma qiladi → admin tasdiqlaydi → navbat bilan aylanadi ---------- */
+var BN_PRICE=100000,BN_DAYS=7,BN_MAX=5,BNS={list:[],at:0};
+function bnMax(){var v=+((C&&C.settings||{}).bnMax);return v>0?v:BN_MAX;}
+function bnDb(){return isCust()?custDb().then(function(x){return x.db;}):Promise.resolve(C&&C.db);}
+function bnLoad(force){
+  if(BNS.frozen)return Promise.resolve(BNS.list);
+  if(!force&&Date.now()-BNS.at<120000)return Promise.resolve(BNS.list);
+  return bnDb().then(function(db){if(!db)return null;return F.getDocs(F.collection(db,'settings'));}).then(function(qs){if(!qs||!qs.forEach)return BNS.list;var l=[];qs.forEach(function(d){var x=d.data();if(x&&x.kind==='banner'&&x.img)l.push(Object.assign({id:d.id},x));});
+    var sig=function(a){return JSON.stringify(a.map(function(x){return x.id+'|'+x.until+'|'+(x.from||0);}));},ch=sig(l)!==sig(BNS.list);
+    BNS.list=l;BNS.at=Date.now();if(ch&&window.mkRender&&isCust())try{mkRender();}catch(x){}return l;}).catch(function(){return BNS.list;});
+}
+function bnActive(){var n=Date.now();return BNS.list.filter(function(b){return b.until>n&&!(b.from>n);}).sort(function(a,b){return a.id<b.id?-1:1;});}
+// statistika: ko'rildi / bosildi (do'kon statistikasi ichida bv, bc)
+var bnSeen={},bnQ={},bnT=0;
+function bnTrack(shop,type,id){if(!shop||!isCust()||shop===localStorage.getItem('zp_cloud_uid'))return;if(type==='bv'){if(bnSeen[id])return;bnSeen[id]=1;}
+  var o=bnQ[shop]=bnQ[shop]||{bv:0,bc:0};o[type]++;clearTimeout(bnT);bnT=setTimeout(bnFlush,3000);}
+function bnFlush(){var qq=bnQ;bnQ={};if(!Object.keys(qq).length)return;var d=new Date(),day=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  custDb().then(function(x){Object.keys(qq).forEach(function(shop){var o=qq[shop],u={};if(o.bv)u.bv=F.increment(o.bv);if(o.bc)u.bc=F.increment(o.bc);F.setDoc(F.doc(x.db,'shops',shop,'stats',day),u,{merge:true}).catch(function(){});});}).catch(function(){});}
+window.addEventListener('pagehide',bnFlush);
+// bosh sahifadagi karusel
+var bnSl=[],bnI=0,bnTm=0;
+window.bnHtml=function(){
+  var act=bnActive(),rot=(window.__rot?__rot():0);if(act.length){var o=rot%act.length;act=act.slice(o).concat(act.slice(0,o));}
+  bnSl=act.map(function(b){return {id:b.id,img:b.img,shop:b.shopId};});
+  var own=window.GROW&&GROW.banner;if(own&&own.img)bnSl.push({id:'own',img:own.img,own:1});
+  if(!bnSl.length)return '';
+  setTimeout(bnStart,60);
+  return '<div class="bn-car" id="bnCar"><div class="bn-tr" id="bnTr">'+bnSl.map(function(x,i){return '<div class="bn-sl" onclick="bnTap('+i+')"><img src="'+x.img+'" alt=""></div>';}).join('')+'</div><i>'+L('Reklama','Реклама')+'</i>'+
+    (bnSl.length>1?'<div class="bn-dots" id="bnDots">'+bnSl.map(function(x,i){return '<span class="'+(i?'':'on')+'"></span>';}).join('')+'</div>':'')+'</div>';
+};
+function bnShow(i,jump){var tr=q('bnTr');if(!tr||!bnSl.length)return;bnI=(i+bnSl.length)%bnSl.length;var x=bnSl[bnI];
+  var w=tr.clientWidth;if(Math.abs(tr.scrollLeft-bnI*w)>4)tr.scrollTo({left:bnI*w,behavior:jump?'auto':'smooth'});
+  var d=q('bnDots');if(d)[].forEach.call(d.children,function(s,k){s.classList.toggle('on',k===bnI);});
+  if(x&&!x.own){var r=tr.getBoundingClientRect();if(r.width&&r.bottom>0&&r.top<window.innerHeight)bnTrack(x.shop,'bv',x.id);}}
+function bnStart(){var tr=q('bnTr');if(!tr)return;clearInterval(bnTm);var keep=bnI<bnSl.length?bnI:0;bnShow(keep,1);
+  var st=0;tr.onscroll=function(){clearTimeout(st);st=setTimeout(function(){var w=tr.clientWidth||1,i=Math.round(tr.scrollLeft/w);if(i!==bnI)bnShow(i);},140);};
+  var hold=0;tr.addEventListener('touchstart',function(){hold=Date.now()+8000;},{passive:true});
+  if(bnSl.length>1)bnTm=setInterval(function(){if(!q('bnTr')){clearInterval(bnTm);return;}if(document.hidden||Date.now()<hold)return;var mb=q('modalBg');if(mb&&mb.classList.contains('on'))return;bnShow(bnI+1);},4500);}
+window.bnTap=function(i){var x=bnSl[i];if(!x)return;if(x.own){if(window.bnGo)bnGo();return;}bnTrack(x.shop,'bc',x.id);bnFlush();
+  if(x.shop===localStorage.getItem('zp_cloud_uid')){openStore('my');return;}
+  if(typeof REMOTE_SHOPS!=='undefined'&&REMOTE_SHOPS.some(function(s){return s.id===x.shop;}))openStore(x.shop);else toast(L('Do\'kon hozir ochilmadi','Магазин сейчас недоступен'));};
+setTimeout(function(){bnLoad(true);},2500);setInterval(function(){if(isCust()&&!document.hidden)bnLoad(false);},60000);
+
+// --- do'kon egasi: banner buyurtma qilish ---
+var bnImg='';
+function bnFit(file){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){
+  var W=1000,H=400,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),sc=Math.max(W/im.width,H/im.height),w=im.width*sc,h=im.height*sc;
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(im,(W-w)/2,(H-h)/2,w,h);var qq=.8,d=c.toDataURL('image/jpeg',qq);while(d.length>170000&&qq>.4){qq-=.1;d=c.toDataURL('image/jpeg',qq);}res(d);};im.onerror=rej;im.src=r.result;};r.onerror=rej;r.readAsDataURL(file);});}
+function bnSetImg(d){bnImg=d;var p=q('bnPv');if(p){p.innerHTML='<img src="'+d+'" alt=""><i>'+L('Reklama','Реклама')+'</i>';p.classList.add('has');}var b=q('bnPick');if(b)b.textContent=L('Boshqa rasm tanlash','Выбрать другое фото');}
+window.bnChoose=function(){pickPhoto(function(f){bnFit(f).then(bnSetImg).catch(function(){toast(L('Rasm ochilmadi','Не удалось открыть фото'));});});};
+function bnMine(){var n=Date.now();return BNS.list.filter(function(b){return b.shopId===C.uid&&b.until>n;})[0]||null;}
+function bnStats(b){var days=[],d=new Date(Math.max(b.from||b.createdAt||Date.now(),Date.now()-13*864e5));d.setHours(12);var end=Math.min(Date.now(),b.until);
+  for(;d.getTime()<=end+432e5&&days.length<15;d.setDate(d.getDate()+1))days.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'));
+  return Promise.all(days.map(function(k){return F.getDoc(F.doc(C.db,'shops',C.uid,'stats',k)).then(function(x){return x.exists()?x.data():{};}).catch(function(){return {};});})).then(function(r){var v=0,c=0;r.forEach(function(x){v+=x.bv||0;c+=x.bc||0;});return {v:v,c:c};});}
+function bnPlanFor(list,skip){var n=Date.now(),dur=BN_DAYS*864e5,iv=list.filter(function(b){return b.until>n&&b.id!==skip;}).map(function(b){return [b.from||0,b.until];});
+  var st=window.__topSlot?__topSlot(iv,bnMax(),dur):n,free=Math.max(0,bnMax()-iv.filter(function(x){return x[0]<=n&&x[1]>n;}).length);
+  return {from:st>n+6e4?st:0,until:Math.max(st,n)+dur,free:free};}
+function dIn2(t){return Math.max(1,Math.ceil((t-Date.now())/864e5));}
+window.openBanner=function(){
+  if(!C||!C.uid){toast(L('Avval serverga ulaning','Сначала подключитесь к серверу'));return;}
+  bnLoad(true).then(function(){
+    var m=bnMine(),n=Date.now(),pend=+(localStorage.getItem('zp_bn_pend')||0);
+    if(m){var qd=m.from>n;localStorage.removeItem('zp_bn_pend');
+      q('modalBox').innerHTML='<h3>'+L('Banner reklama','Баннерная реклама')+'</h3><div class="bn-pv has"><img src="'+m.img+'" alt=""><i>'+L('Reklama','Реклама')+'</i></div>'+
+        '<div class="top-on">'+(qd?L('Navbatda: <b>'+dIn2(m.from)+' kundan</b> keyin boshlanadi.','В очереди: начнётся через <b>'+dIn2(m.from)+' дн.</b>'):L('Hozir ko\'rsatilmoqda: yana <b>'+dIn2(m.until)+' kun</b>.','Сейчас показывается: ещё <b>'+dIn2(m.until)+' дн.</b>'))+'</div>'+
+        '<div class="bn-st"><div><b id="bnV">…</b><span>'+L('kishi ko\'rdi','увидели')+'</span></div><div><b id="bnC">…</b><span>'+L('kishi bosdi','нажали')+'</span></div></div>'+
+        '<div class="ts-rest">'+L('Banner bosilganda xaridor to\'g\'ri sizning do\'koningizga kiradi. Muddat tugagach, yana buyurtma qilishingiz mumkin.','При нажатии на баннер покупатель попадает в ваш магазин. Когда срок закончится, можно заказать снова.')+'</div>'+
+        '<button class="big-btn" style="margin-top:14px" onclick="closeModal()">'+L('Yopish','Закрыть')+'</button>';
+      openModal();bnStats(m).then(function(s){var a=q('bnV'),b=q('bnC');if(a)a.textContent=s.v;if(b)b.textContent=s.c;});return;}
+    if(pend&&n-pend<3*864e5){q('modalBox').innerHTML='<div class="ts-done"><div class="ts-ok">⏳</div><h3>'+L('So\'rovingiz tekshirilmoqda','Заявка на проверке')+'</h3><p>'+L('Administrator to\'lovni va rasmni tekshiradi. Tasdiqlangach banner o\'zi chiqadi.','Администратор проверит оплату и изображение. После подтверждения баннер появится сам.')+'</p><button class="big-btn" onclick="closeModal()">'+L('Yaxshi','Хорошо')+'</button><button class="pin-skip" onclick="localStorage.removeItem(\'zp_bn_pend\');openBanner()">'+L('Yangi so\'rov yuborish','Отправить новую заявку')+'</button></div>';openModal();return;}
+    bnImg='';var pl=bnPlanFor(BNS.list),mx=bnMax();
+    topSheet({title:L('Banner reklama','Баннерная реклама'),sub:L('Bosh sahifa banneri','Баннер на главной'),price:BN_PRICE,days:BN_DAYS,benefit:L('hamma xaridor birinchi bo\'lib ko\'radi','первым видят все покупатели'),
+      status:'<div class="top-slot '+(pl.from?'wait':'ok')+'">'+(pl.from?L('<b>Hozir hamma joy band</b> ('+mx+'/'+mx+'). So\'rov yuborsangiz navbatga turasiz — taxminan <b>'+dIn2(pl.from)+' kundan</b> keyin boshlanadi, to\'liq '+BN_DAYS+' kun turadi.','<b>Все места заняты</b> ('+mx+'/'+mx+'). Заявка встанет в очередь — начнётся примерно через <b>'+dIn2(pl.from)+' дн.</b> и продлится '+BN_DAYS+' дн.'):L('<b>'+pl.free+' ta joy bo\'sh</b> ('+mx+' tadan). Tasdiqlangach darhol chiqadi.','<b>Свободно мест: '+pl.free+'</b> (из '+mx+'). Появится сразу после подтверждения.'))+'</div>',
+      pre:'<div class="bn-pv" id="bnPv"><span>'+CAMI+L('Banner rasmi shu yerda ko\'rinadi','Здесь появится ваш баннер')+'</span></div><button class="prof-btn bn-pick" id="bnPick" onclick="bnChoose()">'+L('Rasm tanlash','Выбрать фото')+'</button><div class="ts-rest" style="margin-bottom:4px">'+L('Yotiq rasm yaxshi chiqadi, ilova o\'zi kesib to\'g\'rilaydi. Bosilganda xaridor sizning do\'koningizga kiradi.','Лучше горизонтальное фото, приложение само обрежет. При нажатии покупатель попадёт в ваш магазин.')+'</div>',
+      noteId:'bn_note',btnId:'bnBtn',send:'bnSend()'});
+  });
+};
+window.bnSend=function(){
+  if(!bnImg){toast(L('Avval banner rasmini tanlang','Сначала выберите фото баннера'));var pv=q('bnPv');if(pv)pv.scrollIntoView({block:'center',behavior:'smooth'});return;}
+  var b=q('bnBtn');b.disabled=true;var rid=C.uid+'_'+Date.now();
+  F.setDoc(F.doc(C.db,'topRequests',rid),{shopId:C.uid,shopName:SHOP.name||'',phone:(session&&session.phone)||SHOP.phone||'',kind:'banner',img:bnImg,amount:BN_PRICE,days:BN_DAYS,note:(q('bn_note').value||'').trim(),status:'pending',createdAt:Date.now()})
+   .then(function(){try{localStorage.setItem('zp_bn_pend',Date.now());}catch(x){}topSent();try{notifyAdmin(rid);}catch(x){}})
+   .catch(function(err){console.warn(err);b.disabled=false;toast(L('Yuborilmadi. Internetni tekshiring','Не отправлено. Проверьте интернет'));});
+};
+// profilga tugma
+function bnRow(){var w=q('cloudProf');if(!w||w.querySelector('.cp-bn')||isCust())return;var top=w.querySelector('.cp-top');if(!top)return;
+  var b=document.createElement('button');b.className='cp-top cp-bn';b.setAttribute('onclick','openBanner()');
+  b.innerHTML='<span class="cp-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 14l3-3 3 3 2-2 2 2"/></svg></span><span class="cp-t"><b>'+L('Banner reklama','Баннерная реклама')+'</b><small>'+L('Bosh sahifada katta reklama — hamma ko\'radi','Большая реклама на главной — видят все')+'</small></span><span class="cp-go">›</span>';
+  top.parentNode.insertBefore(b,top.nextSibling);}
+setInterval(function(){try{bnRow();}catch(x){}},1000);
+// --- admin: tasdiqlash (cloud.js admReq chaqiradi) va eskirganlarni tozalash ---
+window.bnApprove=function(r){
+  if(!r.img)return Promise.reject({message:L('Banner rasmi yo\'q','Нет изображения баннера')});
+  return bnLoad(true).then(function(list){var same=list.filter(function(b){return b.shopId===r.shopId&&b.until>Date.now();})[0],pl;
+    if(same){pl={from:same.from||0,until:same.until+(r.days||BN_DAYS)*864e5};return F.setDoc(F.doc(C.db,'settings',same.id),{img:r.img,until:pl.until},{merge:true}).then(function(){BNS.at=0;return pl;});}
+    pl=bnPlanFor(list);var id='bn_'+String(r.id).replace(/[^\w-]/g,'').slice(-60);
+    return F.setDoc(F.doc(C.db,'settings',id),{kind:'banner',rid:r.id,shopId:r.shopId,shopName:r.shopName||'',img:r.img,from:pl.from,until:pl.until,createdAt:Date.now()}).then(function(){BNS.at=0;return {from:pl.from,until:pl.until};});});
+};
+function bnClean(){if(!C||!C.isAdmin||!C.db||!F.deleteDoc)return;bnLoad(true).then(function(l){var n=Date.now();l.forEach(function(b){if(b.until<n-864e5)F.deleteDoc(F.doc(C.db,'settings',b.id)).catch(function(){});});});}
+setTimeout(bnClean,9000);
+// admin sozlamasida: to'langan bannerlar ro'yxati
+function bnAdmDraw(){var n=Date.now(),el=q('bnAdmL');if(!el)return;var l=BNS.list.filter(function(b){return b.until>n;}).sort(function(a,b){return (a.from||0)-(b.from||0)||a.until-b.until;});
+  el.innerHTML=l.length?l.map(function(b){var qd=b.from>n;return '<div class="bn-ar"><img src="'+b.img+'" alt=""><div><b>'+e(b.shopName||'—')+'</b><small>'+(qd?L('Navbatda: '+dIn2(b.from)+' kundan keyin','В очереди: через '+dIn2(b.from)+' дн.'):L('Faol: yana '+dIn2(b.until)+' kun','Активен: ещё '+dIn2(b.until)+' дн.'))+'</small></div><button onclick="bnAdmDel(\''+e(b.id)+'\')">'+L('O\'chirish','Убрать')+'</button></div>';}).join('')+'<div class="ts-rest">'+L('Band joylar: ','Занято мест: ')+l.filter(function(b){return !(b.from>n);}).length+'/'+bnMax()+'</div>':L('Hozircha to\'langan banner yo\'q.','Оплаченных баннеров пока нет.');}
+if(typeof window.admTab==='function'){var _at2=window.admTab;window.admTab=function(t){_at2.apply(this,arguments);if(t!=='set')return;var ab=q('admBody');if(!ab||q('bnAdm'))return;
+  var box=q('bnBox'),h='<div id="bnAdm" class="bn-adm"><div class="xl-lbl">'+L('To\'langan bannerlar (do\'konlar)','Оплаченные баннеры (магазины)')+'</div><div id="bnAdmL" class="ts-rest">…</div></div>';
+  if(box)box.insertAdjacentHTML('beforebegin',h);else ab.insertAdjacentHTML('beforeend',h);
+  var lb=box&&box.querySelector('.xl-lbl');if(lb)lb.textContent=L('O\'zingizning banneringiz (bepul, doim turadi)','Ваш собственный баннер (бесплатно, показывается всегда)');
+  bnLoad(true).then(bnAdmDraw);};}
+window.bnAdmDel=function(id){if(!confirm(L('Bu bannerni olib tashlaysizmi? Pul o\'zi qaytmaydi — avval do\'kon bilan kelishing.','Убрать этот баннер? Деньги сами не вернутся — сначала договоритесь с магазином.')))return;
+  F.deleteDoc(F.doc(C.db,'settings',id)).then(function(){BNS.list=BNS.list.filter(function(b){return b.id!==id;});toast(L('Olib tashlandi','Убрано'));bnAdmDraw();}).catch(function(err){toast('Xato: '+(err.code||err.message));});};
+
+window.__extra={bn:BNS,bnPlan:bnPlanFor,bnSet:function(l){BNS.list=l;BNS.frozen=1;},bnImg:bnSetImg,same:same,qaFind:qaFind,guess:guess,catOf:catOf,daySig:daySig,sw:function(l){SW.list=l;SW.frozen=1;drawShopWants();},mw:function(l){l.forEach(function(w){WC[w.id]=w;});localStorage.setItem('zp_wants',JSON.stringify(l.map(function(w){return w.id;})));drawMyWants();}};
 })();
 
 </script>
@@ -8515,6 +8649,7 @@ sale:{name:['Sotuv (kassa)','Продажа (касса)'],pre:function(){try{cl
  ['#saleCart','Savat va to\'lov','Корзина и оплата','Bu yerda tanlangan tovarlar, soni, chegirma va to\'lov turi (naqd, karta, qarzga). «Sotuvni yakunlash»ni bossangiz, chek chiqadi.','Здесь выбранные товары, количество, скидка и способ оплаты (наличные, карта, в долг). «Завершить продажу» — и чек готов.']
 ]},
 sprof:{name:['Profil va sozlamalar','Профиль и настройки'],pre:function(){try{closeModal();openProfile();}catch(e){}},steps:[
+ ['#cloudProf .cp-bn','Banner reklama','Баннерная реклама','Bosh sahifaning eng tepasida katta rasmli reklama. Rasm yuklaysiz, to\'laysiz — tasdiqlangach 7 kun turadi. Nechta odam ko\'rgani va bosganini shu yerda ko\'rasiz.','Большая реклама с картинкой в самом верху главной. Загружаете фото, оплачиваете — после подтверждения показывается 7 дней. Здесь же видно, сколько человек увидели и нажали.'],
  [row("openPanel('info')"),'Do\'kon ma\'lumotlari','Данные магазина','Do\'kon nomi, logotipi va qisqacha ta\'rifi. Mijozlar aynan shuni ko\'radi.','Название, логотип и описание магазина. Именно это видят покупатели.'],
  [row("openPanel('loc')"),'Manzil va aloqa','Адрес и контакты','Manzil, xaritadagi joy, telefon, Telegram va Instagram. To\'ldirsangiz, mijoz sizni oson topadi.','Адрес, точка на карте, телефон, Telegram и Instagram. Заполните — покупателю будет легко вас найти.'],
  [row("openPanel('schedule')"),'Ish jadvali','График работы','Qaysi kunlari va soat nechadan nechagacha ishlaysiz.','В какие дни и с какого по какой час вы работаете.'],

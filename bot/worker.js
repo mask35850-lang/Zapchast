@@ -127,7 +127,7 @@ async function topReq(env, b) {
   const sent = 'tr:' + b.rid;
   if (await env.SUBS.get(sent)) return { ok: true, dup: true };
   const part = q.kind === 'part';
-  let t = `💳 <b>Yangi TOP so'rov</b> — ${part ? 'TOP tovar' : 'Do\'kon TOP'}\n\n` +
+  let t = `💳 <b>Yangi ${q.kind === 'banner' ? 'BANNER' : 'TOP'} so'rov</b> — ${q.kind === 'banner' ? 'Bosh sahifa banneri' : part ? 'TOP tovar' : 'Do\'kon TOP'}\n\n` +
     `🏪 ${esc(q.shopName)}\n📞 ${esc(q.phone)}` +
     (part && q.partName ? `\n🔧 ${esc(String(q.partName).slice(0, 80))}` : '') +
     `\n💰 <b>${sum(q.amount)} so'm</b> · ${Number(q.days) || 0} kun` +
