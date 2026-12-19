@@ -1986,6 +1986,13 @@ html.has-sess[data-theme="light"],html.has-sess[data-theme="light"] body{backgro
 .mycar-bar{flex-wrap:wrap;}.mycar-bar>span:first-child{flex:1 1 auto;min-width:0;}.mycar-bar .mcb-cnt{white-space:nowrap;}
 .soc-b em{color:var(--chrome)!important;}.soc-b.off em{color:var(--smoke)!important;}
 
+/* xarita: modal ichida o'ynamasin, tugmalar ustiga chiqmasin */
+.map-wrap{position:relative;z-index:0;isolation:isolate;margin-bottom:12px;}
+.map-wrap .map-box{margin-bottom:0;}
+.map-box{position:relative;z-index:0;isolation:isolate;height:260px;touch-action:none;overscroll-behavior:contain;-webkit-user-select:none;user-select:none;}
+.map-box.leaflet-container{touch-action:none!important;}
+.map-box img{max-width:none!important;}
+
 </style>
 </head>
 <body>
@@ -2549,7 +2556,7 @@ const RU_DICT={"Ovoz bilan":"Голосом","Shablonni to'ldirish":"Запол�
 "Tovar shtrix-kodini ramka ichiga tuting":"Наведите штрих-код товара в рамку",
 "Xaridingiz uchun rahmat! 🙏":"Спасибо за покупку! 🙏",
 "Xarita uchun internet kerak.":"Для карты нужен интернет.","Xarita yuklanmoqda...":"Карта загружается...",
-"Xaritani suring yoki bosing — belgi o'sha joyga qo'yiladi":"Двигайте карту или нажмите — метка встанет туда",
+"Xaritani suring — belgi turgan joy do'kon manzili bo'ladi":"Двигайте карту — место под меткой станет адресом магазина",
 "Yangi tovar qo'shasizmi?":"Добавить новый товар?",
 "✎ Baho berish":"✎ Оценить","✎ Do'konni baholash":"✎ Оценить магазин","✎ Ismni o'zgartirish":"✎ Изменить имя",
 "⭐ Do'konni baholash / sharhlar":"⭐ Оценить магазин / отзывы",
@@ -3467,7 +3474,7 @@ function editContacts(){
     <div class="field"><label>Telegram (@ yoki havola)</label><input id="ct_tg" value="${chEsc(SHOP.telegram??'')}" placeholder="@zapchast_dokon"></div>
     <div class="field"><label>Instagram</label><input id="ct_ig" value="${chEsc(SHOP.instagram??'')}" placeholder="@zapchast_dokon"></div>
     <div class="field"><label>Do'kon joylashuvi (xaritada belgilang)</label>
-      <div class="map-hint">Xaritani suring yoki bosing — belgi o'sha joyga qo'yiladi</div>
+      <div class="map-hint">Xaritani suring — belgi turgan joy do'kon manzili bo'ladi</div>
       <div class="map-wrap">
         <div class="map-box" id="shopMap"><div class="map-loading">Xarita yuklanmoqda...</div></div>
         <button class="gps-btn" onclick="mapGoToMe()" title="Hozirgi joyim">📍</button>
@@ -3487,15 +3494,19 @@ function initShopMap(){
   }
   const start=(SHOP.lat&&SHOP.lng)?[SHOP.lat,SHOP.lng]:TASHKENT;
   const box=document.getElementById('shopMap');box.innerHTML='';
-  _map=L.map(box,{zoomControl:true,attributionControl:false}).setView(start,SHOP.lat?16:12);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(_map);
+  _map=L.map(box,{zoomControl:true,attributionControl:false,maxZoom:18,minZoom:5,bounceAtZoomLimits:false,inertia:false}).setView(start,SHOP.lat?16:12);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18}).addTo(_map);
   const icon=L.divIcon({className:'',html:'<div class="shop-pin"><span>🔧</span></div>',iconSize:[30,30],iconAnchor:[15,30]});
-  _marker=L.marker(start,{icon,draggable:true}).addTo(_map);
-  SHOP._tmpLat=start[0];SHOP._tmpLng=start[1];
+  _marker=L.marker(start,{icon,draggable:false,interactive:false}).addTo(_map);
+  delete SHOP._tmpLat;delete SHOP._tmpLng;
   if(!SHOP.lat)updateLocStatus(null);else updateLocStatus(start);
-  _map.on('click',e=>{_marker.setLatLng(e.latlng);setTmpLoc(e.latlng.lat,e.latlng.lng);});
-  _marker.on('dragend',()=>{const p=_marker.getLatLng();setTmpLoc(p.lat,p.lng);});
-  setTimeout(()=>_map.invalidateSize(),200);
+  /* belgi doim xarita o'rtasida turadi: xarita surilsa joy o'zgaradi */
+  let moved=false;const m=_map,mk=_marker;
+  m.on('move',()=>{mk.setLatLng(m.getCenter());});
+  m.on('dragstart zoomstart',()=>{moved=true;});
+  m.on('moveend',()=>{if(!moved)return;const c=m.getCenter();setTmpLoc(c.lat,c.lng);});
+  m.on('click',e=>{moved=true;m.panTo(e.latlng);});
+  [200,500,900].forEach(ms=>setTimeout(()=>{if(_map===m&&document.getElementById('shopMap')&&!moved){m.invalidateSize();m.setView(start,m.getZoom(),{animate:false});}},ms));
 }
 function setTmpLoc(lat,lng){SHOP._tmpLat=lat;SHOP._tmpLng=lng;updateLocStatus([lat,lng]);}
 function updateLocStatus(ll){
@@ -3509,8 +3520,8 @@ function mapGoToMe(){
   navigator.geolocation.getCurrentPosition(
     pos=>{
       const lat=pos.coords.latitude,lng=pos.coords.longitude;
+      if(_map&&_marker){_map.setView([lat,lng],17,{animate:false});_marker.setLatLng([lat,lng]);}
       setTmpLoc(lat,lng);
-      if(_map&&_marker){_map.setView([lat,lng],17);_marker.setLatLng([lat,lng]);}
       toast('✓ Joy topildi');
     },
     ()=>toast('Ruxsat berilmadi yoki topilmadi'),
