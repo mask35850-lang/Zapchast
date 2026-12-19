@@ -6071,7 +6071,7 @@ function openStore(id){
         <div class="sp-stat"><b>${rt?rt.toFixed(1):'—'}</b><span>reyting</span></div>
         <div class="sp-stat"><b>${rev}</b><span>sharh</span></div>
       </div>
-      ${socialPill(SHOP,true)}
+      ${socialPill(SHOP,false)}
       ${SHOP.addr?'<div class="sp-addr" onclick="openMap()">📍 '+SHOP.addr+' <span style="color:var(--violet);">xaritada →</span></div>':''}
       ${SHOP.about?'<div class="sp-about">'+SHOP.about+'</div>':''}
       ${localStorage.getItem('zp_cloud_uid')?`<button class="sp-review-btn" style="background:var(--g-primary);color:#fff;border:none;margin-bottom:8px;" onclick="openChat('${localStorage.getItem('zp_cloud_uid')}')">💬 Sotuvchiga yozish</button>`:''}
