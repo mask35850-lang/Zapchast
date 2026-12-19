@@ -1970,6 +1970,21 @@ html.has-sess[data-theme="light"],html.has-sess[data-theme="light"] body{backgro
 .bn-ar{display:flex;align-items:center;gap:10px;padding:8px 0;}.bn-ar img{flex:none;width:84px;aspect-ratio:5/2;object-fit:cover;border-radius:8px;}
 .bn-ar div{flex:1;min-width:0;}.bn-ar b{display:block;font-size:14px;color:var(--chrome);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.bn-ar small{font-size:12px;}
 .bn-ar button{flex:none;border:none;background:none;color:#c0262d;font:inherit;font-size:13px;font-weight:600;padding:8px;}
+/* ===== do'kon sahifasi: aloqa tugmalari (rangli, yozuvli) ===== */
+.soc-wrap{margin:14px 0 12px!important;display:block!important;}
+.soc-pill{display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px!important;padding:0!important;background:none!important;border:none!important;box-shadow:none!important;border-radius:0!important;width:100%;}
+.soc-b{width:auto!important;height:auto!important;min-height:64px;border-radius:16px!important;flex-direction:column;gap:5px;padding:10px 4px!important;background:var(--fld)!important;color:var(--chrome)!important;box-shadow:none!important;border:none!important;font:inherit;}
+.soc-b i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;}
+.soc-b i svg{width:18px;height:18px;}
+.soc-b em{font-style:normal;font-size:12px;font-weight:700;line-height:1;}
+.soc-b.ph i{background:#16a34a;}.soc-b.tg i{background:#229ED9;}.soc-b.ig i{background:linear-gradient(45deg,#f9ce34,#ee2a7b 55%,#6228d7);}
+.soc-b.ph{background:rgba(22,163,74,.1)!important;}.soc-b.tg{background:rgba(34,158,217,.1)!important;}.soc-b.ig{background:rgba(238,42,123,.08)!important;}
+.soc-b.off{opacity:1!important;background:none!important;outline:1.5px dashed var(--line);outline-offset:-1.5px;}
+.soc-b.off i{background:var(--fld)!important;color:var(--smoke);}.soc-b.off em{color:var(--smoke);font-weight:600;}
+.soc-b.off em::before{content:"+ ";}
+.sp-review-btn{min-height:52px;border-radius:14px!important;font-weight:700;}
+.mycar-bar{flex-wrap:wrap;}.mycar-bar>span:first-child{flex:1 1 auto;min-width:0;}.mycar-bar .mcb-cnt{white-space:nowrap;}
+.soc-b em{color:var(--chrome)!important;}.soc-b.off em{color:var(--smoke)!important;}
 
 </style>
 </head>
@@ -2148,11 +2163,11 @@ function socialPill(o,own){
   const ph=(o.phone||'').replace(/[^0-9+]/g,'');
   const tg=socUrl(o.telegram,'https://t.me/'),ig=socUrl(o.instagram,'https://instagram.com/');
   function btn(url,ic,label,cls,tel){
-    if(url)return '<a class="soc-b '+cls+'" href="'+chEsc(url)+'"'+(tel?'':' target="_blank" rel="noopener"')+' aria-label="'+label+'"><svg viewBox="0 0 24 24" fill="none">'+ic+'</svg></a>';
+    if(url)return '<a class="soc-b '+cls+'" href="'+chEsc(url)+'"'+(tel?'':' target="_blank" rel="noopener"')+' aria-label="'+label+'"><i><svg viewBox="0 0 24 24" fill="none">'+ic+'</svg></i><em>'+label+'</em></a>';
     if(!own)return ''; // haridorga yo'q tugmani ko'rsatmaymiz
-    return '<button class="soc-b off" onclick="editContacts()" aria-label="'+label+'"><svg viewBox="0 0 24 24" fill="none">'+ic+'</svg></button>';
+    return '<button class="soc-b '+cls+' off" onclick="editContacts()" aria-label="'+label+'"><i><svg viewBox="0 0 24 24" fill="none">'+ic+'</svg></i><em>'+label+'</em></button>';
   }
-  const inner=btn(ph?'tel:'+ph:'',SOC_IC.phone,'Telefon','ph',true)+btn(tg,SOC_IC.tg,'Telegram','',false)+btn(ig,SOC_IC.ig,'Instagram','',false);
+  const inner=btn(ph?'tel:'+ph:'',SOC_IC.phone,SHOP.lang==='ru'?'Позвонить':'Qo\'ng\'iroq','ph',true)+btn(tg,SOC_IC.tg,'Telegram','tg',false)+btn(ig,SOC_IC.ig,'Instagram','ig',false);
   return inner?'<div class="soc-wrap"><div class="soc-pill">'+inner+'</div></div>':'';
 }
 
@@ -6059,7 +6074,7 @@ function openStore(id){
       ${socialPill(SHOP,true)}
       ${SHOP.addr?'<div class="sp-addr" onclick="openMap()">📍 '+SHOP.addr+' <span style="color:var(--violet);">xaritada →</span></div>':''}
       ${SHOP.about?'<div class="sp-about">'+SHOP.about+'</div>':''}
-      ${localStorage.getItem('zp_cloud_uid')?`<button class="sp-review-btn" style="background:var(--g-primary);color:#06231a;border:none;margin-bottom:8px;" onclick="openChat('${localStorage.getItem('zp_cloud_uid')}')">💬 Sotuvchiga yozish</button>`:''}
+      ${localStorage.getItem('zp_cloud_uid')?`<button class="sp-review-btn" style="background:var(--g-primary);color:#fff;border:none;margin-bottom:8px;" onclick="openChat('${localStorage.getItem('zp_cloud_uid')}')">💬 Sotuvchiga yozish</button>`:''}
       <button class="sp-review-btn" onclick="openShopReviews()">⭐ Do'konni baholash</button>
     </div>`;
     renderCustCatalog();
@@ -6086,7 +6101,7 @@ function openStore(id){
       </div>
       ${socialPill(s)}
       ${s.addr?'<div class="sp-addr">📍 '+chEsc(s.addr)+'</div>':''}
-      <button class="sp-review-btn" style="background:var(--g-primary);color:#06231a;border:none;" onclick="openChat('${s.id}')">💬 Sotuvchiga yozish</button>
+      <button class="sp-review-btn" style="background:var(--g-primary);color:#fff;border:none;margin-bottom:8px;" onclick="openChat('${s.id}')">💬 Sotuvchiga yozish</button>
     </div>`;
     renderCustCatalog();
   }
