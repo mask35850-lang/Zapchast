@@ -2307,6 +2307,10 @@ html.bt:not(.sp-on) body{opacity:0!important;}
 html:not(.sp-on) body{transition:opacity .18s ease;}
 html.bt:not(.sp-on)::after{content:'';position:fixed;left:50%;top:44%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid rgba(128,128,128,.22);border-top-color:#8fb400;animation:stSpin .7s linear infinite;z-index:5;}
 @media (prefers-reduced-motion:reduce){.st-i.ld .st-r,.st-i.ld .st-a,#stV.on{animation:none;}.st-i.ld .st-r{opacity:.5;}}
+/* storis butun ekranni yopadi: iPhone'da pastda va tepada och chiziq qolmaydi (v140) */
+html.st-lock,html.st-lock body{background:#000!important;background-image:none!important;}
+#stV::before{content:'';position:absolute;left:0;right:0;top:-200px;bottom:-200px;background:#000;z-index:-1;}
+#stV .sv-bg{inset:-200px -40px;}
 
 </style>
 <style id="pal">
