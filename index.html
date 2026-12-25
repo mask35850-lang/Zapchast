@@ -2126,6 +2126,61 @@ html body:has(#trFab.on:not(.m)) .nav:is(#custNav,#shopNav){right:76px!important
 html body #shopNav button.on:not(.fab)::before{width:50px;margin-left:-25px;}
 html body #shopNav button.fab svg{width:42px!important;height:42px!important;padding:10px!important;}
 
+/* ===== DO'KON SAHIFASI (mijoz ko'radi) ===== */
+#catalogView .shop-topbar{all:unset;display:flex;align-items:center;padding:4px 0 6px;}
+#catalogView .sh-back{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 8px;border-radius:10.0px!important;background:var(--card,#fff);border:1px solid var(--line);color:var(--chrome);font:inherit;font-size:14px;font-weight:700;cursor:pointer;}
+.sh{margin:4px 0 16px;}
+.sh-cover{height:132px;border-radius:6.0px;overflow:hidden;background:var(--fld);}
+.sh-cover img{width:100%;height:100%;object-fit:cover;display:block;}
+.sh-top{display:flex;align-items:flex-end;gap:14px;margin-top:10px;}
+.sh.cov .sh-top{margin-top:-34px;padding-left:12px;}
+.sh .sh-ava{all:unset;box-sizing:border-box;flex:none;width:76px;height:76px;border-radius:6.0px;background:var(--b1);color:#fff;display:grid;place-items:center;font-size:32px;font-weight:800;overflow:hidden;border:3px solid var(--oil);}
+html:not([data-theme="light"]) .sh .sh-ava{background:#2a2820;color:#d9ff4a;}
+.sh .sh-ava img{width:100%;height:100%;object-fit:cover;display:block;background:#fff;}
+.sh-i{flex:1;min-width:0;padding-bottom:2px;}
+.sh-name{margin:0;font-size:28px;line-height:1.08;font-weight:800;letter-spacing:-.5px;color:var(--chrome);overflow-wrap:anywhere;}
+.sh-name em{font-style:normal;font-size:11px;font-weight:800;letter-spacing:0;vertical-align:middle;background:var(--y1);color:#23300a;padding:4px 7px;border-radius:5px;margin-left:4px;}
+.sh-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:6px;font-size:13px;color:var(--smoke);}
+.sh-meta .sp-stat{all:unset;font-size:13px;color:var(--smoke);}.sh-meta .sp-stat b{all:unset;font-weight:700;color:var(--chrome);}
+.sh-open{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--chrome);}
+.sh-open i{width:8px;height:8px;border-radius:50%;background:#16a34a;}.sh-open.cl i{background:#c0262d;}
+.sh-rate{display:inline-flex;align-items:center;gap:3px;}.sh-rate svg{color:#b45309;fill:currentColor;}.sh-rate b{color:var(--chrome);}
+.sh-about{margin:12px 0 0;font-size:14px;line-height:1.45;color:var(--chrome);}
+.sh-addr{display:flex;align-items:center;gap:8px;margin-top:12px;padding:12px 14px;min-height:48px;box-sizing:border-box;border:1px solid var(--line);border-radius:6.0px;background:var(--card,#fff);color:var(--chrome);font-size:14px;text-decoration:none;cursor:pointer;}
+.sh-addr span{flex:1;min-width:0;}.sh-addr svg:last-child{color:var(--smoke);}
+.sh-acts{display:flex;gap:8px;margin-top:10px;}
+.sh-b{all:unset;box-sizing:border-box;flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:6.0px;border:1.5px solid var(--chrome);color:var(--chrome);font:inherit;font-size:15px;font-weight:800;cursor:pointer;text-decoration:none;}
+.sh-b.pri{background:var(--chrome);color:var(--oil);}
+html:not([data-theme="light"]) .sh-b.pri{background:#d9ff4a;border-color:#d9ff4a;color:#1c2200;}
+.sh-b:active,.sh-c:active,.sh-back:active{transform:scale(.97);}
+.sh-more{display:flex;gap:8px;margin:10px -12px 0;padding:0 12px 2px;overflow-x:auto;scrollbar-width:none;}.sh-more::-webkit-scrollbar{display:none;}
+.sh .sh-c{all:unset;box-sizing:border-box;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 13px;border-radius:10.0px;background:var(--fld);color:var(--chrome);font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap;}
+.sh .sh-c.tg svg{color:#229ed9;}.sh .sh-c.st{background:none;border:1px solid var(--line);cursor:default;}
+/* qidiruv, mashina, bo'limlar */
+#catalogView>.searchwrap{background:var(--card,#fff)!important;border:1.5px solid var(--line)!important;border-radius:6.0px!important;box-shadow:none!important;min-height:52px;}
+#catalogView>.searchwrap input{background:none!important;}
+#catalogView .mycar-bar{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;margin:10px 0 0;padding:8px 14px;border-radius:6.0px;border:1px dashed var(--soft);color:var(--chrome);font-size:14px;font-weight:700;cursor:pointer;}
+#catalogView .mycar-bar>span:first-child{display:inline-flex;align-items:center;gap:8px;}
+#catalogView .mycar-bar .mcb-cnt{font-size:12px;font-weight:500;color:var(--smoke);text-align:right;}
+#catalogView .mycar-bar:not(.add){border-style:solid;border-color:var(--line);background:var(--card,#fff);}
+#catalogView .mycar-bar.on{background:var(--y1);border-color:var(--y1);color:#23300a;}#catalogView .mycar-bar.on .mcb-cnt{color:#23300a;font-weight:700;}
+#catalogView #custFilters{margin-top:10px;}
+
+#catalogView .sh-back::before,#catalogView .sh-back::after,.sh .sh-ava::before,.sh .sh-ava::after,.sh-b::before,.sh-b::after,.sh .sh-c::before,.sh .sh-c::after,#catalogView .mycar-bar::before,#catalogView .mycar-bar::after{content:none!important;display:none!important;}
+.sh,.sh *{animation:none!important;}
+.sh.cov .sh-top{margin-top:10px;padding-left:0;align-items:flex-start;}
+.sh.cov .sh-ava{margin-top:-38px;margin-left:12px;}
+#catalogView .mycar-bar{background:none!important;box-shadow:none!important;}
+#catalogView .mycar-bar:not(.add){background:var(--card,#fff)!important;}
+#catalogView .mycar-bar.on{background:var(--y1)!important;}
+#catalogView .mkt-rating:empty{display:none;}
+#catalogView .mycar-bar.add{border:1px dashed var(--soft)!important;}
+#catalogView .mycar-bar:not(.add){border:1px solid var(--line)!important;}
+html:not([data-theme="light"]) #catalogView .mycar-bar:not(.on),html:not([data-theme="light"]) #catalogView .mycar-bar:not(.on) span:first-child{color:#f1efe9!important;}
+html:not([data-theme="light"]) #catalogView .mycar-bar:not(.on) .mcb-cnt{color:#a8a396!important;}
+#catalogView .mycar-bar.on,#catalogView .mycar-bar.on span{color:#23300a!important;}
+html:not([data-theme="light"]) #catalogView .mycar-bar:not(.on) svg{color:#f1efe9!important;stroke:#f1efe9!important;}
+
 </style>
 <style id="pal">
 :root{--b1:#4f6a00;--b2:#5d7a00;--b3:#4f6a00;--b4:#3d5200;--b5:#5d7a00;--b1r:217,255,74;--y1:#d9ff4a;--y2:#c9f03a;--y1r:217,255,74;--t1:#26241d;--k1:#1c2200;--k1r:0,0,0;--onb:#fff;
@@ -2135,7 +2190,7 @@ html body #shopNav button.fab svg{width:42px!important;height:42px!important;pad
 --oil:#f1efe9;--steel:#fbfaf7;--panel:#fbfaf7;--line:#dcd8cd;--amber:#22201b;--amber-dim:#11100d;--chrome:#22201b;--smoke:#625e54;--blue:#22201b;--violet:#22201b;--pink:#d9ff4a;--yl:#d9ff4a;--cyan:#3a362e;--grad1:#ebe8e0;--grad2:#e6e2d8;--grad3:#f1efe9;--grad4:#e9e5db;--soft:#cfcabd;--glass:#fbfaf7;--glass-brd:#dcd8cd;--gl-bg:#fbfaf7;--fld:#e9e5db;--card:#fbfaf7;--mint:#cfcabd;--mint-deep:#11100d;--glow:rgba(34,32,27,.18);}
 body{background-image:none!important;background-color:#14130f!important;}
 html[data-theme="light"] body,body[data-theme="light"]{background-image:none!important;background-color:#f1efe9!important;}
-html:not([data-theme="light"]) #splash .sp-dots i:nth-child(3),html:not([data-theme="light"]) #splash .sp-ln.l1,html:not([data-theme="light"]) #storesList .wn-cta,html:not([data-theme="light"]) #storesView .ps-cam,html:not([data-theme="light"]) .ab-ok,html:not([data-theme="light"]) .add-btn,html:not([data-theme="light"]) .aq .aq-ok,html:not([data-theme="light"]) .aq-chips button.on,html:not([data-theme="light"]) .aq-hero,html:not([data-theme="light"]) .aq-ok,html:not([data-theme="light"]) .bar,html:not([data-theme="light"]) .big-btn,html:not([data-theme="light"]) .brand .wm-ic,html:not([data-theme="light"]) .btn-save,html:not([data-theme="light"]) .ch-ntf .ch-ava,html:not([data-theme="light"]) .chip.on,html:not([data-theme="light"]) .cloud-banner button,html:not([data-theme="light"]) .cp-top.on,html:not([data-theme="light"]) .db-add,html:not([data-theme="light"]) .db-c,html:not([data-theme="light"]) .e-btn,html:not([data-theme="light"]) .fd-cats.v2 .fd-cat.on i,html:not([data-theme="light"]) .fd-sa i,html:not([data-theme="light"]) .fd-shops.v2 .fd-sr>i,html:not([data-theme="light"]) .fd-t.on,html:not([data-theme="light"]) .fd-top,html:not([data-theme="light"]) .gps-btn,html:not([data-theme="light"]) .gr-b.top.on,html:not([data-theme="light"]) .ib-r i,html:not([data-theme="light"]) .lf-btn,html:not([data-theme="light"]) .lg-mark,html:not([data-theme="light"]) .mini-btn:not(.ghost),html:not([data-theme="light"]) .mkt-add:not(.ghost),html:not([data-theme="light"]) .mycar-bar,html:not([data-theme="light"]) .nav button.fab svg,html:not([data-theme="light"]) .ob-chips button.on,html:not([data-theme="light"]) .oline.done,html:not([data-theme="light"]) .part-img-pick .pip-edit,html:not([data-theme="light"]) .pc-top,html:not([data-theme="light"]) .pf-cat.on,html:not([data-theme="light"]) .pf-scan,html:not([data-theme="light"]) .pf-step button:last-of-type,html:not([data-theme="light"]) .prof-btn.amber,html:not([data-theme="light"]) .prof-logo .cam,html:not([data-theme="light"]) .qa-hit button,html:not([data-theme="light"]) .qa-own button,html:not([data-theme="light"]) .rc-img,html:not([data-theme="light"]) .rc-mark,html:not([data-theme="light"]) .review-card .rc-av,html:not([data-theme="light"]) .scan-line,html:not([data-theme="light"]) .shop-car,html:not([data-theme="light"]) .shop-pin,html:not([data-theme="light"]) .sm-ic,html:not([data-theme="light"]) .srow .add-btn[onclick*="scan"],html:not([data-theme="light"]) .store-top,html:not([data-theme="light"]) .switch.on,html:not([data-theme="light"]) .tool-chip.active,html:not([data-theme="light"]) .top-hero,html:not([data-theme="light"]) .tp-img i,html:not([data-theme="light"]) .ts-card button,html:not([data-theme="light"]) .ts-cp2,html:not([data-theme="light"]) .user-chip .uc-av,html:not([data-theme="light"]) .v-mic,html:not([data-theme="light"]) .wm-ic,html:not([data-theme="light"]) .wn-ans,html:not([data-theme="light"]) .xl-per button.on{color:#1c2200!important;}
+html:not([data-theme="light"]) #catalogView .mycar-bar.on,html:not([data-theme="light"]) #splash .sp-dots i:nth-child(3),html:not([data-theme="light"]) #splash .sp-ln.l1,html:not([data-theme="light"]) #storesList .wn-cta,html:not([data-theme="light"]) #storesView .ps-cam,html:not([data-theme="light"]) .ab-ok,html:not([data-theme="light"]) .add-btn,html:not([data-theme="light"]) .aq .aq-ok,html:not([data-theme="light"]) .aq-chips button.on,html:not([data-theme="light"]) .aq-hero,html:not([data-theme="light"]) .aq-ok,html:not([data-theme="light"]) .bar,html:not([data-theme="light"]) .big-btn,html:not([data-theme="light"]) .brand .wm-ic,html:not([data-theme="light"]) .btn-save,html:not([data-theme="light"]) .ch-ntf .ch-ava,html:not([data-theme="light"]) .chip.on,html:not([data-theme="light"]) .cloud-banner button,html:not([data-theme="light"]) .cp-top.on,html:not([data-theme="light"]) .db-add,html:not([data-theme="light"]) .db-c,html:not([data-theme="light"]) .e-btn,html:not([data-theme="light"]) .fd-cats.v2 .fd-cat.on i,html:not([data-theme="light"]) .fd-sa i,html:not([data-theme="light"]) .fd-shops.v2 .fd-sr>i,html:not([data-theme="light"]) .fd-t.on,html:not([data-theme="light"]) .fd-top,html:not([data-theme="light"]) .gps-btn,html:not([data-theme="light"]) .gr-b.top.on,html:not([data-theme="light"]) .ib-r i,html:not([data-theme="light"]) .lf-btn,html:not([data-theme="light"]) .lg-mark,html:not([data-theme="light"]) .mini-btn:not(.ghost),html:not([data-theme="light"]) .mkt-add:not(.ghost),html:not([data-theme="light"]) .mycar-bar,html:not([data-theme="light"]) .nav button.fab svg,html:not([data-theme="light"]) .ob-chips button.on,html:not([data-theme="light"]) .oline.done,html:not([data-theme="light"]) .part-img-pick .pip-edit,html:not([data-theme="light"]) .pc-top,html:not([data-theme="light"]) .pf-cat.on,html:not([data-theme="light"]) .pf-scan,html:not([data-theme="light"]) .pf-step button:last-of-type,html:not([data-theme="light"]) .prof-btn.amber,html:not([data-theme="light"]) .prof-logo .cam,html:not([data-theme="light"]) .qa-hit button,html:not([data-theme="light"]) .qa-own button,html:not([data-theme="light"]) .rc-img,html:not([data-theme="light"]) .rc-mark,html:not([data-theme="light"]) .review-card .rc-av,html:not([data-theme="light"]) .scan-line,html:not([data-theme="light"]) .sh-name em,html:not([data-theme="light"]) .shop-car,html:not([data-theme="light"]) .shop-pin,html:not([data-theme="light"]) .sm-ic,html:not([data-theme="light"]) .srow .add-btn[onclick*="scan"],html:not([data-theme="light"]) .store-top,html:not([data-theme="light"]) .switch.on,html:not([data-theme="light"]) .tool-chip.active,html:not([data-theme="light"]) .top-hero,html:not([data-theme="light"]) .tp-img i,html:not([data-theme="light"]) .ts-card button,html:not([data-theme="light"]) .ts-cp2,html:not([data-theme="light"]) .user-chip .uc-av,html:not([data-theme="light"]) .v-mic,html:not([data-theme="light"]) .wm-ic,html:not([data-theme="light"]) .wn-ans,html:not([data-theme="light"]) .xl-per button.on{color:#1c2200!important;}
 </style>
 </head>
 <body>
@@ -2559,7 +2614,7 @@ const I18N={
 function t(key){const lang=(SHOP&&SHOP.lang==='ru')?'ru':'uz';return (I18N[lang]&&I18N[lang][key])||I18N.uz[key]||key;}
 
 /* ===== To'liq avtomatik uz→ru tarjima (butun matnlar) ===== */
-const RU_DICT={"Ovoz bilan":"Голосом","Shablonni to'ldirish":"Заполнить","Gapiring yoki yozing…":"Говорите или пишите…","Qarzlar":"Долги","+ Qarz":"+ Долг","Hammasi yopilgan":"Все закрыты","Hozircha qarz yo'q":"Пока нет долгов","Ochiq qarz yo'q ✓":"Открытых долгов нет ✓","Eslatish":"Напомнить","To'ladi":"Оплатил","Yangi qarz":"Новый долг","Eslatma yuborish":"Отправить напоминание","Qancha to'ladi?":"Сколько оплатил?","Nusxa olish":"Копировать","Qo'ng'iroq":"Позвонить","Asosiy":"Основное","Narx va soni":"Цена и количество","Tovar rasmi":"Фото товара","Rasmli tovar tezroq sotiladi":"Товар с фото продаётся быстрее","Almashtirish":"Заменить","Shtrix-kod":"Штрих-код","Skanerlang":"Сканируйте","Mos mashinalar":"Подходит для машин","Vergul bilan ajrating":"Через запятую","Sotuv narxi":"Цена продажи","Tan narx":"Себестоимость","Soni":"Количество","dona":"шт","Har donadan foyda":"Прибыль с единицы","Ikkala narxni yozsangiz, foyda shu yerda chiqadi":"Введите обе цены, и здесь появится прибыль","Tovarni o'chirish":"Удалить товар","Aniqmi? Yana bir bosing":"Точно? Нажмите ещё раз","Avto ehtiyot qismlar: do'kon va xaridor":"Автозапчасти: магазин и покупатель","Mashina: Hammasi":"Машина: Все","O'zgartirish":"Изменить","Filtr":"Фильтр","tovar":"товаров","Tovar rasmi":"Фото товара","Mashinani tanlang":"Выберите машину","Hammasi":"Все","Tugagan":"Нет","Narxsiz":"Без цены","Sotuvlar":"Продажи","Tovarlarga mashina yozilsa, shu yerda chiqadi.":"Появится, когда у товаров указаны машины.","Statistika":"Статистика","Savdo va statistika":"Продажи и статистика","Baholar va sharhlar":"Оценки и отзывы","Umumiy ko'rsatkichlar":"Общие показатели","Do'kon":"Магазин","Do'kon ma'lumotlari":"Данные магазина","Manzil va aloqa":"Адрес и контакты","Ish jadvali":"График работы","Yetkazib berish":"Доставка","To'lov usullari":"Способы оплаты","Xodimlar (sotuvchilar)":"Сотрудники (продавцы)","Sozlamalar":"Настройки","Xavfsizlik va zaxira":"Безопасность и резерв","Parolni o'zgartirish":"Сменить пароль","Ma'lumotni saqlash (backup)":"Сохранить данные (backup)","Fayldan tiklash":"Восстановить из файла","Avtomat zaxiradan tiklash":"Восстановить из автокопии","Hammasini tozalash":"Очистить всё","Hisobdan chiqish":"Выйти из аккаунта","Mening":"Моё","Mening mashinalarim":"Мои машины","Manzillarim":"Мои адреса","Sevimli zapchastlar":"Избранные запчасти","Xarid tarixim":"История покупок","Mening ma'lumotlarim":"Мои данные","Do'kon haqida":"О магазине","Bor":"Есть","Yo'q":"Нет","Saralash":"Сортировка","Katak":"Плитка","Ro'yxat":"Список","Yangi qo'shilgan":"Новые","Arzon → qimmat":"Дешёвые → дорогие","Qimmat → arzon":"Дорогие → дешёвые","Ko'p qolgan":"Много осталось","Alifbo (A→Z)":"Алфавит (А→Я)","Xabarlar":"Сообщения","Sotuvchiga yozish":"Написать продавцу","💬 Sotuvchiga yozish":"💬 Написать продавцу","Xabar yozing...":"Напишите сообщение...","Hozircha xabarlar yo'q":"Пока нет сообщений","Birinchi bo'lib yozing":"Напишите первым","Yangi xabar":"Новое сообщение","Xabar yuborilmadi. Internetni tekshiring":"Сообщение не отправлено. Проверьте интернет","Sotuvchi":"Продавец","Ulash":"Подключить","Chat serveri":"Сервер чата","Chat serveri ulandi ✓":"Сервер чата подключён ✓","Chat serveri o'chirildi":"Сервер чата отключён","Siz: ":"Вы: ","Haqiqiy chat uchun server ulanmagan. Hozir xabarlar faqat shu telefonda saqlanadi.":"Сервер для настоящего чата не подключён. Сейчас сообщения хранятся только на этом телефоне.","Katalog tez orada. Hozircha sotuvchiga yozing":"Каталог скоро появится. Пока напишите продавцу","Hali xabar yo'q.":"Сообщений пока нет.","Xush kelibsiz!":"Добро пожаловать!","Jami tovar":"Всего товаров","Bugungi savdo":"Продажи сегодня","Yangi buyurtma":"Новые заказы","Ombor holati":"Состояние склада","Bor":"В наличии","Kam qolgan":"Заканчивается","Tugagan":"Нет в наличии",
+const RU_DICT={"mos zapchastlar tepada chiqadi":"подходящие запчасти будут сверху","Mashinangizni tanlang":"Выберите машину","tovar":"товаров","Ochiq":"Открыто","Yopiq":"Закрыто","Ovoz bilan":"Голосом","Shablonni to'ldirish":"Заполнить","Gapiring yoki yozing…":"Говорите или пишите…","Qarzlar":"Долги","+ Qarz":"+ Долг","Hammasi yopilgan":"Все закрыты","Hozircha qarz yo'q":"Пока нет долгов","Ochiq qarz yo'q ✓":"Открытых долгов нет ✓","Eslatish":"Напомнить","To'ladi":"Оплатил","Yangi qarz":"Новый долг","Eslatma yuborish":"Отправить напоминание","Qancha to'ladi?":"Сколько оплатил?","Nusxa olish":"Копировать","Qo'ng'iroq":"Позвонить","Asosiy":"Основное","Narx va soni":"Цена и количество","Tovar rasmi":"Фото товара","Rasmli tovar tezroq sotiladi":"Товар с фото продаётся быстрее","Almashtirish":"Заменить","Shtrix-kod":"Штрих-код","Skanerlang":"Сканируйте","Mos mashinalar":"Подходит для машин","Vergul bilan ajrating":"Через запятую","Sotuv narxi":"Цена продажи","Tan narx":"Себестоимость","Soni":"Количество","dona":"шт","Har donadan foyda":"Прибыль с единицы","Ikkala narxni yozsangiz, foyda shu yerda chiqadi":"Введите обе цены, и здесь появится прибыль","Tovarni o'chirish":"Удалить товар","Aniqmi? Yana bir bosing":"Точно? Нажмите ещё раз","Avto ehtiyot qismlar: do'kon va xaridor":"Автозапчасти: магазин и покупатель","Mashina: Hammasi":"Машина: Все","O'zgartirish":"Изменить","Filtr":"Фильтр","tovar":"товаров","Tovar rasmi":"Фото товара","Mashinani tanlang":"Выберите машину","Hammasi":"Все","Tugagan":"Нет","Narxsiz":"Без цены","Sotuvlar":"Продажи","Tovarlarga mashina yozilsa, shu yerda chiqadi.":"Появится, когда у товаров указаны машины.","Statistika":"Статистика","Savdo va statistika":"Продажи и статистика","Baholar va sharhlar":"Оценки и отзывы","Umumiy ko'rsatkichlar":"Общие показатели","Do'kon":"Магазин","Do'kon ma'lumotlari":"Данные магазина","Manzil va aloqa":"Адрес и контакты","Ish jadvali":"График работы","Yetkazib berish":"Доставка","To'lov usullari":"Способы оплаты","Xodimlar (sotuvchilar)":"Сотрудники (продавцы)","Sozlamalar":"Настройки","Xavfsizlik va zaxira":"Безопасность и резерв","Parolni o'zgartirish":"Сменить пароль","Ma'lumotni saqlash (backup)":"Сохранить данные (backup)","Fayldan tiklash":"Восстановить из файла","Avtomat zaxiradan tiklash":"Восстановить из автокопии","Hammasini tozalash":"Очистить всё","Hisobdan chiqish":"Выйти из аккаунта","Mening":"Моё","Mening mashinalarim":"Мои машины","Manzillarim":"Мои адреса","Sevimli zapchastlar":"Избранные запчасти","Xarid tarixim":"История покупок","Mening ma'lumotlarim":"Мои данные","Do'kon haqida":"О магазине","Bor":"Есть","Yo'q":"Нет","Saralash":"Сортировка","Katak":"Плитка","Ro'yxat":"Список","Yangi qo'shilgan":"Новые","Arzon → qimmat":"Дешёвые → дорогие","Qimmat → arzon":"Дорогие → дешёвые","Ko'p qolgan":"Много осталось","Alifbo (A→Z)":"Алфавит (А→Я)","Xabarlar":"Сообщения","Sotuvchiga yozish":"Написать продавцу","💬 Sotuvchiga yozish":"💬 Написать продавцу","Xabar yozing...":"Напишите сообщение...","Hozircha xabarlar yo'q":"Пока нет сообщений","Birinchi bo'lib yozing":"Напишите первым","Yangi xabar":"Новое сообщение","Xabar yuborilmadi. Internetni tekshiring":"Сообщение не отправлено. Проверьте интернет","Sotuvchi":"Продавец","Ulash":"Подключить","Chat serveri":"Сервер чата","Chat serveri ulandi ✓":"Сервер чата подключён ✓","Chat serveri o'chirildi":"Сервер чата отключён","Siz: ":"Вы: ","Haqiqiy chat uchun server ulanmagan. Hozir xabarlar faqat shu telefonda saqlanadi.":"Сервер для настоящего чата не подключён. Сейчас сообщения хранятся только на этом телефоне.","Katalog tez orada. Hozircha sotuvchiga yozing":"Каталог скоро появится. Пока напишите продавцу","Hali xabar yo'q.":"Сообщений пока нет.","Xush kelibsiz!":"Добро пожаловать!","Jami tovar":"Всего товаров","Bugungi savdo":"Продажи сегодня","Yangi buyurtma":"Новые заказы","Ombor holati":"Состояние склада","Bor":"В наличии","Kam qolgan":"Заканчивается","Tugagan":"Нет в наличии",
 "Do'kon ma'lumotlari":"Данные магазина","Do'kon nomi":"Название магазина","Do'kon haqida":"О магазине",
 "Do'kon haqida (mijoz ko'radi)":"О магазине (видит клиент)","Do'kon joylashuvi (xaritada belgilang)":"Локация магазина (отметьте на карте)",
 "Ish vaqti":"Время работы","Ish jadvali":"График работы","🕐 Ish jadvali":"🕐 График работы",
@@ -5697,7 +5752,7 @@ function exportReport(){
 /* ============ MIJOZ ============ */
 let custFilter='';
 function renderCustFilters(){
-  document.getElementById('custFilters').innerHTML='<button class="chip '+(custFilter===''?'on':'')+'" onclick="custFilter=\'\';renderCustFilters();renderCustCatalog()">Hammasi</button>'+CATS.map(c=>'<button class="chip '+(custFilter===c?'on':'')+'" onclick="custFilter=\''+c+'\';renderCustFilters();renderCustCatalog()">'+CAT_ICON[c]+' '+c+'</button>').join('');
+  document.getElementById('custFilters').innerHTML='<button class="chip '+(custFilter===''?'on':'')+'" onclick="custFilter=\'\';renderCustFilters();renderCustCatalog()">Hammasi</button>'+CATS.map(c=>'<button class="chip '+(custFilter===c?'on':'')+'" onclick="custFilter=\''+c+'\';renderCustFilters();renderCustCatalog()">'+c+'</button>').join('');
 }
 function renderCustCatalog(){
   const q=document.getElementById('custSearch').value;
@@ -5721,12 +5776,12 @@ function renderCustCatalog(){
     if(mycar){
       const cnt=source.filter(p=>carFits(p)).length;
       carBar.innerHTML=`<div class="mycar-bar ${_onlyMyCar?'on':''}" onclick="toggleMyCar()">
-        <span>🚗 ${myCarStr}</span>
+        <span>${shIc('car',20)}${myCarStr}</span>
         <span class="mcb-cnt">${_onlyMyCar?'✓ faqat mos ('+cnt+')':'mos: '+cnt+' ta'}</span>
       </div>`;
     }else{
       carBar.innerHTML=`<div class="mycar-bar add" onclick="editCar()">
-        <span>🚗 Mashinangizni qo'shing</span><span class="mcb-cnt">mos zapchast uchun →</span>
+        <span>${shIc('car',20)}Mashinangizni tanlang</span><span class="mcb-cnt">mos zapchastlar tepada chiqadi</span>
       </div>`;
     }
   }
@@ -5751,7 +5806,7 @@ function renderCustCatalog(){
       <div class="mkt-body">
         <div class="mkt-price">${pmoney(p)}${psub(p)}</div>
         <div class="mkt-name">${p.name}</div>
-        <div class="mkt-rating">${rt.count?'⭐ '+rt.avg.toFixed(1)+' <span class="mg-rc">('+rt.count+')</span>':'<span class="mg-rc">Baho yo\'q</span>'}</div>
+        <div class="mkt-rating">${rt.count?'⭐ '+rt.avg.toFixed(1)+' <span class="mg-rc">('+rt.count+')</span>':''}</div>
         <div class="mkt-tags">${profit}</div>
         ${p.qty>0?'<button class="mkt-add" onclick="event.stopPropagation();custAdd(\''+p.id+'\')">'+t('add_to_cart')+'</button>':'<button class="mkt-add ghost" disabled>'+t('finished')+'</button>'}
       </div>
@@ -6197,68 +6252,69 @@ function shopAvgRating(){
   if(!r.length)return 0;
   return r.reduce((a,x)=>a+x.rating,0)/r.length;
 }
+/* ---- do'kon sahifasi (mijoz ko'radi): muqova, nom, holat, aloqa tugmalari ---- */
+const SH_IC={
+  back:'<path d="M15 5l-7 7 7 7"/>',pin:'<path d="M12 21s-6-5.500-6-11a6 6 0 0 1 12 0c0 5.500-6 11-6 11z"/><circle cx="12" cy="10" r="2.200"/>',
+  chat:'<path d="M21 12a8 8 0 0 1-11.600 7.100L4 20l1-4.600A8 8 0 1 1 21 12z"/>',phone:'<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  star:'<path d="M12 4l2.400 5 5.600.800-4 3.900.900 5.500-4.900-2.600-4.900 2.600.900-5.500-4-3.900 5.600-.800z"/>',truck:'<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.600"/><circle cx="17" cy="18" r="1.600"/>',
+  tg:'<path d="M21 4L3 11l6 2.200L11 20l3-4.200 4.800 3.500L21 4zM9 13.200L18 7"/>',ig:'<rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/>',chev:'<path d="M9 6l6 6-6 6"/>',
+  car:'<path d="M4 16v-4l2-5h12l2 5v4z"/><circle cx="8" cy="16" r="1.600"/><circle cx="16" cy="16" r="1.600"/>'
+};
+function shIc(k,z){return '<svg viewBox="0 0 24 24" width="'+(z||20)+'" height="'+(z||20)+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+SH_IC[k]+'</svg>';}
+function openNowOf(sch){
+  if(!sch)return null;
+  const now=new Date(),d=sch[(now.getDay()+6)%7];
+  if(!d||d.off)return {open:false,text:'bugun dam olish'};
+  const cur=now.getHours()*60+now.getMinutes(),m=x=>{const a=String(x).split(':').map(Number);return a[0]*60+(a[1]||0);};
+  if(cur>=m(d.open||'09:00')&&cur<m(d.close||'19:00'))return {open:true,text:(d.close||'19:00')+' gacha'};
+  return {open:false,text:(d.open||'09:00')+' da ochiladi'};
+}
+function storeHead(o){
+  const ru=SHOP.lang==='ru',L=(a,b)=>ru?b:a,E=chEsc;
+  const on=openNowOf(o.schedule),ph=(o.phone||'').replace(/[^0-9+]/g,'');
+  const tg=socUrl(o.telegram,'https://t.me/'),ig=socUrl(o.instagram,'https://instagram.com/');
+  const mapA=o.lat&&o.lng?(o.mine?'onclick="openMap()"':'href="https://maps.google.com/?q='+o.lat+','+o.lng+'" target="_blank" rel="noopener"'):'';
+  const del=o.delivery&&o.delivery.on;
+  let meta='';
+  if(on)meta+='<span class="sh-open '+(on.open?'op':'cl')+'"><i></i>'+(on.open?'Ochiq':'Yopiq')+(on.text?' · '+on.text:'')+'</span>';
+  if(o.reviews>0)meta+='<span class="sh-rate">'+shIc('star',15)+'<b>'+(+o.rating).toFixed(1).replace('.',',')+'</b> ('+o.reviews+')</span>';
+  meta+='<span class="sp-stat"><b>'+o.cnt+'</b> tovar</span>';
+  let acts='';
+  if(ph)acts+='<a class="sh-b pri" href="tel:'+E(ph)+'">'+shIc('phone')+'<span>'+L('Qo\'ng\'iroq','Позвонить')+'</span></a>';
+  if(o.chatId)acts+='<button class="sh-b'+(ph?'':' pri')+'" onclick="openChat(\''+E(o.chatId)+'\')">'+shIc('chat')+'<span>'+L('Yozish','Написать')+'</span></button>';
+  let more='';
+  if(tg)more+='<a class="sh-c tg soc-b" href="'+E(tg)+'" target="_blank" rel="noopener">'+shIc('tg',18)+'Telegram</a>';
+  if(ig)more+='<a class="sh-c soc-b" href="'+E(ig)+'" target="_blank" rel="noopener">'+shIc('ig',18)+'Instagram</a>';
+  if(mapA)more+='<a class="sh-c" '+mapA+'>'+shIc('pin',18)+L('Xaritada','На карте')+'</a>';
+  if(o.mine)more+='<button class="sh-c" onclick="openShopReviews()">'+shIc('star',18)+(o.reviews?L('Sharhlar','Отзывы'):L('Baholash','Оценить'))+'</button>';
+  if(del)more+='<span class="sh-c st">'+shIc('truck',18)+L('Yetkazib beradi','Доставка')+'</span>';
+  return '<div class="sh'+(o.banner?' cov':'')+'">'+
+    (o.banner?'<div class="sh-cover"><img src="'+o.banner+'" alt=""></div>':'')+
+    '<div class="sh-top"><div class="sp-ava sh-ava">'+(o.logo?'<img src="'+o.logo+'" alt="">':E((o.name||'?').trim().charAt(0).toUpperCase()))+'</div>'+
+      '<div class="sh-i"><h2 class="sh-name">'+E(o.name||'Do\'kon')+(o.top?' <em>TOP</em>':'')+'</h2><div class="sh-meta">'+meta+'</div></div></div>'+
+    (o.about?'<p class="sh-about">'+E(o.about)+'</p>':'')+
+    (o.addr?'<'+(mapA?'a '+mapA:'div')+' class="sh-addr">'+shIc('pin',18)+'<span>'+E(o.addr)+'</span>'+(mapA?shIc('chev',16):'')+'</'+(mapA?'a':'div')+'>':'')+
+    (acts?'<div class="sh-acts">'+acts+'</div>':'')+
+    (more?'<div class="sh-more">'+more+'</div>':'')+
+  '</div>';
+}
 function openStore(id){
   document.getElementById('storesView').style.display='none';
   document.getElementById('catalogView').style.display='block';
   window.scrollTo(0,0);
-  const prof=document.getElementById('storeProfile');
+  const prof=document.getElementById('storeProfile');let o;
   if(id==='my'){
     _currentStore='my';
-    document.getElementById('shopTopbar').innerHTML=`<button class="back-stores" onclick="backToStores()">← Do'konlar</button>
-      <div class="stb-name">${SHOP.name||'Do\'kon'}</div>
-      <button class="stb-info" onclick="openMap()">📍</button>`;
-    const rt=shopAvgRating();
-    const rev=(REVIEWS.shop||[]).length;
-    const cnt=DB.filter(p=>p.price>0).length;
-    const openNow=isShopOpenNow();
-    prof.innerHTML=`<div class="store-profile">
-      <div class="sp-top">
-        <div class="sp-ava" style="--ac:#3dd9a0;">${SHOP.logo?'<img src="'+SHOP.logo+'">':(SHOP.name||'D').trim().charAt(0).toUpperCase()}</div>
-        <div class="sp-info">
-          <div class="sp-name">${SHOP.name||'Mening do\'konim'}</div>
-          <div class="sp-rating">${starsHtml(rt)} ${rt?'<b>'+rt.toFixed(1)+'</b>':''} <span class="sp-rev">${rev?'('+rev+' sharh)':'baho yo\'q'}</span></div>
-          <div class="sp-badges"><span class="sp-badge ${openNow.open?'op':'cl'}">${openNow.open?'🟢 Ochiq':'🔴 Yopiq'}${openNow.text?' · '+openNow.text:''}</span></div>
-        </div>
-      </div>
-      <div class="sp-stats">
-        <div class="sp-stat"><b>${cnt}</b><span>tovar</span></div>
-        <div class="sp-stat"><b>${rt?rt.toFixed(1):'—'}</b><span>reyting</span></div>
-        <div class="sp-stat"><b>${rev}</b><span>sharh</span></div>
-      </div>
-      ${socialPill(SHOP,false)}
-      ${SHOP.addr?'<div class="sp-addr" onclick="openMap()">📍 '+SHOP.addr+' <span style="color:var(--violet);">xaritada →</span></div>':''}
-      ${SHOP.about?'<div class="sp-about">'+SHOP.about+'</div>':''}
-      ${localStorage.getItem('zp_cloud_uid')?`<button class="sp-review-btn" style="background:var(--g-primary);color:#fff;border:none;margin-bottom:8px;" onclick="openChat('${localStorage.getItem('zp_cloud_uid')}')">💬 Sotuvchiga yozish</button>`:''}
-      <button class="sp-review-btn" onclick="openShopReviews()">⭐ Do'konni baholash</button>
-    </div>`;
-    renderCustCatalog();
+    o=Object.assign({},SHOP,{mine:true,rating:shopAvgRating(),reviews:(REVIEWS.shop||[]).length,cnt:DB.filter(p=>p.price>0).length,chatId:localStorage.getItem('zp_cloud_uid')||'',top:window.shopTopOn?shopTopOn(SHOP):false});
   }else{
     const s=DEMO_STORES.find(x=>x.id===id)||REMOTE_SHOPS.find(x=>x.id===id);
     if(!s){backToStores();return;}
     _currentStore=s;
-    document.getElementById('shopTopbar').innerHTML=`<button class="back-stores" onclick="backToStores()">← Do'konlar</button>
-      <div class="stb-name">${s.name}</div>
-      <button class="stb-info" onclick="openDemoStoreInfo('${s.id}')">ℹ️</button>`;
-    prof.innerHTML=`<div class="store-profile">
-      <div class="sp-top">
-        <div class="sp-ava" style="--ac:${s.color};">${(s.name||'?').trim().charAt(0).toUpperCase()}</div>
-        <div class="sp-info">
-          <div class="sp-name">${s.name}</div>
-          <div class="sp-rating">${starsHtml(s.rating)} <b>${s.rating.toFixed(1)}</b> <span class="sp-rev">(${s.reviews} sharh)</span></div>
-          <div class="sp-badges"><span class="sp-badge op">🟢 Ochiq</span> <span class="sp-cat-badge">${s.cat}</span></div>
-        </div>
-      </div>
-      <div class="sp-stats">
-        <div class="sp-stat"><b>${s.items.length}</b><span>tovar</span></div>
-        <div class="sp-stat"><b>${s.rating.toFixed(1)}</b><span>reyting</span></div>
-        <div class="sp-stat"><b>${s.reviews}</b><span>sharh</span></div>
-      </div>
-      ${socialPill(s)}
-      ${s.addr?'<div class="sp-addr">📍 '+chEsc(s.addr)+'</div>':''}
-      <button class="sp-review-btn" style="background:var(--g-primary);color:#fff;border:none;margin-bottom:8px;" onclick="openChat('${s.id}')">💬 Sotuvchiga yozish</button>
-    </div>`;
-    renderCustCatalog();
+    o=Object.assign({},s,{cnt:s.loaded||!s.cloud?s.items.length:(s.cnt||0),chatId:s.id});
   }
+  document.getElementById('shopTopbar').innerHTML='<button class="back-stores sh-back" onclick="backToStores()">'+shIc('back',20)+'<span>Do\'konlar</span></button>';
+  prof.innerHTML=storeHead(o);
+  renderCustCatalog();
   if(SHOP.lang==='ru')setTimeout(()=>ruTranslate(document.body),50);
 }
 // do'kon hozir ochiqmi (jadval bo'yicha)
@@ -6713,7 +6769,7 @@ fetchRemoteShops=async function(){
     var qs=await F.getDocs(F.collection(C.db,'shops'));var list=[];
     qs.forEach(function(d){var o=d.data();var own=(d.id===C.uid||(SHOP&&d.id===SHOP.id))&&DB.some(function(p){return p.price>0;}); // o'z do'koni tovarlari bilan alohida ko'rsatiladi
       if(!o||!o.ownerId||!o.name||own)return;if(o.status==='blocked')return;
-      list.push({id:d.id,name:o.name,cat:o.cat||'Zapchast do\'koni',rating:0,reviews:0,addr:o.addr||'',phone:o.phone||'',telegram:o.telegram||'',instagram:o.instagram||'',logo:o.logo||'',emoji:'🏪',color:'#0a66e5',parts:[],items:[],cnt:o.partsCount||0,remote:true,cloud:true,top:shopTopOn(o),topParts:o.topParts||{},city:o.city||''});});
+      list.push({id:d.id,name:o.name,cat:o.cat||'Zapchast do\'koni',rating:0,reviews:0,addr:o.addr||'',phone:o.phone||'',telegram:o.telegram||'',instagram:o.instagram||'',logo:o.logo||'',emoji:'🏪',color:'#0a66e5',parts:[],items:[],cnt:o.partsCount||0,remote:true,cloud:true,top:shopTopOn(o),topParts:o.topParts||{},city:o.city||'',about:o.about||'',banner:o.banner||'',lat:o.lat||0,lng:o.lng||0,schedule:o.schedule||null,delivery:o.delivery||null});});
     list.sort(function(a,b){return (b.top?1:0)-(a.top?1:0)||b.cnt-a.cnt;});
     list=fairTop(list,function(x){return x.top;},function(x){return x.id;});
     REMOTE_SHOPS=list;
