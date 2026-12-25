@@ -2233,6 +2233,49 @@ html body .nav#shopNav button.fab svg{width:44px!important;height:44px!important
 html body .nav#shopNav button.on:not(.fab)::before{width:46px;height:44px;margin:-22px 0 0 -23px;}
 html body .nav#shopNav button:not(.fab){min-width:0;}
 
+/* ===== STORIS ===== */
+.st-row{display:flex;gap:12px;margin:10px -12px 4px;padding:2px 12px 4px;overflow-x:auto;scrollbar-width:none;}.st-row::-webkit-scrollbar{display:none;}
+.st-i{all:unset;box-sizing:border-box;flex:none;width:68px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;}
+.st-r{width:64px;height:64px;border-radius:50%;padding:3px;box-sizing:border-box;background:conic-gradient(#b8dc2e,#d9ff4a,#7fa800,#d9ff4a,#b8dc2e);display:block;}
+.st-i.seen .st-r{background:var(--soft);}
+.st-a{width:100%;height:100%;border-radius:50%;box-sizing:border-box;border:2.500px solid var(--oil);background:var(--b1);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800;overflow:hidden;}
+html:not([data-theme="light"]) .st-a{background:#2a2820;color:#d9ff4a;}
+.st-a img{width:100%;height:100%;object-fit:cover;display:block;background:#fff;}
+.st-i em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--chrome);max-width:68px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.st-i.seen em{color:var(--smoke);}
+html.st-lock,html.st-lock body{overflow:hidden!important;}
+#stV{position:fixed;inset:0;z-index:2147483100;background:#000;display:none;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+#stV.on{display:block;}
+#stV .sv-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(30px) brightness(.5);}
+#stV .sv-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;}
+#stV .sv-sh{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 62%,rgba(0,0,0,.8) 100%);pointer-events:none;}
+#stV .sv-bars{position:absolute;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));display:flex;gap:4px;z-index:3;}
+#stV .sv-bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden;}
+#stV .sv-bars i b{display:block;height:100%;width:0;background:#fff;}#stV .sv-bars i.f b{width:100%!important;}
+#stV .sv-top{position:absolute;left:12px;right:8px;top:calc(22px + env(safe-area-inset-top));display:flex;align-items:center;gap:10px;z-index:4;pointer-events:none;}
+#stV .sv-a{flex:none;width:40px;height:40px;border-radius:50%;background:#d9ff4a;color:#23300a;display:grid;place-items:center;font-weight:800;font-size:17px;overflow:hidden;}
+#stV .sv-a img{width:100%;height:100%;object-fit:cover;background:#fff;}
+#stV .sv-n{flex:1;min-width:0;}#stV .sv-n b{display:block;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}#stV .sv-n small{display:block;font-size:12px;color:#e9e5db;}
+#stV .sv-x{all:unset;pointer-events:auto;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;color:#fff;}
+#stV .sv-z{all:unset;position:absolute;top:80px;bottom:150px;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+#stV .sv-z.l{left:0;width:32%;}#stV .sv-z.r{right:0;width:68%;}
+#stV .sv-bot{position:absolute;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:4;}
+#stV .sv-t{margin:0 0 12px;font-size:19px;line-height:1.3;font-weight:800;text-shadow:0 1px 8px rgba(0,0,0,.6);overflow-wrap:anywhere;}
+#stV .sv-go{all:unset;box-sizing:border-box;width:100%;min-height:54px;padding:8px 14px 8px 16px;border-radius:8.0px;background:#d9ff4a;color:#23300a;display:flex;align-items:center;gap:10px;cursor:pointer;font:inherit;}
+#stV .sv-go span{flex:1;min-width:0;}#stV .sv-go b{display:block;font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}#stV .sv-go small{display:block;font-size:13px;font-weight:700;}
+/* do'kon: storis oynasi */
+.st-my{display:flex;flex-direction:column;gap:8px;margin-bottom:10px;}
+.st-m{display:flex;align-items:center;gap:12px;padding:8px;border:1px solid var(--line);border-radius:6.0px;background:var(--card,#fff);}
+.st-m img{flex:none;width:45px;height:80px;border-radius:6px;object-fit:cover;background:var(--fld);}
+.st-m div{flex:1;min-width:0;}.st-m b{display:block;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.st-m small{display:block;font-size:12.5px;color:var(--smoke);}
+.st-m button{all:unset;flex:none;width:44px;height:44px;border-radius:8px;display:grid;place-items:center;color:var(--red);background:var(--fld);cursor:pointer;}
+.st-stat{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:6.0px;background:var(--fld);margin-bottom:10px;font-size:13.5px;}.st-stat b{font-size:18px;font-weight:800;}
+.st-new{display:flex;gap:12px;margin:6px 0 12px;}
+.st-pv{flex:none;width:99px;height:176px;border-radius:6.0px;border:1.500px dashed var(--soft);background:var(--fld);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;color:var(--smoke);cursor:pointer;overflow:hidden;text-align:center;}
+.st-pv img{width:100%;height:100%;object-fit:cover;display:block;}
+.st-f{flex:1;min-width:0;}.st-f .field{margin-bottom:10px;}.st-f select{width:100%;}
+.st-lim{padding:14px;border-radius:6.0px;background:var(--fld);font-size:14px;line-height:1.4;text-align:center;}
+
 </style>
 <style id="pal">
 :root{--b1:#4f6a00;--b2:#5d7a00;--b3:#4f6a00;--b4:#3d5200;--b5:#5d7a00;--b1r:217,255,74;--y1:#d9ff4a;--y2:#c9f03a;--y1r:217,255,74;--t1:#26241d;--k1:#1c2200;--k1r:0,0,0;--onb:#fff;
@@ -6819,7 +6862,7 @@ fetchRemoteShops=async function(){
     var qs=await F.getDocs(F.collection(C.db,'shops'));var list=[];
     qs.forEach(function(d){var o=d.data();var own=(d.id===C.uid||(SHOP&&d.id===SHOP.id))&&DB.some(function(p){return p.price>0;}); // o'z do'koni tovarlari bilan alohida ko'rsatiladi
       if(!o||!o.ownerId||!o.name||own)return;if(o.status==='blocked')return;
-      list.push({id:d.id,name:o.name,cat:o.cat||'Zapchast do\'koni',rating:0,reviews:0,addr:o.addr||'',phone:o.phone||'',telegram:o.telegram||'',instagram:o.instagram||'',logo:o.logo||'',emoji:'🏪',color:'#0a66e5',parts:[],items:[],cnt:o.partsCount||0,remote:true,cloud:true,top:shopTopOn(o),topParts:o.topParts||{},city:o.city||'',about:o.about||'',banner:o.banner||'',lat:o.lat||0,lng:o.lng||0,schedule:o.schedule||null,delivery:o.delivery||null});});
+      list.push({id:d.id,name:o.name,cat:o.cat||'Zapchast do\'koni',rating:0,reviews:0,addr:o.addr||'',phone:o.phone||'',telegram:o.telegram||'',instagram:o.instagram||'',logo:o.logo||'',emoji:'🏪',color:'#0a66e5',parts:[],items:[],cnt:o.partsCount||0,remote:true,cloud:true,top:shopTopOn(o),topParts:o.topParts||{},city:o.city||'',about:o.about||'',banner:o.banner||'',lat:o.lat||0,lng:o.lng||0,schedule:o.schedule||null,delivery:o.delivery||null,stT:o.stT||0});});
     list.sort(function(a,b){return (b.top?1:0)-(a.top?1:0)||b.cnt-a.cnt;});
     list=fairTop(list,function(x){return x.top;},function(x){return x.id;});
     REMOTE_SHOPS=list;
@@ -7401,6 +7444,7 @@ function render(){
   if(q)stores=stores.filter(function(s){return (s.name||'').toLowerCase().indexOf(q)>=0;});
   var list=FEED.filter(function(p){return (!mCar||fits(p))&&(!mFav||FAVS.includes(p.id))&&(!mCity||p._city===mCity)&&(!mCat||p.cat===mCat)&&(!q||matchPart(p,q)||(p._shopName||'').toLowerCase().indexOf(q)>=0);});
   var h='',cnt={},scnt={};FEED.forEach(function(p){cnt[p.cat]=(cnt[p.cat]||0)+1;scnt[p._shop]=(scnt[p._shop]||0)+1;});
+  if(!q&&window.stRow)h+=stRow();
   var ro=null;try{ro=(!q&&typeof ORDERS!=='undefined')?ORDERS.filter(function(o){return o.phone===session.phone&&o.status==='ready';})[0]:null;}catch(x){}
   if(ro)h+='<button class="fd-ord" onclick="cgo(\'myorders\',document.querySelectorAll(\'#custNav button\')[2])"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></span><div><b>Zakazingiz tayyor</b><small>#'+e(ro.id)+(ro.pin?' · olib ketish kodi '+e(ro.pin):'')+'</small></div><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></i></button>';
   var cl2=CATS.slice();if(!mAll){cl2=cl2.slice(0,4);if(mCat&&cl2.indexOf(mCat)<0)cl2[3]=mCat;}
@@ -8490,7 +8534,7 @@ function wantCta(){
   var el=q('storesList');if(!el||!isCust()||el.querySelector('.wn-cta'))return;
   var emp=el.querySelector('.empty'),tools=el.querySelector('.fd-tools');
   var h='<button class="wn-cta" onclick="openWant({text:(document.getElementById(\'storeSearch\')||{}).value||\'\'})"><span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l8 4V6l-8 4z"/><path d="M18 9.5a4 4 0 0 1 0 5"/></svg></span><div><b>'+L('Kerakli zapchastni topolmadingizmi?','Не нашли нужную запчасть?')+'</b><small>'+L('So\'rov qoldiring — do\'konlar o\'zi narx aytadi','Оставьте запрос — магазины сами назовут цену')+'</small></div><em>'+L('Yozish','Написать')+'</em></button>';
-  if(emp)emp.insertAdjacentHTML('afterend',h);else if(tools)el.insertAdjacentHTML('afterbegin',h);else return;
+  if(emp)emp.insertAdjacentHTML('afterend',h);else if(tools){var sr=el.querySelector('.st-row');if(sr)sr.insertAdjacentHTML('afterend',h);else el.insertAdjacentHTML('afterbegin',h);}else return;
   ru(el.querySelector('.wn-cta'));
 }
 (function obs(){var el=q('storesList');if(!el){setTimeout(obs,800);return;}new MutationObserver(function(){wantCta();}).observe(el,{childList:true});wantCta();})();
@@ -8859,10 +8903,10 @@ function bnLoad(force){
 function bnActive(){var n=Date.now();return BNS.list.filter(function(b){return b.until>n&&!(b.from>n);}).sort(function(a,b){return a.id<b.id?-1:1;});}
 // statistika: ko'rildi / bosildi (do'kon statistikasi ichida bv, bc)
 var bnSeen={},bnQ={},bnT=0;
-function bnTrack(shop,type,id){if(!shop||!isCust()||shop===localStorage.getItem('zp_cloud_uid'))return;if(type==='bv'){if(bnSeen[id])return;bnSeen[id]=1;}
-  var o=bnQ[shop]=bnQ[shop]||{bv:0,bc:0};o[type]++;clearTimeout(bnT);bnT=setTimeout(bnFlush,3000);}
+function bnTrack(shop,type,id){if(!shop||!isCust()||shop===localStorage.getItem('zp_cloud_uid'))return;if(type==='bv'||type==='sv'){if(bnSeen[type+id])return;bnSeen[type+id]=1;}
+  var o=bnQ[shop]=bnQ[shop]||{bv:0,bc:0,sv:0};o[type]++;clearTimeout(bnT);bnT=setTimeout(bnFlush,3000);}
 function bnFlush(){var qq=bnQ;bnQ={};if(!Object.keys(qq).length)return;var d=new Date(),day=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  custDb().then(function(x){Object.keys(qq).forEach(function(shop){var o=qq[shop],u={};if(o.bv)u.bv=F.increment(o.bv);if(o.bc)u.bc=F.increment(o.bc);F.setDoc(F.doc(x.db,'shops',shop,'stats',day),u,{merge:true}).catch(function(){});});}).catch(function(){});}
+  custDb().then(function(x){Object.keys(qq).forEach(function(shop){var o=qq[shop],u={};if(o.bv)u.bv=F.increment(o.bv);if(o.bc)u.bc=F.increment(o.bc);if(o.sv)u.sv=F.increment(o.sv);F.setDoc(F.doc(x.db,'shops',shop,'stats',day),u,{merge:true}).catch(function(){});});}).catch(function(){});}
 window.addEventListener('pagehide',bnFlush);
 // bosh sahifadagi karusel
 var bnSl=[],bnI=0,bnTm=0;
@@ -8992,7 +9036,136 @@ if(typeof window.admTab==='function'){var _at2=window.admTab;window.admTab=funct
 window.bnAdmDel=function(id){if(!confirm(L('Bu bannerni olib tashlaysizmi? Pul o\'zi qaytmaydi — avval do\'kon bilan kelishing.','Убрать этот баннер? Деньги сами не вернутся — сначала договоритесь с магазином.')))return;
   F.deleteDoc(F.doc(C.db,'settings',id)).then(function(){BNS.list=BNS.list.filter(function(b){return b.id!==id;});toast(L('Olib tashlandi','Убрано'));bnAdmDraw();}).catch(function(err){toast('Xato: '+(err.code||err.message));});};
 
-window.__extra={bn:BNS,bnPlan:bnPlanFor,bnSet:function(l){BNS.list=l;BNS.frozen=1;},bnImg:bnSetImg,bnC:BC,bnOut:bnOut,same:same,qaFind:qaFind,guess:guess,catOf:catOf,daySig:daySig,sw:function(l){SW.list=l;SW.frozen=1;drawShopWants();},mw:function(l){l.forEach(function(w){WC[w.id]=w;});localStorage.setItem('zp_wants',JSON.stringify(l.map(function(w){return w.id;})));drawMyWants();}};
+function esc(v){return chEsc(String(v==null?'':v));}
+/* ================= STORIS: do'kon 24 soatlik rasm qo'yadi, mijoz bosh ekranda ko'radi ================= */
+var ST={W:720,H:1280,TTL:864e5,SEC:5000,cache:{},img:'',mine:[],busy:0};
+// tarifga qarab cheklov (hozircha hamma uchun kuniga 1 ta; tariflar chiqqanda shu yer o'zgaradi)
+function stLimit(){return {n:1,days:1};}
+function stSeen(){try{return JSON.parse(localStorage.getItem('zp_st_seen')||'{}');}catch(x){return {};}}
+function stAgo(t){var m=Math.max(1,Math.round((Date.now()-t)/6e4));return m<60?m+L(' daqiqa oldin',' мин назад'):Math.round(m/60)+L(' soat oldin',' ч назад');}
+function stShops(){
+  var n=Date.now(),seen=stSeen(),a=[],my=localStorage.getItem('zp_cloud_uid');
+  try{if(my&&typeof SHOP!=='undefined'&&SHOP.stT>n)a.push({id:my,open:'my',name:SHOP.name||'',logo:SHOP.logo||'',stT:SHOP.stT,top:false});}catch(x){}
+  (typeof REMOTE_SHOPS!=='undefined'?REMOTE_SHOPS:[]).forEach(function(s){if(s.stT>n&&s.id!==my)a.push({id:s.id,open:s.id,name:s.name,logo:s.logo,stT:s.stT,top:!!s.top});});
+  a.forEach(function(s){s.seen=seen[s.id]>=s.stT;});
+  return a.sort(function(x,y){return (x.seen-y.seen)||(y.top-x.top)||(y.stT-x.stT);});
+}
+window.stRow=function(){
+  if(!isCust())return '';var a=stShops();if(!a.length)return '';
+  return '<div class="st-row">'+a.map(function(s){var nm=String(s.name||'?').trim();
+    return '<button class="st-i'+(s.seen?' seen':'')+'" onclick="stOpen(\''+s.id+'\')"><span class="st-r"><span class="st-a">'+(s.logo?'<img src="'+s.logo+'" alt="">':esc(nm.charAt(0).toUpperCase()))+'</span></span><em>'+esc(nm)+'</em></button>';}).join('')+'</div>';
+};
+function stLoad(sid){
+  var c=ST.cache[sid];if(c&&Date.now()-c.at<6e4)return Promise.resolve(c.list);
+  return bnDb().then(function(db){return F.getDocs(F.collection(db,'shops',sid,'stories'));}).then(function(qs){var l=[],n=Date.now();
+    qs.forEach(function(d){var x=d.data();if(x.until>n&&x.img)l.push(Object.assign({id:d.id},x));});l.sort(function(a,b){return a.t-b.t;});ST.cache[sid]={at:Date.now(),list:l};return l;});
+}
+/* ---- ko'rish oynasi ---- */
+var SV={q:[],si:0,i:0,list:[],t0:0,left:0,raf:0,hold:false};
+function svEl(){var e=q('stV');if(e)return e;e=document.createElement('div');e.id='stV';e.setAttribute('role','dialog');e.setAttribute('aria-label','Storis');
+  e.innerHTML='<div class="sv-bg"></div><img class="sv-img" alt=""><div class="sv-sh"></div><div class="sv-bars"></div>'+
+    '<div class="sv-top"><span class="sv-a"></span><span class="sv-n"><b></b><small></small></span><button class="sv-x" aria-label="Yopish" onclick="stClose()"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'+
+    '<button class="sv-z l" aria-label="Oldingi" onclick="stStep(-1)"></button><button class="sv-z r" aria-label="Keyingi" onclick="stStep(1)"></button>'+
+    '<div class="sv-bot"><p class="sv-t"></p><button class="sv-go" onclick="stGo()"></button></div>';
+  document.body.appendChild(e);
+  var dn=function(){SV.hold=true;},up=function(){SV.hold=false;};
+  e.addEventListener('touchstart',dn,{passive:true});e.addEventListener('touchend',up);e.addEventListener('touchcancel',up);e.addEventListener('mousedown',dn);e.addEventListener('mouseup',up);
+  return e;}
+function svShow(){
+  var e=svEl(),s=SV.q[SV.si],x=SV.list[SV.i];if(!s||!x){stClose();return;}
+  e.querySelector('.sv-img').src=x.img;e.querySelector('.sv-bg').style.backgroundImage='url('+x.img+')';
+  e.querySelector('.sv-a').innerHTML=s.logo?'<img src="'+s.logo+'" alt="">':esc(String(s.name||'?').trim().charAt(0).toUpperCase());
+  e.querySelector('.sv-n b').textContent=s.name||'';e.querySelector('.sv-n small').textContent=stAgo(x.t);
+  var t=e.querySelector('.sv-t');t.textContent=x.text||'';t.style.display=x.text?'':'none';
+  e.querySelector('.sv-go').innerHTML=(x.pid&&x.pname?'<span><b>'+esc(x.pname)+'</b>'+(x.pprice?'<small>'+money(x.pprice)+'</small>':'')+'</span>':'<span><b>'+L('Do\'konga kirish','Перейти в магазин')+'</b></span>')+'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+  e.querySelector('.sv-bars').innerHTML=SV.list.map(function(_,k){return '<i'+(k<SV.i?' class="f"':'')+'><b></b></i>';}).join('');
+  SV.left=ST.SEC;SV.t0=performance.now();
+  bnTrack(s.id,'sv',x.id);
+  if(SV.i===SV.list.length-1){var m=stSeen();m[s.id]=s.stT;try{localStorage.setItem('zp_st_seen',JSON.stringify(m));}catch(z){}}
+}
+function svTick(now){
+  var e=q('stV');if(!e||!e.classList.contains('on'))return;
+  var dt=now-SV.t0;SV.t0=now;if(!SV.hold&&!document.hidden)SV.left-=dt;
+  var b=e.querySelectorAll('.sv-bars i')[SV.i];if(b)b.firstChild.style.width=Math.min(100,100*(1-SV.left/ST.SEC))+'%';
+  if(SV.left<=0){stStep(1);if(!e.classList.contains('on'))return;}
+  SV.raf=requestAnimationFrame(svTick);}
+function svShop(){
+  var s=SV.q[SV.si];if(!s){stClose();return;}
+  stLoad(s.id).then(function(l){if(SV.q[SV.si]!==s)return;if(!l.length){SV.q.splice(SV.si,1);return svShop();}
+    SV.list=l;SV.i=SV.back?l.length-1:0;SV.back=0;svShow();var e=svEl();if(!e.classList.contains('on')){e.classList.add('on');document.documentElement.classList.add('st-lock');SV.t0=performance.now();cancelAnimationFrame(SV.raf);SV.raf=requestAnimationFrame(svTick);}
+  }).catch(function(err){console.warn('story',err);toast(L('Storis ochilmadi','Не удалось открыть сторис'));stClose();});}
+window.stOpen=function(sid,only){var a=only||stShops();SV.q=a;SV.si=Math.max(0,a.findIndex(function(s){return s.id===sid;}));SV.back=0;svShop();};
+window.stStep=function(d){
+  if(d>0){if(SV.i<SV.list.length-1){SV.i++;svShow();}else if(SV.si<SV.q.length-1){SV.si++;svShop();}else stClose();}
+  else{if(SV.i>0){SV.i--;svShow();}else if(SV.si>0){SV.si--;SV.back=1;svShop();}else{SV.left=ST.SEC;svShow();}}};
+window.stClose=function(){var e=q('stV');cancelAnimationFrame(SV.raf);if(e)e.classList.remove('on');document.documentElement.classList.remove('st-lock');try{bnFlush();if(isCust()&&window.mkRender&&q('storesView').style.display!=='none')mkRender();}catch(x){}};
+window.stGo=function(){var s=SV.q[SV.si],x=SV.list[SV.i];stClose();if(!s||!isCust())return;
+  try{cgo('catalog',document.querySelectorAll('#custNav button')[0]);}catch(z){}
+  openStore(s.open);if(x&&x.pid){var n=0,iv=setInterval(function(){n++;var p=null;try{p=findCustPart(x.pid);}catch(z){}if(p){clearInterval(iv);openCustPart(x.pid);}else if(n>12)clearInterval(iv);},300);}};
+document.addEventListener('keydown',function(ev){var e=q('stV');if(!e||!e.classList.contains('on'))return;if(ev.key==='Escape')stClose();else if(ev.key==='ArrowRight')stStep(1);else if(ev.key==='ArrowLeft')stStep(-1);});
+
+/* ---- do'kon: storis qo'yish ---- */
+function stCompose(file){return bnFit(file).then(function(im){
+  var c=document.createElement('canvas');c.width=ST.W;c.height=ST.H;var x=c.getContext('2d'),W=ST.W,H=ST.H;
+  var t=document.createElement('canvas');t.width=18;t.height=32;var k=Math.max(18/im.width,32/im.height);t.getContext('2d').drawImage(im,(18-im.width*k)/2,(32-im.height*k)/2,im.width*k,im.height*k);
+  x.imageSmoothingEnabled=true;try{x.imageSmoothingQuality='high';}catch(z){}x.drawImage(t,0,0,W,H);x.fillStyle='rgba(0,0,0,.35)';x.fillRect(0,0,W,H);
+  var ar=im.width/im.height,s=(ar>0.5&&ar<0.66)?Math.max(W/im.width,H/im.height):Math.min(W/im.width,H/im.height);
+  x.drawImage(im,(W-im.width*s)/2,(H-im.height*s)/2,im.width*s,im.height*s);
+  var qq=.82,d=c.toDataURL('image/jpeg',qq);while(d.length>370000&&qq>.35){qq-=.08;d=c.toDataURL('image/jpeg',qq);}return d;});}
+function stMineLoad(){
+  return F.getDocs(F.collection(C.db,'shops',C.uid,'stories')).then(function(qs){var n=Date.now(),l=[],old=[];
+    qs.forEach(function(d){var x=Object.assign({id:d.id},d.data());(x.until>n?l:old).push(x);});l.sort(function(a,b){return b.t-a.t;});
+    old.forEach(function(x){F.deleteDoc(F.doc(C.db,'shops',C.uid,'stories',x.id)).catch(function(){});});
+    ST.mine=l;ST.all=l.concat(old);return l;});}
+function stViews(){var ks=[0,1].map(function(i){var d=new Date(Date.now()-i*864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');});
+  return Promise.all(ks.map(function(k){return F.getDoc(F.doc(C.db,'shops',C.uid,'stats',k)).then(function(x){return x.exists()?(x.data().sv||0):0;}).catch(function(){return 0;});})).then(function(r){return r[0]+r[1];});}
+function stUsed(){var lim=stLimit(),d=new Date();d.setHours(0,0,0,0);var from=d.getTime()-(lim.days-1)*864e5;return (ST.all||ST.mine).filter(function(x){return x.t>=from;}).length;}
+function stSync(){var m=0;ST.mine.forEach(function(x){if(x.until>m)m=x.until;});try{SHOP.stT=m;save('zp_shop',SHOP);}catch(x){}
+  return F.setDoc(F.doc(C.db,'shops',C.uid),{stT:m},{merge:true}).catch(function(e){console.warn(e);});}
+function stDraw(views){
+  var lim=stLimit(),left=Math.max(0,lim.n-stUsed());
+  var h='<h3>'+L('Storis','Сторис')+'</h3><div class="wn-intro">'+L('Rasm 24 soat davomida mijozlarning bosh ekranida, eng tepada turadi. Yangi tovar, chegirma yoki e\'lon uchun.','Фото 24 часа показывается покупателям вверху главного экрана. Для новинок, скидок и объявлений.')+'</div>';
+  if(ST.mine.length){h+='<div class="st-my">'+ST.mine.map(function(x){return '<div class="st-m"><img src="'+x.img+'" alt=""><div><b>'+(x.text?esc(x.text):L('Yozuvsiz','Без подписи'))+'</b><small>'+L('Yana ','Ещё ')+Math.max(1,Math.round((x.until-Date.now())/36e5))+L(' soat turadi',' ч')+(x.pname?' · '+esc(x.pname):'')+'</small></div><button aria-label="'+L('O\'chirish','Удалить')+'" onclick="stDel(\''+x.id+'\')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></div>';}).join('')+
+    '</div><div class="st-stat"><span>'+L('Ko\'rildi (bugun va kecha)','Просмотры (сегодня и вчера)')+'</span><b>'+(views==null?'…':views)+'</b></div><button class="btn-cancel" style="width:100%;margin-bottom:12px" onclick="stPreview()">'+L('Mijoz ko\'zi bilan ko\'rish','Посмотреть как покупатель')+'</button>';}
+  if(left>0){
+    var opts='<option value="">'+L('Tovar biriktirilmaydi','Без товара')+'</option>'+DB.filter(function(p){return p.price>0;}).slice(0,300).map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>';}).join('');
+    h+='<div class="st-new"><div class="st-pv" id="stPv" onclick="stPick()">'+(ST.img?'<img src="'+ST.img+'" alt="">':CAMI+'<span>'+L('Rasm tanlash','Выбрать фото')+'</span>')+'</div>'+
+      '<div class="st-f"><div class="field"><label for="stTx">'+L('Yozuv (ixtiyoriy)','Подпись (необязательно)')+'</label><input id="stTx" maxlength="90" placeholder="'+L('masalan: Kolodkalar 20% arzon','например: Колодки на 20% дешевле')+'"></div>'+
+      '<div class="field"><label for="stPd">'+L('Tovar (ixtiyoriy)','Товар (необязательно)')+'</label><select id="stPd">'+opts+'</select></div></div></div>'+
+      '<button class="big-btn" id="stBtn" onclick="stPost()">'+L('Storisni joylash','Опубликовать сторис')+'</button>';
+  }else h+='<div class="st-lim">'+L('Bugungi storis qo\'yilgan. Ertaga yangisini qo\'yishingiz mumkin.','Сегодняшний сторис уже опубликован. Завтра можно добавить новый.')+'</div>';
+  h+='<button class="btn-cancel" style="width:100%;margin-top:8px" onclick="closeModal()">'+L('Yopish','Закрыть')+'</button>';
+  q('modalBox').innerHTML='<div class="st-in">'+h+'</div>';
+}
+window.openStory=function(){
+  if(!C||!C.uid||!C.db){toast(L('Avval ma\'lumotni serverga saqlang','Сначала сохраните данные на сервере'));return;}
+  ST.img='';q('modalBox').innerHTML='<div class="st-in"><h3>'+L('Storis','Сторис')+'</h3><div class="wn-intro">'+L('Yuklanmoqda…','Загрузка…')+'</div></div>';openModal();
+  stMineLoad().then(function(){stDraw(null);return stViews();}).then(function(v){var b=document.querySelector('#modalBox .st-stat b');if(b)b.textContent=v;})
+   .catch(function(e){console.warn(e);ST.mine=[];ST.all=[];stDraw(null);});
+};
+window.stPick=function(){pickPhoto(function(f){stCompose(f).then(function(d){ST.img=d;var p=q('stPv');if(p)p.innerHTML='<img src="'+d+'" alt="">';}).catch(function(){toast(L('Rasm ochilmadi','Не удалось открыть фото'));});});};
+window.stPost=function(){
+  if(ST.busy)return;if(!ST.img){toast(L('Avval rasm tanlang','Сначала выберите фото'));return;}
+  var tx=(q('stTx').value||'').trim().slice(0,90),pid=q('stPd').value,p=pid?DB.find(function(x){return x.id===pid;}):null,now=Date.now(),id='s'+now.toString(36);
+  var d={img:ST.img,text:tx,pid:p?p.id:'',pname:p?p.name:'',pprice:p?p.price:0,t:now,until:now+ST.TTL,shopId:C.uid};
+  var b=q('stBtn');ST.busy=1;if(b){b.disabled=true;b.textContent=L('Joylanmoqda…','Публикуем…');}
+  F.setDoc(F.doc(C.db,'shops',C.uid,'stories',id),d).then(function(){d.id=id;ST.mine.unshift(d);ST.all=[d].concat(ST.all||[]);ST.img='';delete ST.cache[C.uid];return stSync();})
+   .then(function(){ST.busy=0;toast(L('Storis joylandi ✓','Сторис опубликован ✓'));stDraw(null);stViews().then(function(v){var e=document.querySelector('#modalBox .st-stat b');if(e)e.textContent=v;});})
+   .catch(function(e){ST.busy=0;console.warn(e);if(b){b.disabled=false;b.textContent=L('Storisni joylash','Опубликовать сторис');}
+     toast(/permission/i.test((e&&(e.code||e.message))||'')?L('Storis hali yoqilmagan: serverda ruxsat berilmagan','Сторис ещё не включён: нет разрешения на сервере'):L('Joylanmadi. Internetni tekshiring','Не опубликовано. Проверьте интернет'));});
+};
+window.stDel=function(id){
+  if(!confirm(L('Storis o\'chirilsinmi?','Удалить сторис?')))return;
+  F.deleteDoc(F.doc(C.db,'shops',C.uid,'stories',id)).then(function(){ST.mine=ST.mine.filter(function(x){return x.id!==id;});delete ST.cache[C.uid];return stSync();}).then(function(){toast(L('O\'chirildi','Удалено'));stDraw(null);stViews().then(function(v){var e=document.querySelector('#modalBox .st-stat b');if(e)e.textContent=v;});})
+   .catch(function(e){toast('Xato: '+(e.code||e.message));});};
+window.stPreview=function(){if(!ST.mine.length)return;closeModal();ST.cache[C.uid]={at:Date.now(),list:ST.mine.slice().sort(function(a,b){return a.t-b.t;})};stOpen(C.uid,[{id:C.uid,open:'my',name:SHOP.name||'',logo:SHOP.logo||'',stT:SHOP.stT||0}]);};
+function stProfRow(){var w=q('cloudProf');if(!w||w.querySelector('.cp-st')||isCust())return;var top=w.querySelector('.cp-bn')||w.querySelector('.cp-top');if(!top)return;
+  var b=document.createElement('button');b.className='cp-top cp-st';b.setAttribute('onclick','openStory()');
+  b.innerHTML='<span class="cp-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500" stroke-dasharray="4 3"/><path d="M12 8.500v7M8.500 12h7"/></svg></span><span class="cp-t"><b>'+L('Storis','Сторис')+'</b><small>'+L('24 soatlik rasm: yangi tovar, chegirma, e\'lon','Фото на 24 часа: новинки, скидки, объявления')+'</small></span><span class="cp-go">›</span>';
+  top.parentNode.insertBefore(b,top.nextSibling);}
+setInterval(function(){try{stProfRow();}catch(x){}},1000);
+
+window.__extra={st:ST,stCompose:stCompose,bn:BNS,bnPlan:bnPlanFor,bnSet:function(l){BNS.list=l;BNS.frozen=1;},bnImg:bnSetImg,bnC:BC,bnOut:bnOut,same:same,qaFind:qaFind,guess:guess,catOf:catOf,daySig:daySig,sw:function(l){SW.list=l;SW.frozen=1;drawShopWants();},mw:function(l){l.forEach(function(w){WC[w.id]=w;});localStorage.setItem('zp_wants',JSON.stringify(l.map(function(w){return w.id;})));drawMyWants();}};
 })();
 
 </script>
@@ -9047,6 +9220,7 @@ sale:{name:['Sotuv (kassa)','Продажа (касса)'],pre:function(){try{cl
  ['#saleCart','Savat va to\'lov','Корзина и оплата','Bu yerda tanlangan tovarlar, soni, chegirma va to\'lov turi (naqd, karta, qarzga). «Sotuvni yakunlash»ni bossangiz, chek chiqadi.','Здесь выбранные товары, количество, скидка и способ оплаты (наличные, карта, в долг). «Завершить продажу» — и чек готов.']
 ]},
 sprof:{name:['Profil va sozlamalar','Профиль и настройки'],pre:function(){try{closeModal();openProfile();}catch(e){}},steps:[
+ ['#cloudProf .cp-st','Storis','Сторис','24 soat turadigan rasm: yangi tovar, chegirma yoki e\'lon. Mijozlarning bosh ekranida eng tepada chiqadi. Kuniga bitta qo\'yish mumkin.','Фото на 24 часа: новинка, скидка или объявление. Показывается покупателям вверху главного экрана. Одно в день.'],
  ['#cloudProf .cp-bn','Banner reklama','Баннерная реклама','Bosh sahifaning eng tepasida katta rasmli reklama. Rasm yuklaysiz, to\'laysiz — tasdiqlangach 7 kun turadi. Nechta odam ko\'rgani va bosganini shu yerda ko\'rasiz.','Большая реклама с картинкой в самом верху главной. Загружаете фото, оплачиваете — после подтверждения показывается 7 дней. Здесь же видно, сколько человек увидели и нажали.'],
  [row("openPanel('info')"),'Do\'kon ma\'lumotlari','Данные магазина','Do\'kon nomi, logotipi va qisqacha ta\'rifi. Mijozlar aynan shuni ko\'radi.','Название, логотип и описание магазина. Именно это видят покупатели.'],
  [row("openPanel('loc')"),'Manzil va aloqa','Адрес и контакты','Manzil, xaritadagi joy, telefon, Telegram va Instagram. To\'ldirsangiz, mijoz sizni oson topadi.','Адрес, точка на карте, телефон, Telegram и Instagram. Заполните — покупателю будет легко вас найти.'],
