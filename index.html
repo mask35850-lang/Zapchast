@@ -2244,7 +2244,7 @@ html:not([data-theme="light"]) .st-a{background:#2a2820;color:#d9ff4a;}
 .st-a img{width:100%;height:100%;object-fit:cover;display:block;background:#fff;}
 .st-i em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--chrome);max-width:68px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .st-i.seen em{color:var(--smoke);}
-html.st-lock,html.st-lock body{overflow:hidden!important;}
+/* (v142) sahifa qulflanmaydi: iPhone'da ekran siljib qolardi */
 #stV{position:fixed;inset:0;z-index:2147483100;background:#000;display:none;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
 #stV.on{display:block;}
 #stV .sv-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(30px) brightness(.5);}
@@ -2314,6 +2314,8 @@ html.st-lock,html.st-lock body{background:#000!important;background-image:none!i
 html.st-lock.st-lock.st-lock,html.st-lock.st-lock.st-lock body,html.st-lock.st-lock.st-lock[data-theme="light"] body,html.st-lock.st-lock.st-lock[data-theme="light"]{background:#000!important;background-color:#000!important;background-image:none!important;}
 html.st-lock #custNav,html.st-lock #shopNav,html.st-lock #trFab{visibility:hidden!important;}
 #stV{top:-120px!important;bottom:-120px!important;inset:-120px 0!important;border:solid transparent;border-width:120px 0;box-sizing:border-box;background-clip:border-box;}
+
+#stV{touch-action:none;overscroll-behavior:contain;}
 
 </style>
 <style id="pal">
@@ -9178,6 +9180,7 @@ function svEl(){var e=q('stV');if(e)return e;e=document.createElement('div');e.i
     '<div class="sv-bot"><p class="sv-t"></p><button class="sv-go" onclick="stGo()"></button></div>';
   document.body.appendChild(e);
   var dn=function(){SV.hold=true;},up=function(){SV.hold=false;};
+  e.addEventListener('touchmove',function(ev){ev.preventDefault();},{passive:false});e.addEventListener('wheel',function(ev){ev.preventDefault();},{passive:false});
   e.addEventListener('touchstart',dn,{passive:true});e.addEventListener('touchend',up);e.addEventListener('touchcancel',up);e.addEventListener('mousedown',dn);e.addEventListener('mouseup',up);
   return e;}
 function svShow(){
@@ -9201,13 +9204,15 @@ function svTick(now){
 function svShop(){
   var s=SV.q[SV.si];if(!s){stClose();return;}
   stLoad(s.id).then(function(l){if(SV.q[SV.si]!==s)return;if(!l.length){SV.q.splice(SV.si,1);return svShop();}
-    SV.list=l;SV.i=SV.back?l.length-1:0;SV.back=0;svShow();stBusy(0);var e=svEl();if(!e.classList.contains('on')){e.classList.add('on');document.documentElement.classList.add('st-lock');SV.t0=performance.now();cancelAnimationFrame(SV.raf);SV.raf=requestAnimationFrame(svTick);}
+    SV.list=l;SV.i=SV.back?l.length-1:0;SV.back=0;svShow();stBusy(0);var e=svEl();if(!e.classList.contains('on')){SV.y=window.scrollY||0;e.classList.add('on');document.documentElement.classList.add('st-lock');SV.t0=performance.now();cancelAnimationFrame(SV.raf);SV.raf=requestAnimationFrame(svTick);}
   }).catch(function(err){console.warn('story',err);stBusy(0);toast(L('Storis ochilmadi','Не удалось открыть сторис'));stClose();});}
 window.stOpen=function(sid,only,btn){if(btn&&btn.classList.contains('ld'))return;stBusy(1,btn||document.querySelector('.st-i[data-s="'+sid+'"]'));var a=only||stShops();SV.q=a;SV.si=Math.max(0,a.findIndex(function(s){return s.id===sid;}));SV.back=0;svShop();};
 window.stStep=function(d){
   if(d>0){if(SV.i<SV.list.length-1){SV.i++;svShow();}else if(SV.si<SV.q.length-1){SV.si++;svShop();}else stClose();}
   else{if(SV.i>0){SV.i--;svShow();}else if(SV.si>0){SV.si--;SV.back=1;svShop();}else{SV.left=ST.SEC;svShow();}}};
-window.stClose=function(){var e=q('stV');stBusy(0);cancelAnimationFrame(SV.raf);if(e)e.classList.remove('on');document.documentElement.classList.remove('st-lock');try{bnFlush();if(isCust()&&window.mkRender&&q('storesView').style.display!=='none')mkRender();}catch(x){}};
+window.stClose=function(){var e=q('stV'),was=e&&e.classList.contains('on');stBusy(0);cancelAnimationFrame(SV.raf);if(e)e.classList.remove('on');document.documentElement.classList.remove('st-lock');
+  try{bnFlush();if(isCust()){var m={};stShops().forEach(function(x){m[x.id]=x.seen;});[].forEach.call(document.querySelectorAll('.st-i'),function(b){if(m[b.dataset.s])b.classList.add('seen');});}}catch(x){}
+  if(was&&SV.y!=null){var y=SV.y;SV.y=null;try{if(Math.abs((window.scrollY||0)-y)>2)window.scrollTo(0,y);}catch(x){}}};
 window.stGo=function(){var s=SV.q[SV.si],x=SV.list[SV.i];stClose();if(!s)return;
   if(!isCust()){toast(L('Mijozda bu tugma do\'koningizni ochadi','У покупателя эта кнопка открывает ваш магазин'));return;}
   try{if(!q('c-shop').classList.contains('on'))cgo('shop',document.querySelectorAll('#custNav button')[0]);}catch(z){}
