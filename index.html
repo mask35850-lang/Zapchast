@@ -2317,6 +2317,8 @@ html.st-lock #custNav,html.st-lock #shopNav,html.st-lock #trFab{visibility:hidde
 
 #stV{touch-action:none;overscroll-behavior:contain;}
 
+.st-note{font-size:12.5px;line-height:1.35;color:var(--smoke);margin:-4px 2px 12px;}
+
 </style>
 <style id="pal">
 :root{--b1:#4f6a00;--b2:#5d7a00;--b3:#4f6a00;--b4:#3d5200;--b5:#5d7a00;--b1r:217,255,74;--y1:#d9ff4a;--y2:#c9f03a;--y1r:217,255,74;--t1:#26241d;--k1:#1c2200;--k1r:0,0,0;--onb:#fff;
@@ -9241,7 +9243,7 @@ function stDraw(views){
   var lim=stLimit(),left=Math.max(0,lim.n-stUsed());
   var h='<h3>'+L('Storis','Сторис')+'</h3><div class="wn-intro">'+L('Rasm 24 soat davomida mijozlarning bosh ekranida, eng tepada turadi. Yangi tovar, chegirma yoki e\'lon uchun.','Фото 24 часа показывается покупателям вверху главного экрана. Для новинок, скидок и объявлений.')+'</div>';
   if(ST.mine.length){h+='<div class="st-my">'+ST.mine.map(function(x){return '<div class="st-m"><img src="'+x.img+'" alt=""><div><b>'+(x.text?esc(x.text):L('Yozuvsiz','Без подписи'))+'</b><small>'+L('Yana ','Ещё ')+Math.max(1,Math.round((x.until-Date.now())/36e5))+L(' soat turadi',' ч')+(x.pname?' · '+esc(x.pname):'')+'</small></div><button aria-label="'+L('O\'chirish','Удалить')+'" onclick="stDel(\''+x.id+'\')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></div>';}).join('')+
-    '</div><div class="st-stat"><span>'+L('Ko\'rildi (bugun va kecha)','Просмотры (сегодня и вчера)')+'</span><b>'+(views==null?'…':views)+'</b></div><button class="btn-cancel" style="width:100%;margin-bottom:12px" onclick="stPreview()">'+L('Mijoz ko\'zi bilan ko\'rish','Посмотреть как покупатель')+'</button>';}
+    '</div><div class="st-stat"><span>'+L('Ko\'rildi (bugun va kecha)','Просмотры (сегодня и вчера)')+'</span><b>'+(views==null?'…':views)+'</b></div><div class="st-note">'+L('O\'zingiz shu telefonda ko\'rganingiz hisoblanmaydi. Bitta mijoz bir necha marta ko\'rsa ham 1 ta sanaladi.','Ваши просмотры с этого телефона не считаются. Один покупатель считается один раз.')+'</div><button class="btn-cancel" style="width:100%;margin-bottom:12px" onclick="stPreview()">'+L('Mijoz ko\'zi bilan ko\'rish','Посмотреть как покупатель')+'</button>';}
   if(left>0){
     var opts='<option value="">'+L('Tovar biriktirilmaydi','Без товара')+'</option>'+DB.filter(function(p){return p.price>0;}).slice(0,300).map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>';}).join('');
     h+='<div class="st-new"><div class="st-pv" id="stPv" onclick="stPick()">'+(ST.img?'<img src="'+ST.img+'" alt="">':CAMI+'<span>'+L('Rasm tanlash','Выбрать фото')+'</span>')+'</div>'+
