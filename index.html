@@ -7,6 +7,7 @@
 <!-- iPhone/Android ilova kabi ochilishi uchun -->
 <!--sp-start-->
 <script>try{var __th='light';try{var __t=localStorage.getItem('zp_theme');if(__t)__th=JSON.parse(__t);}catch(e){}if(__th==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}try{if(localStorage.getItem('zp_session')&&localStorage.getItem('zp_session')!=='null'){document.documentElement.classList.add('has-sess');var __hs=function(){document.documentElement.classList.remove('has-sess')};document.addEventListener('DOMContentLoaded',function(){setTimeout(__hs,1200)});setTimeout(__hs,20000);}}catch(e){}window.__spT=Date.now();try{(function(h){if(sessionStorage.getItem('zp_sp')){h.classList.add('sp-skip');return;}h.classList.add('sp-on','sp-b');var r=window.requestAnimationFrame||function(f){setTimeout(f,30)};r(function(){r(function(){h.classList.remove('sp-b');});});})(document.documentElement);}catch(e){}try{var _t=JSON.parse(localStorage.getItem('zp_theme')||'"light"');if(_t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
+<script id="bt-js">try{if(localStorage.getItem('zp_session')&&localStorage.getItem('zp_session')!=='null'){var __d=document.documentElement;__d.classList.add('bt');window.__bt={};window.__btOff=function(){__d.classList.remove('bt');};window.__btTry=function(k){__bt[k]=1;if(__bt.dom&&__bt.mk)__btOff();};document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){__btTry('dom');},0);});setTimeout(__btOff,3000);}}catch(e){}</script>
 <style id="sp-css">html{background:var(--t1)}html.has-sess:not([data-theme="light"]),html.has-sess:not([data-theme="light"]) body{background:#14130f}html.has-sess[data-theme="light"],html.has-sess[data-theme="light"] body{background:#f1efe9}html.has-sess #loginScreen{visibility:hidden!important}html.sp-on.sp-on,html.sp-on.sp-on body,html.sp-on:has(#splash):has(#splash),html.sp-on:has(#splash):has(#splash) body{background:#22201b!important;transition:background-color .6s ease!important}html.sp-on.sp-b,html.sp-on.sp-b body,html.sp-on.sp-b:has(#splash):has(#splash),html.sp-on.sp-b:has(#splash):has(#splash) body{background:#000!important}#splash:before{content:'';position:absolute;inset:0;z-index:9;background:#000;pointer-events:none;transition:opacity .6s ease}html:not(.sp-b) #splash:before{opacity:0}html.sp-skip #splash{display:none!important}html.sp-on:not(.sp-fade) body>*:not(#splash){visibility:hidden!important}html.sp-fade,html.sp-fade body{transition:background-color .5s ease!important}
 #splash{position:fixed;inset:-100px 0;z-index:2147483000;overflow:hidden;background:#22201b;color:#fff;font-family:-apple-system,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;transition:opacity .5s ease,transform .5s ease;}
 #splash.out{opacity:0;transform:scale(1.04);pointer-events:none;}
@@ -2290,6 +2291,22 @@ html.st-lock,html.st-lock body{overflow:hidden!important;}
 .pl-top b{display:block;font-size:14px;}.pl-top small{display:block;font-size:12.5px;color:var(--smoke);}.pl-top button{width:100%;margin:0!important;}
 .ts-free{margin:12px 0;padding:14px;border-radius:6.0px;background:var(--fld);font-size:14px;line-height:1.45;}
 .fd-shops.v2 .fd-sr>i.p1,.sh-name em.p1{background:var(--chrome);color:var(--oil);}
+
+/* storis: bosilganda bilinadi, yuklanayotganda halqa aylanadi (v139) */
+.st-r{transition:transform .12s ease;}
+.st-i:active .st-r{transform:scale(.92);}
+.st-i.ld .st-r{background:conic-gradient(#d9ff4a 0 25%,rgba(217,255,74,.15) 25% 50%,#d9ff4a 50% 75%,rgba(217,255,74,.15) 75%);animation:stSpin .8s linear infinite;}
+html[data-theme="light"] .st-i.ld .st-r{background:conic-gradient(#7fa800 0 25%,rgba(127,168,0,.18) 25% 50%,#7fa800 50% 75%,rgba(127,168,0,.18) 75%);}
+.st-i.ld .st-a{animation:stSpin .8s linear infinite reverse;}
+.st-i.ld em{opacity:.6;}
+@keyframes stSpin{to{transform:rotate(360deg);}}
+#stV.on{animation:svIn .2s cubic-bezier(.2,.8,.2,1);}
+@keyframes svIn{from{opacity:0;transform:scale(.94);}to{opacity:1;transform:none;}}
+/* ochilishda yarim tayyor sahifa ko'rinmaydi: hammasi tayyor bo'lgach birdan chiqadi */
+html.bt:not(.sp-on) body{opacity:0!important;}
+html:not(.sp-on) body{transition:opacity .18s ease;}
+html.bt:not(.sp-on)::after{content:'';position:fixed;left:50%;top:44%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid rgba(128,128,128,.22);border-top-color:#8fb400;animation:stSpin .7s linear infinite;z-index:5;}
+@media (prefers-reduced-motion:reduce){.st-i.ld .st-r,.st-i.ld .st-a,#stV.on{animation:none;}.st-i.ld .st-r{opacity:.5;}}
 
 </style>
 <style id="pal">
@@ -7436,10 +7453,21 @@ function cset(k,v){idb().then(function(db){if(!db)return;try{db.transaction('kv'
 var TTL=20*60*1000,PER_SHOP=30;
 function useFeed(all,at){FEED=all;FIDX={};window.CART_IDX=window.CART_IDX||{};all.forEach(function(x){FIDX[x.id]=x;if(!DB.find(function(p){return p.id===x.id;}))window.CART_IDX[x.id]=x;});loadedAt=at;}
 var cacheTried=false;
+function bootOk(){try{window.__btTry&&__btTry('mk');}catch(x){}}
+function whenCloud(f){var n=0;(function w(){if(C&&C.ok)return f();if(++n<80)setTimeout(w,250);})();}
+/* do'konlar ro'yxati keshi: ilova ochilganda storis va do'konlar darhol chiqadi */
+function slim(s){var o={};for(var k in s)if(k!=='items'&&k!=='parts'&&k!=='loaded')o[k]=s[k];o.items=[];o.parts=[];return o;}
+var _frs=fetchRemoteShops;
+fetchRemoteShops=function(){return Promise.resolve(_frs.apply(this,arguments)).then(function(r){try{if(C&&C.ok&&REMOTE_SHOPS.length&&REMOTE_SHOPS[0].cloud)cset('shops',{at:Date.now(),list:REMOTE_SHOPS.map(slim)});}catch(x){}return r;});};
 function loadFeed(force){
   if(!cacheTried&&!FEED.filter(function(x){return x._shop!==localStorage.getItem('zp_cloud_uid');}).length){cacheTried=true;
-    cget('feed').then(function(c){if(c&&c.items&&!loading&&!loadedAt){var own=addOwn(),oi={};own.forEach(function(x){oi[x.id]=1;});var L=own.concat(c.items.filter(function(x){return !oi[x.id];}));if(window.fairTop)L=fairTop(L,function(x){return x._ptop&&x.qty>0;},function(x){return x._shop;});useFeed(L,c.at);render();}
-      if(!c||Date.now()-c.at>TTL)loadFeed(true);else Promise.all([window.growSettings?growSettings():0,fetchRemoteShops()]).then(function(){render();try{window.growDeepLink&&growDeepLink();}catch(x){}}).catch(function(){});});
+    Promise.all([cget('feed'),cget('shops')]).then(function(rr){var c=rr[0],sh=rr[1];
+      try{if(sh&&sh.list&&sh.list.length&&!REMOTE_SHOPS.length&&Date.now()-sh.at<7*864e5)REMOTE_SHOPS=sh.list;}catch(x){}
+      if(c&&c.items&&!loading&&!loadedAt){var own=addOwn(),oi={};own.forEach(function(x){oi[x.id]=1;});var L=own.concat(c.items.filter(function(x){return !oi[x.id];}));if(window.fairTop)L=fairTop(L,function(x){return x._ptop&&x.qty>0;},function(x){return x._shop;});useFeed(L,c.at);render();}
+      else render();
+      bootOk();
+      whenCloud(function(){if(!c||Date.now()-c.at>TTL)loadFeed(true);else Promise.all([window.growSettings?growSettings():0,fetchRemoteShops()]).then(function(){render();try{window.growDeepLink&&growDeepLink();}catch(x){}}).catch(function(){});});
+    }).catch(function(){bootOk();});
     return;}
   if(!C||!C.ok||loading)return;
   if(!force&&Date.now()-loadedAt<TTL&&FEED.length)return;
@@ -7510,7 +7538,7 @@ function render(){
   if(mCity)stores=stores.filter(function(s){return s.real?cityOf(SHOP||{})===mCity:cityOf(s)===mCity;});
   if(stores.length){
     shopsH='<div class="fd-h"><h3>Do\'konlar</h3><span>'+stores.length+'</span></div><div class="fd-shops v2">'+stores.map(function(s){
-      var L=(s.name||'?').trim().charAt(0).toUpperCase(),n=s.real?DB.filter(function(p){return p.price>0;}).length:(scnt[s.id]||0),rt=s.real?(typeof shopAvgRating==='function'?shopAvgRating():0):(s.rating||0);
+      var L=(s.name||'?').trim().charAt(0).toUpperCase(),n=s.real?DB.filter(function(p){return p.price>0;}).length:Math.max(scnt[s.id]||0,s.cnt||0),rt=s.real?(typeof shopAvgRating==='function'?shopAvgRating():0):(s.rating||0);
       if(s.real&&window.planOf)s.plan=planOf(SHOP);
       return '<button class="fd-shop" onclick="openStore(\''+s.id+'\')"><span class="fd-sr"><span class="fd-sa'+(s.top?' top':'')+'">'+(s.logo?'<img src="'+s.logo+'" alt="">':L)+'</span>'+(s.plan===2?'<i>TURBO</i>':s.top?'<i>TOP</i>':s.plan===1?'<i class="p1">TEZKOR</i>':'')+'</span><em>'+e(s.name)+'</em><small>'+n+' tovar'+(rt?' · '+(+rt).toFixed(1).replace('.',','):'')+'</small></button>';}).join('')+'</div>';
   }
@@ -7540,15 +7568,17 @@ function render(){
 }
 var _rs=renderStores;
 renderStores=function(){
-  if(!C||!C.ok||!session||session.role!=='cust')return _rs.apply(this,arguments);
+  if(!C||!session||session.role!=='cust')return _rs.apply(this,arguments);
   if(!FEED.length&&!loading){FEED=addOwn();FEED.forEach(function(x){FIDX[x.id]=x;});}
-  render();loadFeed();
+  if(cacheTried||FEED.length)render();loadFeed();
 };
 var sub=document.querySelector('#storesView .mkt-hero-sub');if(sub)sub.textContent='Hamma do\'konlardan kerakli zapchastni toping';var ttl=document.querySelector('#storesView .mkt-hero-title');if(ttl)ttl.textContent='Avto ehtiyot qismlar bozori';
 var si=document.getElementById('storeSearch');if(si)si.placeholder='Zapchast, mashina yoki do\'kon…';
 // pastga surganda avtomatik yuklash
 window.addEventListener('scroll',function(){if(!session||session.role!=='cust')return;var m=document.querySelector('.fd-more');if(m&&m.getBoundingClientRect().top<innerHeight+300)mkMore();},{passive:true});
 setTimeout(function(){try{if(session&&session.role==='cust')renderStores();}catch(x){}},50);
+window.__kv={get:cget,set:cset};
+try{if(!session||session.role!=='cust')bootOk();}catch(x){bootOk();}
 window.__mk={reload:function(){loadFeed(true);},feed:function(){return FEED;}};
 })();
 
@@ -9112,14 +9142,26 @@ function stShops(){
 }
 window.stRow=function(){
   if(!isCust())return '';var a=stShops();if(!a.length)return '';
+  stWarm();
   return '<div class="st-row">'+a.map(function(s){var nm=String(s.name||'?').trim();
-    return '<button class="st-i'+(s.seen?' seen':'')+'" onclick="stOpen(\''+s.id+'\')"><span class="st-r"><span class="st-a">'+(s.logo?'<img src="'+s.logo+'" alt="">':esc(nm.charAt(0).toUpperCase()))+'</span></span><em>'+esc(nm)+'</em></button>';}).join('')+'</div>';
+    return '<button class="st-i'+(s.seen?' seen':'')+'" data-s="'+s.id+'" onclick="stOpen(\''+s.id+'\',null,this)"><span class="st-r"><span class="st-a">'+(s.logo?'<img src="'+s.logo+'" alt="">':esc(nm.charAt(0).toUpperCase()))+'</span></span><em>'+esc(nm)+'</em></button>';}).join('')+'</div>';
 };
+function stKv(){return window.__kv||null;}
 function stLoad(sid){
-  var c=ST.cache[sid];if(c&&Date.now()-c.at<6e4)return Promise.resolve(c.list);
-  return bnDb().then(function(db){return F.getDocs(F.collection(db,'shops',sid,'stories'));}).then(function(qs){var l=[],n=Date.now();
-    qs.forEach(function(d){var x=d.data();if(x.until>n&&x.img)l.push(Object.assign({id:d.id},x));});l.sort(function(a,b){return a.t-b.t;});ST.cache[sid]={at:Date.now(),list:l};return l;});
+  var c=ST.cache[sid];if(c&&c.p)return c.p;if(c&&Date.now()-c.at<3e5)return Promise.resolve(c.list);
+  var sh=stShops().filter(function(x){return x.id===sid;})[0],stT=sh?sh.stT:0,kv=stKv();
+  var net=function(){return bnDb().then(function(db){return F.getDocs(F.collection(db,'shops',sid,'stories'));}).then(function(qs){var l=[],n=Date.now();
+    qs.forEach(function(d){var x=d.data();if(x.until>n&&x.img)l.push(Object.assign({id:d.id},x));});l.sort(function(a,b){return a.t-b.t;});
+    try{if(kv&&stT&&l.length)kv.set('st:'+sid,{stT:stT,at:Date.now(),list:l});}catch(z){}return l;});};
+  var p=(kv&&stT?kv.get('st:'+sid).catch(function(){return null;}):Promise.resolve(null)).then(function(k){var n=Date.now();
+    if(k&&k.stT===stT&&n-k.at<18e5){var l=(k.list||[]).filter(function(x){return x.until>n;});if(l.length)return l;}
+    return net();}).then(function(l){ST.cache[sid]={at:Date.now(),list:l};return l;},function(e){delete ST.cache[sid];throw e;});
+  ST.cache[sid]={p:p};return p;
 }
+/* bosilishidan oldin tayyorlab qo'yadi: birinchi ko'rilmagan storis va barmoq tekkan storis */
+function stWarm(){clearTimeout(ST.wt);ST.wt=setTimeout(function(){try{if(!isCust()||!navigator.onLine)return;var a=stShops().filter(function(s){return !s.seen;});if(a[0])stLoad(a[0].id).catch(function(){});}catch(x){}},700);}
+document.addEventListener('touchstart',function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest('.st-i');if(b&&b.dataset.s)stLoad(b.dataset.s).catch(function(){});},{passive:true});
+function stBusy(on,btn){[].forEach.call(document.querySelectorAll('.st-i.ld'),function(x){x.classList.remove('ld');});if(on&&btn)btn.classList.add('ld');}
 /* ---- ko'rish oynasi ---- */
 var SV={q:[],si:0,i:0,list:[],t0:0,left:0,raf:0,hold:false};
 function svEl(){var e=q('stV');if(e)return e;e=document.createElement('div');e.id='stV';e.setAttribute('role','dialog');e.setAttribute('aria-label','Storis');
@@ -9152,13 +9194,13 @@ function svTick(now){
 function svShop(){
   var s=SV.q[SV.si];if(!s){stClose();return;}
   stLoad(s.id).then(function(l){if(SV.q[SV.si]!==s)return;if(!l.length){SV.q.splice(SV.si,1);return svShop();}
-    SV.list=l;SV.i=SV.back?l.length-1:0;SV.back=0;svShow();var e=svEl();if(!e.classList.contains('on')){e.classList.add('on');document.documentElement.classList.add('st-lock');SV.t0=performance.now();cancelAnimationFrame(SV.raf);SV.raf=requestAnimationFrame(svTick);}
-  }).catch(function(err){console.warn('story',err);toast(L('Storis ochilmadi','Не удалось открыть сторис'));stClose();});}
-window.stOpen=function(sid,only){var a=only||stShops();SV.q=a;SV.si=Math.max(0,a.findIndex(function(s){return s.id===sid;}));SV.back=0;svShop();};
+    SV.list=l;SV.i=SV.back?l.length-1:0;SV.back=0;svShow();stBusy(0);var e=svEl();if(!e.classList.contains('on')){e.classList.add('on');document.documentElement.classList.add('st-lock');SV.t0=performance.now();cancelAnimationFrame(SV.raf);SV.raf=requestAnimationFrame(svTick);}
+  }).catch(function(err){console.warn('story',err);stBusy(0);toast(L('Storis ochilmadi','Не удалось открыть сторис'));stClose();});}
+window.stOpen=function(sid,only,btn){if(btn&&btn.classList.contains('ld'))return;stBusy(1,btn||document.querySelector('.st-i[data-s="'+sid+'"]'));var a=only||stShops();SV.q=a;SV.si=Math.max(0,a.findIndex(function(s){return s.id===sid;}));SV.back=0;svShop();};
 window.stStep=function(d){
   if(d>0){if(SV.i<SV.list.length-1){SV.i++;svShow();}else if(SV.si<SV.q.length-1){SV.si++;svShop();}else stClose();}
   else{if(SV.i>0){SV.i--;svShow();}else if(SV.si>0){SV.si--;SV.back=1;svShop();}else{SV.left=ST.SEC;svShow();}}};
-window.stClose=function(){var e=q('stV');cancelAnimationFrame(SV.raf);if(e)e.classList.remove('on');document.documentElement.classList.remove('st-lock');try{bnFlush();if(isCust()&&window.mkRender&&q('storesView').style.display!=='none')mkRender();}catch(x){}};
+window.stClose=function(){var e=q('stV');stBusy(0);cancelAnimationFrame(SV.raf);if(e)e.classList.remove('on');document.documentElement.classList.remove('st-lock');try{bnFlush();if(isCust()&&window.mkRender&&q('storesView').style.display!=='none')mkRender();}catch(x){}};
 window.stGo=function(){var s=SV.q[SV.si],x=SV.list[SV.i];stClose();if(!s)return;
   if(!isCust()){toast(L('Mijozda bu tugma do\'koningizni ochadi','У покупателя эта кнопка открывает ваш магазин'));return;}
   try{if(!q('c-shop').classList.contains('on'))cgo('shop',document.querySelectorAll('#custNav button')[0]);}catch(z){}
