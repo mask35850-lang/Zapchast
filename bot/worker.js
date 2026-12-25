@@ -86,6 +86,79 @@ async function stt(env, b) {
   return { ok: true, text: ((r && r.text) || '').trim() };
 }
 
+// ===== Telegram'ni ulash havolasi: faqat hisob egasi ola oladigan, imzolangan va 1 kun yashaydigan kod =====
+// ko'rinishi: <tur><uid>_<muddat>_<imzo>   tur: s = do'kon, c = mijoz (o'zbekcha), r = mijoz (ruscha)
+async function sign(env, body) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode('link:' + env.TOKEN), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const b = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(body));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 20);
+}
+async function link(env, b) {
+  const u = await whoIs(b.token);
+  if (!u || !/^[A-Za-z0-9]{10,36}$/.test(u.localId)) return { ok: false, e: 'auth' };
+  const body = (u.email ? 's' : b.lang === 'ru' ? 'r' : 'c') + u.localId + '_' + Math.floor(Date.now() / 60000 + 1440).toString(36);
+  return { ok: true, code: body + '_' + await sign(env, body), linked: !!(await env.SUBS.get((u.email ? 'shop:' : 'cust:') + u.localId)) };
+}
+async function readLink(env, code) {
+  const m = /^([scr])([A-Za-z0-9]{10,36})_([a-z0-9]{4,8})_([a-f0-9]{20})$/.exec(code || '');
+  if (!m || parseInt(m[3], 36) < Date.now() / 60000) return null;
+  if (await sign(env, m[1] + m[2] + '_' + m[3]) !== m[4]) return null;
+  return { shop: m[1] === 's', ru: m[1] === 'r', uid: m[2] };
+}
+
+// ===== Mijozga xabar: zakaz holati, "Topolmadim"ga narx, do'kon chatda javob berdi =====
+async function toCust(env, uid, make) {
+  const v = uid && await env.SUBS.get('cust:' + uid);
+  if (!v) return { ok: false, e: 'not linked' };
+  const [chat, lang] = v.split('|');
+  const res = await tg(env, 'sendMessage', { chat_id: chat, text: make(lang === 'ru'), parse_mode: 'HTML' });
+  if (!res.ok && res.error_code === 403) await env.SUBS.delete('cust:' + uid); // mijoz botni bloklagan
+  return { ok: !!res.ok };
+}
+async function custOrder(env, b) {
+  if (!okId(b.orderId)) return { ok: false, e: 'bad id' };
+  const u = await whoIs(b.token);
+  if (!u || !u.email) return { ok: false, e: 'auth' };
+  // holatni so'rovdan emas, serverdagi zakazning o'zidan olamiz
+  const r = await fetch(`${FS}/shops/${u.localId}/rows/orders~${b.orderId}`, { headers: { Authorization: 'Bearer ' + b.token } });
+  if (!r.ok) return { ok: false, e: 'no order' };
+  const d = await r.json(), o = fv(d.fields && d.fields.v) || {};
+  if (!['prep', 'ready', 'done', 'cancel'].includes(o.status) || !okId(o.cuid)) return { ok: true, skip: 1 };
+  const sent = 'os:' + b.orderId + ':' + o.status;
+  if (await env.SUBS.get(sent)) return { ok: true, dup: true };
+  const no = '#' + esc(b.orderId.slice(-6).toUpperCase());
+  const items = (o.items || []).slice(0, 15).map(i => `• ${esc(i.name)} × ${Number(i.qty) || 0}`).join('\n');
+  const res = await toCust(env, o.cuid, ru => {
+    const H = {
+      prep: ru ? '🛠 <b>Заказ принят, готовим</b>' : '🛠 <b>Zakazingiz qabul qilindi, tayyorlanmoqda</b>',
+      ready: o.delivery ? (ru ? '✅ <b>Заказ собран, скоро доставим</b>' : '✅ <b>Zakazingiz tayyor, tez orada yetkaziladi</b>') : (ru ? '✅ <b>Заказ готов, можно забирать</b>' : '✅ <b>Zakazingiz tayyor, olib ketishingiz mumkin</b>'),
+      done: ru ? '🎉 <b>Заказ выдан. Спасибо за покупку!</b>' : '🎉 <b>Zakaz topshirildi. Xaridingiz uchun rahmat!</b>',
+      cancel: ru ? '❌ <b>Заказ отменён</b>' : '❌ <b>Zakaz bekor qilindi</b>'
+    };
+    let t = `${H[o.status]} ${no}\n\n🏪 ${esc(o.shopName || (ru ? 'Магазин' : "Do'kon"))}\n${items}\n\n💰 ${ru ? 'Итого' : 'Jami'}: <b>${sum(o.total)} ${ru ? 'сум' : "so'm"}</b>`;
+    if (o.status === 'ready' && o.pin) t += ru ? `\n\n🔐 Код получения: <b>${esc(o.pin)}</b>\nНазовите его продавцу.` : `\n\n🔐 Olib ketish kodi: <b>${esc(o.pin)}</b>\nTovarni olayotganda sotuvchiga ayting.`;
+    return t;
+  });
+  if (res.ok) await env.SUBS.put(sent, '1', { expirationTtl: 60 * 60 * 24 * 30 });
+  return res;
+}
+async function custOffer(env, b) {
+  if (!okId(b.wid)) return { ok: false, e: 'bad id' };
+  const u = await whoIs(b.token);
+  if (!u || !u.email) return { ok: false, e: 'auth' };
+  const au = { headers: { Authorization: 'Bearer ' + b.token } }, doc = d => { const o = {}; for (const k in (d.fields || {})) o[k] = fv(d.fields[k]); return o; };
+  const [rw, ro] = await Promise.all([fetch(`${FS}/wants/${b.wid}`, au), fetch(`${FS}/wants/${b.wid}/offers/${u.localId}`, au)]);
+  if (!rw.ok || !ro.ok) return { ok: false, e: 'no offer' };
+  const w = doc(await rw.json()), o = doc(await ro.json());
+  if (w.status !== 'open' || !okId(w.uid)) return { ok: true, skip: 1 };
+  const gap = 'of:' + b.wid + ':' + u.localId;
+  if (await env.SUBS.get(gap)) return { ok: true, throttled: 1 };
+  const res = await toCust(env, w.uid, ru => `💰 <b>${ru ? 'Пришла цена на ваш запрос' : "So'rovingizga narx keldi"}</b>\n\n🔧 ${esc(String(w.text || '').slice(0, 200))}\n\n🏪 ${esc(o.shopName || '')}\n<b>${sum(o.price)} ${ru ? 'сум' : "so'm"}</b>` +
+    (o.note ? `\n📝 ${esc(o.note)}` : '') + (o.phone ? `\n📞 ${esc(o.phone)}` : '') + `\n\n${ru ? 'Все ответы — в приложении: «Мои заказы».' : 'Hamma javoblar ilovada: «Zakazlarim».'}`);
+  if (res.ok) await env.SUBS.put(gap, '1', { expirationTtl: 60 * 30 });
+  return res;
+}
+
 // Haridor chatga yozsa — do'kon Telegram'iga xabar
 async function chatMsg(env, b) {
   if (!okId(String(b.tid || '').replace('__', '_'))) return { ok: false, e: 'bad id' };
@@ -93,6 +166,13 @@ async function chatMsg(env, b) {
   if (!r.ok) return { ok: false, e: 'no thread' };
   const d = await r.json(), th = {};
   for (const k in (d.fields || {})) th[k] = fv(d.fields[k]);
+  if (th.lastFrom === 'shop' && okId(th.custUid)) { // do'kon javob berdi -> mijozga
+    const g = 'cs:' + b.tid;
+    if (await env.SUBS.get(g)) return { ok: true, throttled: 1 };
+    const res = await toCust(env, th.custUid, ru => `💬 <b>${esc(th.shopName || (ru ? 'Магазин' : "Do'kon"))}</b> ${ru ? 'ответил вам' : 'sizga javob yozdi'}\n\n«${esc(String(th.last || '').slice(0, 300))}»\n\n${ru ? 'Ответьте в приложении: 💬' : "Ilovada 💬 bo'limida javob bering."}`);
+    if (res.ok) await env.SUBS.put(g, '1', { expirationTtl: 60 });
+    return res;
+  }
   if (th.lastFrom !== 'cust' || !okId(th.shopId)) return { ok: true, skip: 1 };
   const chat = await env.SUBS.get('shop:' + th.shopId);
   if (!chat) return { ok: false, e: 'not linked' };
@@ -237,17 +317,23 @@ async function onUpdate(env, u) {
   const m = u.message; if (!m || !m.text) return;
   const chat = m.chat.id, txt = m.text.trim();
   if (txt.startsWith('/start')) {
-    const uid = txt.split(/\s+/)[1];
-    if (okId(uid)) {
-      await env.SUBS.put('shop:' + uid, String(chat));
-      await tg(env, 'sendMessage', { chat_id: chat, text: '✅ Do\'koningiz ulandi!\n\nEndi yangi zakaz kelishi bilan shu yerga xabar keladi.\n\nO\'chirish uchun: /stop ' + uid });
+    const arg = txt.split(/\s+/)[1], l = arg && await readLink(env, arg);
+    if (l && l.shop) {
+      await env.SUBS.put('shop:' + l.uid, String(chat));
+      await tg(env, 'sendMessage', { chat_id: chat, text: '✅ Do\'koningiz ulandi!\n\nEndi yangi zakaz kelishi bilan shu yerga xabar keladi.\n\nO\'chirish uchun: /stop ' + l.uid });
+    } else if (l) {
+      await env.SUBS.put('cust:' + l.uid, chat + (l.ru ? '|ru' : ''));
+      await tg(env, 'sendMessage', { chat_id: chat, text: l.ru ? '✅ Готово!\n\nСюда придёт сообщение, когда заказ будет готов, когда магазин назовёт цену на ваш запрос или ответит в чате.\n\nОтключить: /stop ' + l.uid
+        : '✅ Ulandi!\n\nZakazingiz tayyor bo\'lganda, so\'rovingizga narx kelganda va do\'kon chatda javob berganda shu yerga xabar keladi.\n\nO\'chirish uchun: /stop ' + l.uid });
     } else {
-      await tg(env, 'sendMessage', { chat_id: chat, text: 'Assalomu alaykum! Bu ZAPCHAST BOZOR bildirishnoma boti.\n\nUlash uchun ilovada: Profil → «Telegram\'ni ulash» tugmasini bosing.' });
+      await tg(env, 'sendMessage', { chat_id: chat, text: arg ? 'Havola eskirgan. CarMart ilovasini yangilab, «Telegram\'ni ulash» tugmasini qayta bosing.\n\nСсылка устарела. Обновите приложение CarMart и нажмите «Подключить Telegram» ещё раз.'
+        : 'Assalomu alaykum! Bu CarMart bildirishnoma boti.\n\nUlash uchun ilovada: Profil → «Telegram» tugmasini bosing.' });
     }
   } else if (txt.startsWith('/stop')) {
     const uid = txt.split(/\s+/)[1];
-    if (okId(uid) && (await env.SUBS.get('shop:' + uid)) === String(chat)) {
-      await env.SUBS.delete('shop:' + uid);
+    for (const k of okId(uid) ? ['shop:' + uid, 'cust:' + uid] : []) {
+      if (String(await env.SUBS.get(k) || '').split('|')[0] !== String(chat)) continue;
+      await env.SUBS.delete(k);
       await tg(env, 'sendMessage', { chat_id: chat, text: 'Bildirishnomalar o\'chirildi.' });
     }
   }
@@ -289,16 +375,17 @@ export default {
       let b = {}; try { b = await req.json(); } catch (e) {}
       try { return J(url.pathname === '/topreq' ? await topReq(env, b) : await adminLink(env, b)); } catch (e) { return J({ ok: false, e: String(e && e.message || e).slice(0, 200) }); }
     }
-    if (['/want', '/daysum', '/vision'].includes(url.pathname) && req.method === 'POST') {
+    if (['/want', '/daysum', '/vision', '/link', '/custorder', '/custoffer'].includes(url.pathname) && req.method === 'POST') {
       let b = {}; try { b = await req.json(); } catch (e) {}
-      const f = { '/want': wantNew, '/daysum': daySum, '/vision': vision }[url.pathname];
+      const f = { '/want': wantNew, '/daysum': daySum, '/vision': vision, '/link': link, '/custorder': custOrder, '/custoffer': custOffer }[url.pathname];
       try { return J(await f(env, b)); } catch (e) { return J({ ok: false, e: String(e && e.message || e).slice(0, 200) }); }
     }
     if (url.pathname === '/status') {
-      const s = url.searchParams.get('shop');
+      const s = url.searchParams.get('shop'), c = url.searchParams.get('cust');
+      if (c) return J({ linked: okId(c) && !!(await env.SUBS.get('cust:' + c)) });
       return J({ linked: okId(s) && !!(await env.SUBS.get('shop:' + s)) });
     }
-    return ok('ZAPCHAST BOZOR bot serveri ishlayapti ✓');
+    return ok('CarMart bot serveri ishlayapti ✓');
   },
   async scheduled(ev, env, ctx) { if (env.TOKEN && env.SUBS) ctx.waitUntil(cron(env)); }
 };

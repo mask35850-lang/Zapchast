@@ -2091,6 +2091,15 @@ html:not([data-theme="light"]) .ks-card b[style],html:not([data-theme="light"]) 
 html:not([data-theme="light"]) .ob-sum .g b{color:#5fe3b0!important;}html:not([data-theme="light"]) .ob-sum .r b{color:#ff8b8b!important;}
 .rc-foot small{color:#6b675d!important;}
 
+/* mijoz: Telegram xabarlari */
+.ctg-row{margin:0 0 14px;}
+.ctg-l{list-style:none;margin:0 0 14px;padding:0;}.ctg-l li{position:relative;padding:9px 0 9px 28px;font-size:14px;line-height:1.35;border-bottom:1px solid var(--line);}.ctg-l li:last-child{border-bottom:none;}
+.ctg-l li::before{content:"✓";position:absolute;left:4px;top:9px;font-weight:800;color:var(--green);}
+.ctg-h{text-align:center;font-size:12.5px;color:var(--smoke);margin:2px 0 12px;}
+html:not([data-theme="light"]) .tg-hero{background:#26241d!important;}
+html:not([data-theme="light"]) .tg-ok{background:#1d3327!important;color:#5fe3b0!important;}
+html:not([data-theme="light"]) .cp-tg.on .cp-t b{color:#5fe3b0!important;}
+
 </style>
 <style id="pal">
 :root{--b1:#4f6a00;--b2:#5d7a00;--b3:#4f6a00;--b4:#3d5200;--b5:#5d7a00;--b1r:217,255,74;--y1:#d9ff4a;--y2:#c9f03a;--y1r:217,255,74;--t1:#26241d;--k1:#1c2200;--k1r:0,0,0;--onb:#fff;
@@ -6380,7 +6389,7 @@ function schedule(){clearTimeout(C.timer);setState(navigator.onLine===false?'off
 function flush(){
   if(!C.uid||!C.db)return Promise.resolve();
   var names=Object.keys(C.pend);C.pend={};
-  var ops=[];
+  var ops=[],told=[];
   names.forEach(function(n){
     if(n==='__shop'){ops.push({t:'set',ref:F.doc(C.db,'shops',C.uid),data:shopDoc(),merge:true});return;}
     var arr=GET[n]()||[],prev=C.synced[n]||{},next={},now=Date.now();
@@ -6398,6 +6407,7 @@ function flush(){
       if(!old||old.js!==js){
         if(n==='parts')ops.push({t:'set',ref:F.doc(C.db,'shops',C.uid,'parts',id),data:Object.assign(clean(pubOf(it)),{shopId:C.uid,shopName:(SHOP&&SHOP.name)||'',_t:t,_u:now})});
         else ops.push({t:'set',ref:F.doc(C.db,'shops',C.uid,'rows',n+'~'+id),data:{k:n,v:clean(it),t:t,u:now}});
+        if(n==='orders'&&old&&it.cuid&&it.status!=='new'){try{if(JSON.parse(old.js).status!==it.status)told.push(id);}catch(e){}}
       }
     });
     if(n==='parts'){Object.keys(prev).forEach(function(id){if(!next[id]&&prev[id].pv)pbk(id,'');});
@@ -6413,9 +6423,12 @@ function flush(){
     var b=F.writeBatch(C.db);
     ch.forEach(function(o){if(o.t==='del')b.delete(o.ref);else if(o.merge)b.set(o.ref,o.data,{merge:true});else b.set(o.ref,o.data);});
     return b.commit();
-  });},Promise.resolve()).then(function(){setState(navigator.onLine===false?'offline':'ok');})
+  });},Promise.resolve()).then(function(){setState(navigator.onLine===false?'offline':'ok');told.forEach(function(id){tellCust('/custorder',{orderId:id});});})
   .catch(function(e){console.error('cloud write',e);setState('offline');if(String(e&&e.code).indexOf('permission')>=0)toast('Serverga yozib bo\'lmadi (ruxsat)');}).then(fin);
 }
+// mijoz Telegram'iga xabar (do'kon hisobi nomidan; server hammasini o'zi tekshiradi)
+function tellCust(path,b){try{cloudToken().then(function(t){b.token=t;return botCall(path,b);}).catch(function(){});}catch(e){}}
+window.tellCust=tellCust;
 function shopDoc(){
   var s=clean(SHOP||{});
   s.ownerId=C.uid;s.updatedAt=Date.now();s.phone=s.phone||(session&&session.phone)||'';
@@ -6722,6 +6735,11 @@ function patchStore(s){
 try{window.CART_IDX=JSON.parse(localStorage.getItem('zp_cartidx')||'{}');}catch(e){window.CART_IDX={};}
 var _place=placeOrder;
 placeOrder=function(){
+  // Telegram xabari uchun mijozning yopiq id'si kerak: 3 soniyagacha kutamiz, bo'lmasa zakaz baribir ketadi
+  if(C.ok&&!C.custUid&&!placeOrder.f&&!placeOrder.w&&window.custAuth&&session&&session.role==='cust'){
+    placeOrder.w=1;var go=function(){if(!placeOrder.w)return;placeOrder.w=0;placeOrder.f=1;try{placeOrder();}finally{placeOrder.f=0;}};
+    custAuth().then(go,go);setTimeout(go,3000);return;}
+  if(placeOrder.w)return;
   var ids=Object.keys(custCart).filter(function(k){return custCart[k]>0;});
   // shu telefonda do'kon ham bo'lsa (sinov), uning tovarlari ham serverga zakaz bo'lib ketadi
   var myShop=localStorage.getItem('zp_cloud_uid'),IDX={};
@@ -6739,7 +6757,7 @@ placeOrder=function(){
   var note=val('o_note').trim(),jobs=[],mine=[];
   Object.keys(groups).forEach(function(sid){
     var total=0,items=groups[sid].map(function(p){total+=p.price*custCart[p.id];return {pid:p.id,name:p.name,qty:custCart[p.id],price:p.price};});
-    var o={id:id(),name:name,phone:phone,note:note,items:items,total:total,status:'new',created:today(),paid:false,shopId:sid,shopName:groups[sid][0]._shopName||'',online:true,pin:newPin()};
+    var o={id:id(),name:name,phone:phone,note:note,items:items,total:total,status:'new',created:today(),paid:false,shopId:sid,shopName:groups[sid][0]._shopName||'',online:true,pin:newPin()};if(C.custUid)o.cuid=C.custUid;
     if(_tmpDel){o.delivery=true;o.deliveryPrice=0;o.addr=addr;if(_tmpAddrLat){o.lat=_tmpAddrLat;o.lng=_tmpAddrLng;}}
     jobs.push(F.setDoc(F.doc(C.db,'shops',sid,'rows','orders~'+o.id),{k:'orders',v:clean(o),t:Date.now(),u:Date.now()}));
     mine.push(o);
@@ -6753,6 +6771,7 @@ placeOrder=function(){
     _tmpDel=0;_tmpAddrLat=null;_tmpAddrLng=null;_tmpMapAddr='';closeModal();updateCustBadge();renderCustCart();
     toast('Buyurtma do\'konga yuborildi ✓');
     try{mine.forEach(function(o){tgNotify(o.shopId,o.id);});}catch(e){}
+    setTimeout(function(){if(window.ctgAsk)ctgAsk();},900);
   }).catch(function(e){console.error(e);if(btn)btn.disabled=false;toast('Yuborilmadi. Internetni tekshiring');});
 };
 // haridor: onlayn buyurtmalar holatini yangilash
@@ -6801,8 +6820,18 @@ window.openTg=function(){
    '<ol class="tg-steps"><li>Pastdagi tugmani bosing — Telegram ochiladi</li><li><b>Start</b> (Запустить) tugmasini bosing</li><li>«Do\'koningiz ulandi» xabari keladi — tayyor</li></ol>'+
    '<a class="big-btn tg-btn" href="'+link+'" target="_blank" rel="noopener" onclick="tgWait()">'+(C.tgLinked?'Qayta ulash':'Telegram\'ni ulash')+'</a>'+
    '<button class="btn-cancel" onclick="closeModal();tgCheck()">Yopish</button>';
-  openModal();
+  openModal();tgLink(cloudToken);
 };
+// ulash havolasi serverdan olinadi (boshqa odam sizning do'koningizga ulanib ololmaydi)
+function tgLink(tokF){
+  var a=document.querySelector('#modalBox .tg-btn');if(!a)return Promise.resolve(null);var txt=a.textContent,oc=a.onclick;
+  a.removeAttribute('href');a.style.opacity='.55';a.textContent=SHOP.lang==='ru'?'Готовим ссылку…':'Havola tayyorlanmoqda…';
+  return Promise.resolve().then(tokF).then(function(t){return botCall('/link',{token:t,lang:SHOP.lang==='ru'?'ru':'uz'});}).then(function(j){
+    if(!j||!j.code)throw new Error('nolink');
+    a.href='https://t.me/'+TG_BOT+'?start='+j.code;a.style.opacity='';a.textContent=txt;return j;
+  }).catch(function(e){console.warn('link',e);a.style.opacity='';a.textContent=SHOP.lang==='ru'?'Нет связи. Нажмите ещё раз':'Aloqa yo\'q. Qayta bosing';a.onclick=function(ev){ev.preventDefault();a.onclick=oc;a.textContent=txt;tgLink(tokF);};return null;});
+}
+window.tgLink=tgLink;
 
 function loadMeta(){
   if(!C.ok)return;
@@ -7068,7 +7097,7 @@ function custAuth(){
   if(!C.anonP)C.anonP=(C.cauth.authStateReady?C.cauth.authStateReady():Promise.resolve()).then(function(){
     var cu=C.cauth.currentUser;if(cu)return cu;
     return F.signInAnonymously(C.cauth).then(function(r){return r.user;});
-  }).then(function(u){C.anonUid=u.uid;return u;}).catch(function(e){C.anonP=null;throw e;});
+  }).then(function(u){C.anonUid=C.custUid=u.uid;return u;}).catch(function(e){C.anonP=null;throw e;});
   return C.anonP;
 }
 window.custAuth=custAuth;
@@ -7126,7 +7155,7 @@ window.chWatch=function(tid,cb,onErr){
 };
 // birinchi xabardan keyin suhbat allaqachon bor — xabar va sarlavhani parallel yozamiz
 chSend=(function(orig){var known={};return function(th,from,text){
-  var ping=function(r){if(from==='cust'&&C.cauth&&C.cauth.currentUser){C.cauth.currentUser.getIdToken().then(function(tok){return botCall('/chatmsg',{token:tok,tid:th.tid});}).catch(function(){});}return r;};
+  var ping=function(r){if(from==='shop'&&C.user){tellCust('/chatmsg',{tid:th.tid});return r;}if(from==='cust'&&C.cauth&&C.cauth.currentUser){C.cauth.currentUser.getIdToken().then(function(tok){return botCall('/chatmsg',{token:tok,tid:th.tid});}).catch(function(){});}return r;};
   if(!known[th.tid])return orig(th,from,text).then(function(r){known[th.tid]=1;return r;}).then(ping);
   var t=Date.now();
   return Promise.all([
@@ -8249,6 +8278,7 @@ window.sendWant=function(){
     return F.setDoc(F.doc(x.db,'wants',wid),d).then(function(){
       var mine=myWants();mine.unshift(wid);try{localStorage.setItem('zp_wants',JSON.stringify(mine.slice(0,30)));}catch(z){}
       closeModal();toast(L('So\'rov yuborildi ✓ Javoblar «Zakazlarim»da chiqadi','Запрос отправлен ✓ Ответы появятся в «Мои заказы»'));
+      setTimeout(function(){ctgAsk();},900);
       var u=bot();if(u)x.u.getIdToken().then(function(tok){fetch(u+'/want',{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({wid:wid,token:tok})}).catch(function(){});});
     });
   }).catch(function(err){console.warn(err);b.disabled=false;toast(String(err&&err.code).indexOf('permission')>=0?L('Server hali sozlanmagan (qoidalar)','Сервер ещё не настроен (правила)'):L('Yuborilmadi. Internetni tekshiring','Не отправлено. Проверьте интернет'));});
@@ -8287,10 +8317,41 @@ function drawMyWants(){
     (l.length?l.map(wantCard).join(''):'<div class="wn-empty">'+L('Kerakli zapchastni topolmasangiz, so\'rov qoldiring — do\'konlar o\'zi narx aytadi.','Не нашли запчасть — оставьте запрос, магазины сами назовут цену.')+'</div>');
   ru(box);
 }
-if(typeof renderCustOrders==='function'){var _rco=renderCustOrders;renderCustOrders=function(){var r=_rco.apply(this,arguments);try{drawMyWants();loadMyWants().then(drawMyWants).catch(function(){});}catch(x){}return r;};}
+if(typeof renderCustOrders==='function'){var _rco=renderCustOrders;renderCustOrders=function(){var r=_rco.apply(this,arguments);try{drawMyWants();ctgDraw();loadMyWants().then(drawMyWants).catch(function(){});}catch(x){}return r;};}
 // ilova ochilganda: yangi javob kelgan bo'lsa xabar
 setTimeout(function(){if(!isCust()||!myWants().length)return;loadMyWants().then(function(l){var s=offersSeen(),nw=0;l.forEach(function(w){if(w.offers.length>(s[w.id]||0))nw+=w.offers.length-(s[w.id]||0);});
   if(nw){toast('📣 '+L('So\'rovingizga '+nw+' ta javob keldi — Zakazlarim','На ваш запрос пришло ответов: '+nw+' — Мои заказы'));var b=document.querySelectorAll('#custNav button')[2];if(b&&!b.querySelector('.wn-dot'))b.insertAdjacentHTML('beforeend','<i class="wn-dot"></i>');}}).catch(function(){});},4000);
+
+/* ---------- mijoz uchun Telegram xabarlari ---------- */
+var CT={on:localStorage.getItem('zp_ctg')==='1',poll:0};
+var TGI='<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M21.9 4.6 18.7 19.7c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.4l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 3.1c.9-.3 1.6.2 1.4 1.5z"/></svg>';
+function ctgSet(v){var was=CT.on;CT.on=!!v;try{localStorage.setItem('zp_ctg',v?'1':'0');}catch(x){}
+  if(was!==CT.on){try{ctgDraw();}catch(x){}var mb=q('modalBox');if(CT.on&&mb&&mb.querySelector('.ctg-in')&&q('modalBg').classList.contains('on')){clearInterval(CT.poll);toast(L('Telegram ulandi ✓','Telegram подключён ✓'));openCustTg();}}}
+function ctgCheck(){var u=bot();if(!u||!C.custUid)return;fetch(u+'/status?cust='+encodeURIComponent(C.custUid)+'&t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){ctgSet(!!j.linked);}).catch(function(){});}
+window.ctgWait=function(){clearInterval(CT.poll);var n=0;CT.poll=setInterval(function(){n++;if(CT.on||n>30){clearInterval(CT.poll);return;}ctgCheck();},3000);};
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&isCust()&&!CT.on)ctgCheck();});
+window.openCustTg=function(){
+  q('modalBox').innerHTML='<div class="ctg-in"><h3>'+L('Telegram xabarlari','Сообщения в Telegram')+'</h3>'+
+    '<div class="tg-hero"><div class="tg-ic">'+TGI+'</div><p>'+L('Ilovaga kirib tekshirib turish shart emas: muhim narsani Telegram\'da o\'zimiz yozamiz.','Не нужно заходить и проверять: о важном напишем в Telegram.')+'</p></div>'+
+    (CT.on?'<div class="tg-ok">✓ '+L('Telegram ulangan','Telegram подключён')+'</div>':'')+
+    '<ul class="ctg-l"><li>'+L('Zakazingiz tayyor bo\'lganda (olib ketish kodi bilan)','Когда заказ готов (с кодом получения)')+'</li><li>'+L('«Topolmadim» so\'rovingizga narx kelganda','Когда пришла цена на ваш запрос')+'</li><li>'+L('Do\'kon chatda javob berganda','Когда магазин ответил в чате')+'</li></ul>'+
+    '<a class="big-btn tg-btn" target="_blank" rel="noopener" onclick="ctgWait()">'+(CT.on?L('Qayta ulash','Подключить заново'):L('Telegram\'ni ulash','Подключить Telegram'))+'</a>'+
+    '<div class="ctg-h">'+L('Telegram ochiladi, u yerda <b>Start</b> tugmasini bosing.','Откроется Telegram, нажмите там <b>Старт</b>.')+'</div>'+
+    '<button class="btn-cancel" onclick="closeModal()">'+L('Yopish','Закрыть')+'</button></div>';
+  openModal();
+  if(window.tgLink&&window.custAuth)tgLink(function(){return custAuth().then(function(u){return u.getIdToken();});}).then(function(j){if(j)ctgSet(!!j.linked||CT.on);});
+};
+// zakaz yoki so'rovdan keyin bir marta taklif qilamiz (3 kunda bir martadan ko'p emas)
+window.ctgAsk=function(){if(CT.on||!isCust()||!C||!C.ok)return;var k=+localStorage.getItem('zp_ctg_ask')||0;if(Date.now()-k<3*864e5)return;
+  if(q('modalBg').classList.contains('on'))return;try{localStorage.setItem('zp_ctg_ask',Date.now());}catch(x){}openCustTg();};
+function ctgRow(){return '<button class="cp-tg ctg-row'+(CT.on?' on':'')+'" onclick="openCustTg()"><span class="cp-ic">'+TGI+'</span><span class="cp-t"><b>'+(CT.on?L('Telegram ulangan ✓','Telegram подключён ✓'):L('Telegram\'ga xabar olish','Уведомления в Telegram'))+'</b><small>'+(CT.on?L('Zakaz va narx xabarlari keladi','Сообщим о заказе и ценах'):L('Zakazingiz tayyor bo\'lsa, darhol yozamiz','Напишем, когда заказ будет готов'))+'</small></span></button>';}
+function ctgDraw(){
+  if(!isCust()||!C||!C.ok)return;
+  var o=q('custOrders'),old=q('ctgCard');if(old)old.remove();
+  if(o&&!CT.on){var d=document.createElement('div');d.id='ctgCard';d.innerHTML=ctgRow();var w=q('wnMine');o.parentNode.insertBefore(d,w||o);}
+  var b=q('custProfileBody');if(b){var r=b.querySelector('.ctg-row');if(r)r.remove();var g=b.querySelector('.mgrp');if(g)g.insertAdjacentHTML('beforebegin',ctgRow());}
+}
+if(typeof renderCustProfile==='function'){var _rcp=renderCustProfile;renderCustProfile=function(){var r=_rcp.apply(this,arguments);try{ctgDraw();}catch(x){}return r;};}
 
 // katalogda "Topolmadingizmi?" tugmasi
 function wantCta(){
@@ -8354,7 +8415,7 @@ window.wantSend=function(wid){
   var pr=U?usdPrice(raw,rate):Math.round(raw);
   var sel=q('wa_p'),pid=sel?sel.value:'',b=q('waBtn');b.disabled=true;
   var o={shopId:C.uid,shopName:String(SHOP.name||'').slice(0,60),phone:String(SHOP.phone||(session&&session.phone)||''),price:pr,note:(q('wa_n').value||'').trim().slice(0,200),partId:pid||'',at:Date.now(),cur:U?'usd':'uzs',pu:U?raw:0};
-  F.setDoc(F.doc(C.db,'wants',wid,'offers',C.uid),o).then(function(){var w=SW.list.find(function(x){return x.id===wid;});if(w)w.my=o;closeModal();drawShopWants();toast(L('Javob yuborildi ✓ Mijoz ko\'radi','Ответ отправлен ✓'));})
+  F.setDoc(F.doc(C.db,'wants',wid,'offers',C.uid),o).then(function(){var w=SW.list.find(function(x){return x.id===wid;});if(w)w.my=o;closeModal();drawShopWants();if(window.tellCust)tellCust('/custoffer',{wid:wid});toast(L('Javob yuborildi ✓ Mijoz ko\'radi','Ответ отправлен ✓'));})
    .catch(function(err){b.disabled=false;toast(String(err&&err.code).indexOf('permission')>=0?L('Server hali sozlanmagan (qoidalar)','Сервер ещё не настроен (правила)'):L('Yuborilmadi','Не отправлено'));});
 };
 // kod chiqmasdan oldin berilgan faol zakazlarga ham kod beramiz (mijoz ilovasi uni serverdan oladi)
@@ -8974,6 +9035,7 @@ T.ccart={name:['Savat','Корзина'],pre:function(){try{closeModal();cgo('ca
  ['#custCart','Savat','Корзина','Tanlagan tovarlaringiz. Sonini o\'zgartirish yoki o\'chirish mumkin. Pastdagi tugma bilan buyurtma berasiz: olib ketish yoki yetkazib berishni tanlaysiz.','Выбранные товары. Можно изменить количество или удалить. Кнопкой внизу оформляете заказ: самовывоз или доставка.']
 ]};
 T.cord={name:['Buyurtmalarim','Мои заказы'],pre:function(){try{closeModal();cgo('myorders',document.querySelectorAll('#custNav button')[2]);}catch(e){}},steps:[
+ ['#ctgCard','Telegram xabarlari','Уведомления в Telegram','Bir marta ulab qo\'ysangiz, zakazingiz tayyor bo\'lganda, so\'rovingizga narx kelganda va do\'kon chatda yozganda Telegram\'ga xabar keladi.','Подключите один раз — и в Telegram придёт сообщение, когда заказ готов, пришла цена на запрос или магазин ответил в чате.'],
  ['#wnMine','So\'rovlarim','Мои запросы','«Topolmadim» so\'rovlaringiz va do\'konlar javobi: narx, izoh, qo\'ng\'iroq va chat. Eng arzoni yashil bilan belgilanadi.','Ваши запросы «Не нашёл» и ответы магазинов: цена, комментарий, звонок и чат. Самый дешёвый отмечен зелёным.'],
  ['#custOrders .pin-box','Olib ketish kodi','Код получения','Har bir buyurtmaning 4 xonali kodi bor. Tovarni olayotganda shu kodni sotuvchiga aytasiz — tovar faqat sizga beriladi. Kodni boshqalarga bermang.','У каждого заказа есть 4-значный код. Назовите его продавцу при получении — товар выдадут только вам. Никому не сообщайте код.'],
  ['#custOrders','Buyurtmalarim','Мои заказы','Bergan buyurtmalaringiz va holati: yangi, qabul qilindi, tayyor, berildi. Bossangiz, tafsiloti va do\'kon bilan aloqa ochiladi.','Ваши заказы и их статус: новый, принят, готов, выдан. Нажмите — откроются подробности и связь с магазином.']
