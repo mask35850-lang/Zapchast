@@ -2227,6 +2227,11 @@ html:not([data-theme="light"]) #catalogView .mycar-bar:not(.on) svg{color:#f1efe
 .sh-ga:active{transform:scale(.9);}
 .sh-go{flex:none;font-size:12px;font-weight:700;color:var(--red);padding:0 6px;}.sh-g.out .sh-gi{opacity:.5;}
 .sh-stats b.sm{font-size:15px;line-height:1.5;}
+/* do'kon menyusi: "+" tugmasi tanlangan bo'limga yopishmasin, oq hoshiyasiz, boshqa ko'rinishda */
+html body .nav#shopNav button.fab{flex:0 0 52px!important;margin:0 6px!important;}
+html body .nav#shopNav button.fab svg{width:44px!important;height:44px!important;padding:10px!important;border-radius:50%!important;background:none!important;color:#d9ff4a!important;stroke:#d9ff4a!important;border:2px solid #d9ff4a!important;box-shadow:none!important;box-sizing:border-box!important;}
+html body .nav#shopNav button.on:not(.fab)::before{width:46px;height:44px;margin:-22px 0 0 -23px;}
+html body .nav#shopNav button:not(.fab){min-width:0;}
 
 </style>
 <style id="pal">
