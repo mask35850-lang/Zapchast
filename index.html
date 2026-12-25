@@ -2276,6 +2276,21 @@ html.st-lock,html.st-lock body{overflow:hidden!important;}
 .st-f{flex:1;min-width:0;}.st-f .field{margin-bottom:10px;}.st-f select{width:100%;}
 .st-lim{padding:14px;border-radius:6.0px;background:var(--fld);font-size:14px;line-height:1.4;text-align:center;}
 
+/* ===== TARIFLAR ===== */
+.cp-pl{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;margin-bottom:8px;border-radius:6.0px;background:var(--y1);color:#23300a;cursor:pointer;}
+.cp-pl .cp-ic{background:#23300a!important;color:var(--y1)!important;}.cp-pl .cp-t b,.cp-pl .cp-t small,.cp-pl .cp-go{color:#23300a!important;}
+.pl-list{display:flex;flex-direction:column;gap:10px;}
+.pl-c{border:1px solid var(--line);border-radius:6.0px;background:var(--card,#fff);padding:14px;}
+.pl-c.hi{border:2px solid var(--chrome);}.pl-c.on{background:var(--fld);}
+.pl-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}.pl-h b{font-size:20px;font-weight:800;}.pl-h span{font-size:14px;font-weight:800;}
+.pl-cur{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;background:var(--y1);color:#23300a;padding:4px 8px;border-radius:5px;}
+.pl-c ul{list-style:none;margin:10px 0 0;padding:0;}.pl-c li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.35;padding:3px 0;}.pl-c li svg{flex:none;margin-top:2px;color:var(--green);}
+.pl-b{width:100%;margin-top:12px!important;}
+.pl-top{margin:10px 0;padding:12px;border-radius:6.0px;background:var(--fld);display:flex;flex-direction:column;gap:10px;}
+.pl-top b{display:block;font-size:14px;}.pl-top small{display:block;font-size:12.5px;color:var(--smoke);}.pl-top button{width:100%;margin:0!important;}
+.ts-free{margin:12px 0;padding:14px;border-radius:6.0px;background:var(--fld);font-size:14px;line-height:1.45;}
+.fd-shops.v2 .fd-sr>i.p1,.sh-name em.p1{background:var(--chrome);color:var(--oil);}
+
 </style>
 <style id="pal">
 :root{--b1:#4f6a00;--b2:#5d7a00;--b3:#4f6a00;--b4:#3d5200;--b5:#5d7a00;--b1r:217,255,74;--y1:#d9ff4a;--y2:#c9f03a;--y1r:217,255,74;--t1:#26241d;--k1:#1c2200;--k1r:0,0,0;--onb:#fff;
@@ -2285,7 +2300,7 @@ html.st-lock,html.st-lock body{overflow:hidden!important;}
 --oil:#f1efe9;--steel:#fbfaf7;--panel:#fbfaf7;--line:#dcd8cd;--amber:#22201b;--amber-dim:#11100d;--chrome:#22201b;--smoke:#625e54;--blue:#22201b;--violet:#22201b;--pink:#d9ff4a;--yl:#d9ff4a;--cyan:#3a362e;--grad1:#ebe8e0;--grad2:#e6e2d8;--grad3:#f1efe9;--grad4:#e9e5db;--soft:#cfcabd;--glass:#fbfaf7;--glass-brd:#dcd8cd;--gl-bg:#fbfaf7;--fld:#e9e5db;--card:#fbfaf7;--mint:#cfcabd;--mint-deep:#11100d;--glow:rgba(34,32,27,.18);}
 body{background-image:none!important;background-color:#14130f!important;}
 html[data-theme="light"] body,body[data-theme="light"]{background-image:none!important;background-color:#f1efe9!important;}
-html:not([data-theme="light"]) #catalogView .mycar-bar.on,html:not([data-theme="light"]) #splash .sp-dots i:nth-child(3),html:not([data-theme="light"]) #splash .sp-ln.l1,html:not([data-theme="light"]) #storesList .wn-cta,html:not([data-theme="light"]) #storesView .ps-cam,html:not([data-theme="light"]) .ab-ok,html:not([data-theme="light"]) .add-btn,html:not([data-theme="light"]) .aq .aq-ok,html:not([data-theme="light"]) .aq-chips button.on,html:not([data-theme="light"]) .aq-hero,html:not([data-theme="light"]) .aq-ok,html:not([data-theme="light"]) .bar,html:not([data-theme="light"]) .big-btn,html:not([data-theme="light"]) .brand .wm-ic,html:not([data-theme="light"]) .btn-save,html:not([data-theme="light"]) .ch-ntf .ch-ava,html:not([data-theme="light"]) .chip.on,html:not([data-theme="light"]) .cloud-banner button,html:not([data-theme="light"]) .cp-top.on,html:not([data-theme="light"]) .db-add,html:not([data-theme="light"]) .db-c,html:not([data-theme="light"]) .e-btn,html:not([data-theme="light"]) .fd-cats.v2 .fd-cat.on i,html:not([data-theme="light"]) .fd-sa i,html:not([data-theme="light"]) .fd-shops.v2 .fd-sr>i,html:not([data-theme="light"]) .fd-t.on,html:not([data-theme="light"]) .fd-top,html:not([data-theme="light"]) .gps-btn,html:not([data-theme="light"]) .gr-b.top.on,html:not([data-theme="light"]) .ib-r i,html:not([data-theme="light"]) .lf-btn,html:not([data-theme="light"]) .lg-mark,html:not([data-theme="light"]) .mini-btn:not(.ghost),html:not([data-theme="light"]) .mkt-add:not(.ghost),html:not([data-theme="light"]) .mycar-bar,html:not([data-theme="light"]) .nav button.fab svg,html:not([data-theme="light"]) .ob-chips button.on,html:not([data-theme="light"]) .oline.done,html:not([data-theme="light"]) .part-img-pick .pip-edit,html:not([data-theme="light"]) .pc-top,html:not([data-theme="light"]) .pf-cat.on,html:not([data-theme="light"]) .pf-scan,html:not([data-theme="light"]) .pf-step button:last-of-type,html:not([data-theme="light"]) .prof-btn.amber,html:not([data-theme="light"]) .prof-logo .cam,html:not([data-theme="light"]) .qa-hit button,html:not([data-theme="light"]) .qa-own button,html:not([data-theme="light"]) .rc-img,html:not([data-theme="light"]) .rc-mark,html:not([data-theme="light"]) .review-card .rc-av,html:not([data-theme="light"]) .scan-line,html:not([data-theme="light"]) .sh-b.pri,html:not([data-theme="light"]) .sh-ga,html:not([data-theme="light"]) .sh-name em,html:not([data-theme="light"]) .shop-car,html:not([data-theme="light"]) .shop-pin,html:not([data-theme="light"]) .sm-ic,html:not([data-theme="light"]) .srow .add-btn[onclick*="scan"],html:not([data-theme="light"]) .store-top,html:not([data-theme="light"]) .switch.on,html:not([data-theme="light"]) .tool-chip.active,html:not([data-theme="light"]) .top-hero,html:not([data-theme="light"]) .tp-img i,html:not([data-theme="light"]) .ts-card button,html:not([data-theme="light"]) .ts-cp2,html:not([data-theme="light"]) .user-chip .uc-av,html:not([data-theme="light"]) .v-mic,html:not([data-theme="light"]) .wm-ic,html:not([data-theme="light"]) .wn-ans,html:not([data-theme="light"]) .xl-per button.on{color:#1c2200!important;}
+html:not([data-theme="light"]) #catalogView .mycar-bar.on,html:not([data-theme="light"]) #splash .sp-dots i:nth-child(3),html:not([data-theme="light"]) #splash .sp-ln.l1,html:not([data-theme="light"]) #storesList .wn-cta,html:not([data-theme="light"]) #storesView .ps-cam,html:not([data-theme="light"]) .ab-ok,html:not([data-theme="light"]) .add-btn,html:not([data-theme="light"]) .aq .aq-ok,html:not([data-theme="light"]) .aq-chips button.on,html:not([data-theme="light"]) .aq-hero,html:not([data-theme="light"]) .aq-ok,html:not([data-theme="light"]) .bar,html:not([data-theme="light"]) .big-btn,html:not([data-theme="light"]) .brand .wm-ic,html:not([data-theme="light"]) .btn-save,html:not([data-theme="light"]) .ch-ntf .ch-ava,html:not([data-theme="light"]) .chip.on,html:not([data-theme="light"]) .cloud-banner button,html:not([data-theme="light"]) .cp-pl,html:not([data-theme="light"]) .cp-top.on,html:not([data-theme="light"]) .db-add,html:not([data-theme="light"]) .db-c,html:not([data-theme="light"]) .e-btn,html:not([data-theme="light"]) .fd-cats.v2 .fd-cat.on i,html:not([data-theme="light"]) .fd-sa i,html:not([data-theme="light"]) .fd-shops.v2 .fd-sr>i,html:not([data-theme="light"]) .fd-t.on,html:not([data-theme="light"]) .fd-top,html:not([data-theme="light"]) .gps-btn,html:not([data-theme="light"]) .gr-b.top.on,html:not([data-theme="light"]) .ib-r i,html:not([data-theme="light"]) .lf-btn,html:not([data-theme="light"]) .lg-mark,html:not([data-theme="light"]) .mini-btn:not(.ghost),html:not([data-theme="light"]) .mkt-add:not(.ghost),html:not([data-theme="light"]) .mycar-bar,html:not([data-theme="light"]) .nav button.fab svg,html:not([data-theme="light"]) .ob-chips button.on,html:not([data-theme="light"]) .oline.done,html:not([data-theme="light"]) .part-img-pick .pip-edit,html:not([data-theme="light"]) .pc-top,html:not([data-theme="light"]) .pf-cat.on,html:not([data-theme="light"]) .pf-scan,html:not([data-theme="light"]) .pf-step button:last-of-type,html:not([data-theme="light"]) .pl-cur,html:not([data-theme="light"]) .prof-btn.amber,html:not([data-theme="light"]) .prof-logo .cam,html:not([data-theme="light"]) .qa-hit button,html:not([data-theme="light"]) .qa-own button,html:not([data-theme="light"]) .rc-img,html:not([data-theme="light"]) .rc-mark,html:not([data-theme="light"]) .review-card .rc-av,html:not([data-theme="light"]) .scan-line,html:not([data-theme="light"]) .sh-b.pri,html:not([data-theme="light"]) .sh-ga,html:not([data-theme="light"]) .sh-name em,html:not([data-theme="light"]) .shop-car,html:not([data-theme="light"]) .shop-pin,html:not([data-theme="light"]) .sm-ic,html:not([data-theme="light"]) .srow .add-btn[onclick*="scan"],html:not([data-theme="light"]) .store-top,html:not([data-theme="light"]) .switch.on,html:not([data-theme="light"]) .tool-chip.active,html:not([data-theme="light"]) .top-hero,html:not([data-theme="light"]) .tp-img i,html:not([data-theme="light"]) .ts-card button,html:not([data-theme="light"]) .ts-cp2,html:not([data-theme="light"]) .user-chip .uc-av,html:not([data-theme="light"]) .v-mic,html:not([data-theme="light"]) .wm-ic,html:not([data-theme="light"]) .wn-ans,html:not([data-theme="light"]) .xl-per button.on{color:#1c2200!important;}
 </style>
 </head>
 <body>
@@ -6368,7 +6383,7 @@ function storeHead(o){
   const d=o.schedule?o.schedule[(new Date().getDay()+6)%7]:null,hours=d&&!d.off?(d.open||'09:00')+'–'+(d.close||'19:00'):'',hshort=hours.replace(/:00/g,'');
   const meta=[on?'<span class="sh-open '+(on.open?'op':'cl')+'"><i></i>'+(on.open?'Ochiq':'Yopiq')+(on.text?' · '+on.text:'')+'</span>':'',rate?'<span>★ '+rate+' ('+o.reviews+')</span>':'','<span class="sp-stat"><b>'+o.cnt+'</b> tovar</span>'].join('');
   const ava='<div class="sp-ava sh-ava">'+(o.logo?'<img src="'+o.logo+'" alt="">':E((o.name||'?').trim().charAt(0).toUpperCase()))+'</div>';
-  const name='<h2 class="sh-name">'+E(o.name||'Do\'kon')+(o.top?' <em>TOP</em>':'')+'</h2>';
+  const name='<h2 class="sh-name">'+E(o.name||'Do\'kon')+(o.plan===2?' <em>TURBO</em>':o.top?' <em>TOP</em>':o.plan===1?' <em class="p1">TEZKOR</em>':'')+'</h2>';
   const head=o.banner
     ?'<div class="sh-hero"><img src="'+o.banner+'" alt=""><div class="sh-hero-b">'+ava+'<div class="sh-i">'+name+'<div class="sh-meta">'+meta+'</div></div></div></div>'
     :'<div class="sh-mid">'+ava+name+'<div class="sh-meta">'+meta+'</div></div>';
@@ -6397,7 +6412,7 @@ function openStore(id){
   const prof=document.getElementById('storeProfile');let o;
   if(id==='my'){
     _currentStore='my';
-    o=Object.assign({},SHOP,{mine:true,rating:shopAvgRating(),reviews:(REVIEWS.shop||[]).length,cnt:DB.filter(p=>p.price>0).length,chatId:localStorage.getItem('zp_cloud_uid')||'',top:window.shopTopOn?shopTopOn(SHOP):false});
+    o=Object.assign({},SHOP,{mine:true,rating:shopAvgRating(),reviews:(REVIEWS.shop||[]).length,cnt:DB.filter(p=>p.price>0).length,chatId:localStorage.getItem('zp_cloud_uid')||'',top:window.shopTopOn?shopTopOn(SHOP):false,plan:window.planOf?planOf(SHOP):0});
   }else{
     const s=DEMO_STORES.find(x=>x.id===id)||REMOTE_SHOPS.find(x=>x.id===id);
     if(!s){backToStores();return;}
@@ -6825,8 +6840,15 @@ function tMax(k){var v=+((C.settings||{})[k==='shops'?'topMaxShops':'topMaxParts
 function topOn(until,from){var n=Date.now();return until>n&&!(from>n);}
 function shopFrom(s){return ((s&&s.topParts)||{})['@shop@f']||0;}
 function partFrom(s,pid){return ((s&&s.topParts)||{})[pid+'@f']||0;}
-function shopTopOn(s){return topOn(s&&s.topUntil,shopFrom(s));}
-function partTopOn(s,pid){return topOn(((s&&s.topParts)||{})[pid],partFrom(s,pid));}
+/* TARIFLAR: Standart (bepul) / Tezkor / Turbo. Tarif va muddati topParts ichida turadi (@pl, @pl@u) — uni faqat admin yoza oladi */
+var PLANS=[{k:0,name:'Standart',price:0,st:[1,7],tp:0},{k:1,name:'Tezkor',price:49000,st:[1,1],tp:3},{k:2,name:'Turbo',price:149000,st:[3,1],tp:10,top:1,bn:1}],PLAN_DAYS=30;
+function planOf(s){var tp=(s&&s.topParts)||{};return tp['@pl@u']>Date.now()?Math.min(2,Math.max(0,tp['@pl']|0)):0;}
+function planF(s){return PLANS[planOf(s)];}
+function planTops(s){var n=planF(s).tp;return n?((s&&s.pt)||[]).slice(0,n):[];}
+function planBnFree(s){var tp=(s&&s.topParts)||{};return planOf(s)===2&&tp['@pl@b']!==tp['@pl@u'];}
+window.planOf=planOf;window.planF=planF;window.planTops=planTops;window.planBnFree=planBnFree;window.PLANS=PLANS;
+function shopTopOn(s){return topOn(s&&s.topUntil,shopFrom(s))||planOf(s)===2;}
+function partTopOn(s,pid){return topOn(((s&&s.topParts)||{})[pid],partFrom(s,pid))||planTops(s).indexOf(pid)>=0;}
 function topIv(shops,kind,skip){var n=Date.now(),a=[];(shops||[]).forEach(function(s){
   if(kind==='shops'){if(s.topUntil>n&&s.id!==skip)a.push([shopFrom(s),s.topUntil]);}
   else{var tp=s.topParts||{};Object.keys(tp).forEach(function(k){if(k.indexOf('@')>=0)return;if(tp[k]>n&&s.id+'|'+k!==skip)a.push([tp[k+'@f']||0,tp[k]]);});}});return a;}
@@ -6862,7 +6884,7 @@ fetchRemoteShops=async function(){
     var qs=await F.getDocs(F.collection(C.db,'shops'));var list=[];
     qs.forEach(function(d){var o=d.data();var own=(d.id===C.uid||(SHOP&&d.id===SHOP.id))&&DB.some(function(p){return p.price>0;}); // o'z do'koni tovarlari bilan alohida ko'rsatiladi
       if(!o||!o.ownerId||!o.name||own)return;if(o.status==='blocked')return;
-      list.push({id:d.id,name:o.name,cat:o.cat||'Zapchast do\'koni',rating:0,reviews:0,addr:o.addr||'',phone:o.phone||'',telegram:o.telegram||'',instagram:o.instagram||'',logo:o.logo||'',emoji:'🏪',color:'#0a66e5',parts:[],items:[],cnt:o.partsCount||0,remote:true,cloud:true,top:shopTopOn(o),topParts:o.topParts||{},city:o.city||'',about:o.about||'',banner:o.banner||'',lat:o.lat||0,lng:o.lng||0,schedule:o.schedule||null,delivery:o.delivery||null,stT:o.stT||0});});
+      list.push({id:d.id,name:o.name,cat:o.cat||'Zapchast do\'koni',rating:0,reviews:0,addr:o.addr||'',phone:o.phone||'',telegram:o.telegram||'',instagram:o.instagram||'',logo:o.logo||'',emoji:'🏪',color:'#0a66e5',parts:[],items:[],cnt:o.partsCount||0,remote:true,cloud:true,top:shopTopOn(o),topParts:o.topParts||{},city:o.city||'',about:o.about||'',banner:o.banner||'',lat:o.lat||0,lng:o.lng||0,schedule:o.schedule||null,delivery:o.delivery||null,stT:o.stT||0,plan:planOf(o),pt:o.pt||[]});});
     list.sort(function(a,b){return (b.top?1:0)-(a.top?1:0)||b.cnt-a.cnt;});
     list=fairTop(list,function(x){return x.top;},function(x){return x.id;});
     REMOTE_SHOPS=list;
@@ -7020,7 +7042,8 @@ function injectProfile(){
   var el=document.getElementById('shopProfileBody');if(!el||!C.uid)return;
   var old=document.getElementById('cloudProf');if(old)old.remove();
   var top=shopTopOn(SHOP);
-  var h='<div id="cloudProf" class="cp-wrap">';
+  var h='<div id="cloudProf" class="cp-wrap">',pk=planOf(SHOP);
+  h+='<button class="cp-pl'+(pk?' on':'')+'" onclick="openPlans()"><span class="cp-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19a9 9 0 1 1 16 0"/><path d="M12 14l4-5"/><circle cx="12" cy="14" r="1.500"/></svg></span><span class="cp-t"><b>'+LA('Tarif: ','Тариф: ')+PLANS[pk].name+(pk?' · '+LA('yana '+dleft((SHOP.topParts||{})['@pl@u'])+' kun','ещё '+dleft((SHOP.topParts||{})['@pl@u'])+' дн.'):'')+'</b><small>'+(pk===2?LA('Hamma imkoniyat ochiq','Все возможности открыты'):LA('Tezkor va Turbo: ko\'proq storis, TOP va banner','Tezkor и Turbo: больше сторис, ТОП и баннер'))+'</small></span><span class="cp-go">›</span></button>';
   h+='<button class="cp-top'+(top?' on':'')+'" onclick="openTop()"><span class="cp-ic">'+'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8-4.3-4.1 5.9-.9z"/></svg></span><span class="cp-t"><b>'+(top?'TOP faol: yana '+dleft(SHOP.topUntil)+' kun':'TOP reklama')+'</b><small>'+(top?'Do\'koningiz katalogda birinchi turadi':'Do\'konni katalog tepasiga chiqaring')+'</small></span><span class="cp-go">›</span></button>';
   h+='<button class="cp-tg'+(C.tgLinked?' on':'')+'" onclick="openTg()"><span class="cp-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M21.9 4.6 18.7 19.7c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.4l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 3.1c.9-.3 1.6.2 1.4 1.5z"/></svg></span><span class="cp-t"><b>'+(C.tgLinked?'Telegram ulangan ✓':'Telegram\'ni ulash')+'</b><small>'+(C.tgLinked?'Yangi zakazlar Telegram\'ga keladi':'Yangi zakaz kelsa darhol xabar oling')+'</small></span><span class="cp-go">›</span></button>';
   if(C.isAdmin)h+='<button class="cp-admin" onclick="openAdmin()"><span class="cp-ic">'+'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="cp-t"><b>Admin panel</b><small>Do\'konlar, TOP so\'rovlar, sozlamalar</small></span><span class="cp-go">›</span></button>';
@@ -7042,15 +7065,15 @@ window.topSheet=function(o){
   var p=payParts();
   var pay=p.raw?(p.num?'<div class="ts-card"><span>'+esc(p.fmt)+'</span><button id="tsCopy" onclick="topCopy()">'+LA('Nusxalash','Копировать')+'</button></div>'+(p.rest?'<div class="ts-rest">'+esc(p.rest).replace(/\n/g,'<br>')+'</div>':''):'<div class="ts-rest big">'+esc(p.raw).replace(/\n/g,'<br>')+'</div><button id="tsCopy" class="ts-cp2" onclick="topCopy()">'+LA('Nusxalash','Копировать')+'</button>'):'<div class="ts-rest">'+LA('To\'lov ma\'lumoti tez orada qo\'shiladi. Administrator bilan bog\'laning.','Реквизиты скоро появятся. Свяжитесь с администратором.')+'</div>';
   document.getElementById('modalBox').innerHTML='<h3>'+o.title+'</h3>'+
-    '<div class="ts-hero">'+(o.img?'<div class="ts-img">'+o.img+'</div>':'')+'<div class="ts-hm"><small>'+o.sub+'</small><b>'+fmt(o.price)+' <i>'+LA('so\'m','сум')+'</i></b><span>'+o.days+' '+LA('kun','дн.')+' · '+o.benefit+'</span></div></div>'+
+    '<div class="ts-hero">'+(o.img?'<div class="ts-img">'+o.img+'</div>':'')+'<div class="ts-hm"><small>'+o.sub+'</small><b>'+(o.price===0?LA('Bepul','Бесплатно'):fmt(o.price)+' <i>'+LA('so\'m','сум')+'</i>')+'</b><span>'+o.days+' '+LA('kun','дн.')+' · '+o.benefit+'</span></div></div>'+
     (o.status||'')+(o.pre||'')+
-    '<div class="ts-steps">'+
+    (o.price===0?'<div class="ts-free">'+(o.freeNote||'')+'</div>':'<div class="ts-steps">'+
       '<div class="ts-st"><em>1</em><div><b>'+LA('Shu kartaga '+fmt(o.price)+' so\'m o\'tkazing','Переведите '+fmt(o.price)+' сум на эту карту')+'</b>'+pay+'</div></div>'+
       '<div class="ts-st"><em>2</em><div><b>'+LA('Pastdagi «To\'ladim» tugmasini bosing','Нажмите «Оплатил» ниже')+'</b><input id="'+o.noteId+'" class="ts-note" maxlength="120" placeholder="'+LA('Izoh (ixtiyoriy): soat yoki chek raqami','Комментарий (необязательно): время или номер чека')+'"></div></div>'+
-      '<div class="ts-st"><em>3</em><div><b>'+LA('Administrator tekshirib, TOP\'ni yoqadi','Администратор проверит и включит ТОП')+'</b><small>'+LA('Yoqilganda ilovada ko\'rasiz','Вы увидите это в приложении')+'</small></div></div>'+
+      '<div class="ts-st"><em>3</em><div><b>'+(o.step3||LA('Administrator tekshirib, TOP\'ni yoqadi','Администратор проверит и включит ТОП'))+'</b><small>'+LA('Yoqilganda ilovada ko\'rasiz','Вы увидите это в приложении')+'</small></div></div>'+
     '</div>'+
-    '<div class="ts-thx"><span>❤️</span>'+LA('To\'lovingiz CarMart ilovasini rivojlantirishga sarflanadi. Rahmat!','Ваш платёж идёт на развитие приложения CarMart. Спасибо!')+'</div>'+
-    '<button class="big-btn ts-go" id="'+o.btnId+'" onclick="'+o.send+'"'+(p.raw?'':' disabled')+'>'+LA('To\'ladim','Оплатил')+'</button>';
+    '<div class="ts-thx"><span>❤️</span>'+LA('To\'lovingiz CarMart ilovasini rivojlantirishga sarflanadi. Rahmat!','Ваш платёж идёт на развитие приложения CarMart. Спасибо!')+'</div>')+
+    '<button class="big-btn ts-go" id="'+o.btnId+'" onclick="'+o.send+'"'+(p.raw||o.price===0?'':' disabled')+'>'+(o.price===0?LA('So\'rov yuborish','Отправить заявку'):LA('To\'ladim','Оплатил'))+'</button>';
   openModal();
 };
 window.openTop=function(){
@@ -7060,7 +7083,37 @@ window.openTop=function(){
     noteId:'top_note',btnId:'topBtn',send:'sendTopReq()'});
   if(!top&&!q)loadSlots(document.getElementById('topSlots'),'shops',TOP_DAYS*864e5,C.uid);
 };
-window.topSent=function(){document.getElementById('modalBox').innerHTML='<div class="ts-done"><div class="ts-ok">✓</div><h3>'+LA('So\'rov yuborildi','Заявка отправлена')+'</h3><p>'+LA('Administrator to\'lovni tekshiradi. Tasdiqlangach TOP o\'zi yoqiladi.','Администратор проверит оплату. После подтверждения ТОП включится сам.')+'</p><button class="big-btn" onclick="closeModal()">'+LA('Yaxshi','Хорошо')+'</button></div>';};
+var CHK2='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+function planFeats(k){var P=PLANS[k],a=[LA('Ombor, sotuv, zakaz, hisobot','Склад, продажи, заказы, отчёты')];
+  a.push(LA('Storis: ','Сторис: ')+(P.st[1]===7?LA('haftada '+P.st[0]+' ta',P.st[0]+' в неделю'):LA('kuniga '+P.st[0]+' ta',P.st[0]+' в день')));
+  if(P.tp)a.push(LA(P.tp+' ta tovar doim TOP\'da',P.tp+' товаров всегда в ТОПе'));
+  if(P.top)a.push(LA('Do\'kon doim TOP\'da','Магазин всегда в ТОПе'));
+  if(P.bn)a.push(LA('Oyiga 1 hafta bosh sahifa banneri','1 неделя баннера на главной в месяц'));
+  if(k)a.push(LA('Do\'kon nomida «'+P.name+'» belgisi','Значок «'+P.name+'» у названия'));
+  return a;}
+window.openPlans=function(){
+  if(!C.uid){toast(LA('Avval serverga ulaning','Сначала подключитесь к серверу'));return;}
+  var cur=planOf(SHOP),un=((SHOP.topParts||{})['@pl@u'])||0;
+  var h='<h3>'+LA('Tariflar','Тарифы')+'</h3><div class="wn-intro">'+LA('Tarif 30 kunga beriladi. Ombor va sotuv hamma tarifda bepul; tarif reklama imkoniyatlarini qo\'shadi.','Тариф действует 30 дней. Склад и продажи бесплатны всегда; тариф добавляет рекламные возможности.')+'</div><div class="pl-list">';
+  PLANS.forEach(function(P){var on=P.k===cur;
+    h+='<div class="pl-c'+(on?' on':'')+(P.k===2?' hi':'')+'"><div class="pl-h"><b>'+P.name+'</b><span>'+(P.price?fmt(P.price)+' '+LA('so\'m/oy','сум/мес'):LA('bepul','бесплатно'))+'</span></div>'+
+      (on?'<div class="pl-cur">'+LA('Hozirgi tarifingiz','Ваш тариф')+(P.k?' · '+LA('yana '+dleft(un)+' kun','ещё '+dleft(un)+' дн.'):'')+'</div>':'')+
+      '<ul>'+planFeats(P.k).map(function(t){return '<li>'+CHK2+'<span>'+t+'</span></li>';}).join('')+'</ul>'+
+      (P.k&&P.k>=cur?'<button class="'+(P.k===2?'big-btn':'btn-cancel')+' pl-b" onclick="planPay('+P.k+')">'+(on?LA('30 kunga uzaytirish','Продлить на 30 дней'):LA(P.name+' tarifini olish','Подключить '+P.name))+'</button>':'')+'</div>';});
+  document.getElementById('modalBox').innerHTML=h+'</div><button class="btn-cancel" style="width:100%;margin-top:10px" onclick="closeModal()">'+LA('Yopish','Закрыть')+'</button>';openModal();
+};
+window.planPay=function(k){var P=PLANS[k];if(!P||!P.price)return;
+  topSheet({title:LA('Tarif: ','Тариф: ')+P.name,sub:LA(P.name+' tarifi',P.name+' тариф'),price:P.price,days:PLAN_DAYS,benefit:planFeats(k).slice(1,3).join(', ').toLowerCase(),
+    step3:LA('Administrator tekshirib, tarifni yoqadi','Администратор проверит и включит тариф'),noteId:'pl_note',btnId:'plBtn',send:'sendPlan('+k+')'});};
+window.sendPlan=function(k){var P=PLANS[k],b=document.getElementById('plBtn');if(!P||!C.uid)return;b.disabled=true;
+  var rid=C.uid+'_'+Date.now();
+  F.setDoc(F.doc(C.db,'topRequests',rid),{shopId:C.uid,shopName:SHOP.name||'',phone:(session&&session.phone)||SHOP.phone||'',kind:'plan',plan:k,planName:P.name,amount:P.price,days:PLAN_DAYS,note:val('pl_note').trim(),status:'pending',createdAt:Date.now()})
+  .then(function(){topSent();notifyAdmin(rid);}).catch(function(e){console.error(e);b.disabled=false;toast(LA('Yuborilmadi. Internetni tekshiring','Не отправлено. Проверьте интернет'));});};
+// tarif ichidagi bepul TOP tovarlar: do'kon o'zi tanlaydi
+window.planTop=function(pid){var P=planF(SHOP),a=(SHOP.pt||[]).filter(function(x){return DB.some(function(p){return p.id===x;});}),i=a.indexOf(pid);
+  if(i>=0)a.splice(i,1);else{if(a.length>=P.tp){toast(LA('Tarifdagi '+P.tp+' ta joy band. Avval birini olib tashlang.','Все '+P.tp+' мест тарифа заняты. Сначала уберите один товар.'));return;}a.push(pid);}
+  SHOP.pt=a;save('zp_shop',SHOP);closeModal();toast(i>=0?LA('TOP\'dan olindi','Убрано из ТОПа'):LA('Tovar TOP\'ga chiqdi ✓','Товар в ТОПе ✓'));try{rerender();}catch(e){}};
+window.topSent=function(){document.getElementById('modalBox').innerHTML='<div class="ts-done"><div class="ts-ok">✓</div><h3>'+LA('So\'rov yuborildi','Заявка отправлена')+'</h3><p>'+LA('Administrator to\'lovni tekshiradi. Tasdiqlangach o\'zi yoqiladi.','Администратор проверит оплату. После подтверждения всё включится само.')+'</p><button class="big-btn" onclick="closeModal()">'+LA('Yaxshi','Хорошо')+'</button></div>';};
 window.sendTopReq=function(){
   if(!C.uid){toast('Avval serverga ulaning');return;}
   var b=document.getElementById('topBtn');b.disabled=true;
@@ -7098,7 +7151,7 @@ window.admTab=function(t){
   }else if(t==='shops'){
     b.innerHTML=ADM.shops.length?ADM.shops.map(function(s){var top=s.topUntil&&s.topUntil>Date.now(),bl=s.status==='blocked',qd=top&&shopFrom(s)>Date.now();
       var op=ADM.open===s.id;
-      return '<div class="adm-row v2'+(bl?' bl':'')+(op?' open':'')+'"><button class="ar-h" onclick="admOpen(\''+s.id+'\')"><div class="ar-m"><b>'+esc(s.name||'Nomsiz')+(top?' <span class="store-badge store-top">'+(qd?LA('Navbat: ','Очередь: ')+dIn(shopFrom(s))+'k':'TOP '+dleft(s.topUntil)+'k')+'</span>':'')+(bl?' <span class="ar-s no">'+LA('Bloklangan','Заблокирован')+'</span>':'')+(s.id===C.uid?' <span class="ar-s ok">'+LA('Sizniki','Ваш')+'</span>':'')+'</b><small>'+esc(s.phone||'')+' · '+(s.partsCount||0)+' '+LA('tovar','товаров')+'</small></div><i>›</i></button>'+
+      return '<div class="adm-row v2'+(bl?' bl':'')+(op?' open':'')+'"><button class="ar-h" onclick="admOpen(\''+s.id+'\')"><div class="ar-m"><b>'+esc(s.name||'Nomsiz')+(planOf(s)?' <span class="store-badge store-top">'+PLANS[planOf(s)].name+' '+dleft(s.topParts['@pl@u'])+'k</span>':'')+(top?' <span class="store-badge store-top">'+(qd?LA('Navbat: ','Очередь: ')+dIn(shopFrom(s))+'k':'TOP '+dleft(s.topUntil)+'k')+'</span>':'')+(bl?' <span class="ar-s no">'+LA('Bloklangan','Заблокирован')+'</span>':'')+(s.id===C.uid?' <span class="ar-s ok">'+LA('Sizniki','Ваш')+'</span>':'')+'</b><small>'+esc(s.phone||'')+' · '+(s.partsCount||0)+' '+LA('tovar','товаров')+'</small></div><i>›</i></button>'+
       (op?'<div class="ar-x"><button class="x-top" onclick="admTop(\''+s.id+'\')">⭐ '+(top?LA('TOP\'ni 7 kunga uzaytirish','Продлить ТОП на 7 дней'):LA('TOP yoqish (7 kun, bepul)','Включить ТОП (7 дней, бесплатно)'))+'</button><button onclick="admBlock(\''+s.id+'\','+(bl?0:1)+')">'+(bl?'🔓 '+LA('Blokdan chiqarish','Разблокировать'):'🚫 '+LA('Bloklash','Заблокировать'))+'</button>'+(s.id===C.uid?'':'<button class="x-del" onclick="admDel(\''+s.id+'\')">🗑 '+LA('Do\'konni o\'chirish','Удалить магазин')+'</button>')+'</div>':'')+'</div>';}).join(''):'<div class="adm-load">Do\'kon yo\'q</div>';
   }else{
     b.innerHTML='<div class="field"><label>TOP uchun to\'lov ma\'lumoti (sotuvchilar ko\'radi)</label><textarea id="adm_pay" rows="4" placeholder="masalan: Click/Payme: +998 90 123 45 67 (Ism)&#10;Karta: 8600 ...">'+esc(C.settings.payInfo||'')+'</textarea></div><div class="field"><label>Telegram bot server manzili</label><input id="adm_bot" inputmode="url" autocapitalize="off" placeholder="https://zapchast-bot....workers.dev" value="'+esc(C.settings.botUrl||'')+'"></div><div class="field-row"><div class="field"><label>Bir vaqtda TOP do\'kon</label><input id="adm_mxs" type="number" inputmode="numeric" value="'+tMax('shops')+'"></div><div class="field"><label>Bir vaqtda TOP tovar</label><input id="adm_mxp" type="number" inputmode="numeric" value="'+tMax('parts')+'"></div></div><div class="top-slot">'+LA('Hozir band','Сейчас занято')+': '+LA('do\'kon','магазины')+' <b>'+(tMax('shops')-topFree(topIv(ADM.shops,'shops'),tMax('shops')))+'/'+tMax('shops')+'</b> · '+LA('tovar','товары')+' <b>'+(tMax('parts')-topFree(topIv(ADM.shops,'parts'),tMax('parts')))+'/'+tMax('parts')+'</b>. '+LA('Joy to\'lsa, yangi TOP navbat bilan boshlanadi.','Если мест нет, новый ТОП встаёт в очередь.')+'</div><button class="big-btn" onclick="admSaveSet()">Saqlash</button>';
@@ -7133,7 +7186,7 @@ function admReqList(){
   return l.map(function(r){
     var part=r.kind==='part',sh=ADM.shops.find(function(x){return x.id===r.shopId;})||{},tel=String(r.phone||sh.phone||'').replace(/[^\d+]/g,''),tgu=String(sh.telegram||'').replace(/^@/,'').replace(/^https?:\/\/t\.me\//,'').replace(/[^\w]/g,'');
     var dup=r.status==='pending'&&pendCnt[pk(r)]>1,n=okCnt[r.shopId]||0;
-    var h='<div class="aq '+esc(r.status)+'"><div class="aq-top"><span class="aq-k '+(r.kind==='banner'?'b':part?'p':'s')+'">'+(r.kind==='banner'?LA('BANNER','БАННЕР'):part?LA('TOVAR TOP','ТОП ТОВАР'):LA('DO\'KON TOP','ТОП МАГАЗИН'))+'</span>'+
+    var h='<div class="aq '+esc(r.status)+'"><div class="aq-top"><span class="aq-k '+(r.kind==='banner'||r.kind==='plan'?'b':part?'p':'s')+'">'+(r.kind==='plan'?LA('TARIF','ТАРИФ')+' · '+esc(String(r.planName||'').toUpperCase()):r.kind==='banner'?LA('BANNER','БАННЕР'):part?LA('TOVAR TOP','ТОП ТОВАР'):LA('DO\'KON TOP','ТОП МАГАЗИН'))+'</span>'+
       (n?'<span class="aq-n">'+LA(n+' marta olgan','покупал '+n+' раз')+'</span>':'<span class="aq-n new">'+LA('Yangi mijoz','Новый клиент')+'</span>')+
       (dup?'<span class="aq-n dup">'+LA('Takroriy','Повтор')+'</span>':'')+
       '<span class="aq-t">'+(r.status==='pending'?ago(r.createdAt):dts(r.createdAt))+'</span></div>'+
@@ -7145,8 +7198,8 @@ function admReqList(){
       h+='<button class="aq-ok" id="ok_'+esc(r.id)+'" onclick="admOk(\''+esc(r.id)+'\')">'+LA('Pul keldi — tasdiqlash','Деньги пришли — подтвердить')+'</button>'+
         '<div class="aq-low">'+(tel?'<a href="tel:'+esc(tel)+'">📞 '+LA('Qo\'ng\'iroq','Позвонить')+'</a>':'')+(tgu?'<a href="https://t.me/'+esc(tgu)+'" target="_blank" rel="noopener">✈️ Telegram</a>':'')+'<button onclick="admReq(\''+esc(r.id)+'\',0)">'+LA('Rad etish','Отклонить')+'</button></div>';
     }else{
-      var until=part?((sh.topParts||{})[r.partId]||0):(sh.topUntil||0);
-      h+='<div class="aq-done '+esc(r.status)+'">'+(r.status==='ok'?'✓ '+LA('Tasdiqlangan','Подтверждено'):'✕ '+LA('Rad etilgan','Отклонено'))+(r.doneAt?' · '+dts(r.doneAt):'')+(r.status==='ok'&&until>Date.now()?' · '+LA('TOP yana '+dleft(until)+' kun','ТОП ещё '+dleft(until)+' дн.'):'')+'</div>';
+      var until=r.kind==='plan'?((sh.topParts||{})['@pl@u']||0):part?((sh.topParts||{})[r.partId]||0):(sh.topUntil||0);
+      h+='<div class="aq-done '+esc(r.status)+'">'+(r.status==='ok'?'✓ '+LA('Tasdiqlangan','Подтверждено'):'✕ '+LA('Rad etilgan','Отклонено'))+(r.doneAt?' · '+dts(r.doneAt):'')+(r.status==='ok'&&r.kind!=='banner'&&until>Date.now()?' · '+LA((r.kind==='plan'?'tarif':'TOP')+' yana '+dleft(until)+' kun','ТОП ещё '+dleft(until)+' дн.'):'')+'</div>';
     }
     return h+'</div>';
   }).join('');
@@ -7217,7 +7270,11 @@ window.admReq=function(rid,ok){
   if(!ok&&!confirm(LA('Bu so\'rovni rad etasizmi?','Отклонить эту заявку?')))return;
   var p;
   if(!ok)p=Promise.resolve();
-  else if(r.kind==='banner')p=window.bnApprove(r);
+  else if(r.kind==='banner')p=window.bnApprove(r).then(function(x){if(!r.free)return x;var s3=ADM.shops.find(function(z){return z.id===r.shopId;}),u3=((s3&&s3.topParts)||{})['@pl@u']||0;
+    return F.setDoc(F.doc(C.db,'shops',r.shopId),{topParts:{'@pl@b':u3}},{merge:true}).then(function(){if(s3){s3.topParts=s3.topParts||{};s3.topParts['@pl@b']=u3;}return x;});});
+  else if(r.kind==='plan'){var s4=ADM.shops.find(function(z){return z.id===r.shopId;}),k4=Math.min(2,Math.max(1,r.plan|0)),tp4=(s4&&s4.topParts)||{},n4=Date.now(),
+      base=(planOf(s4)===k4&&tp4['@pl@u']>n4)?tp4['@pl@u']:n4,nu={'@pl':k4,'@pl@u':base+(r.days||PLAN_DAYS)*864e5};
+    p=F.setDoc(F.doc(C.db,'shops',r.shopId),{topParts:nu},{merge:true}).then(function(){if(s4)s4.topParts=Object.assign({},s4.topParts,nu);return null;});}
   else if(r.kind==='part'){var pl=partTopPlan(r.shopId,r.partId,r.days),tp={};tp[r.partId]=pl.until;tp[r.partId+'@f']=pl.from;
     p=F.setDoc(F.doc(C.db,'shops',r.shopId),{topParts:tp},{merge:true}).then(function(){var s2=ADM.shops.find(function(x){return x.id===r.shopId;});if(s2){s2.topParts=s2.topParts||{};s2.topParts[r.partId]=pl.until;s2.topParts[r.partId+'@f']=pl.from;}return pl;});}
   else p=window.admTop(r.shopId,true,r.days);
@@ -7454,7 +7511,8 @@ function render(){
   if(stores.length){
     shopsH='<div class="fd-h"><h3>Do\'konlar</h3><span>'+stores.length+'</span></div><div class="fd-shops v2">'+stores.map(function(s){
       var L=(s.name||'?').trim().charAt(0).toUpperCase(),n=s.real?DB.filter(function(p){return p.price>0;}).length:(scnt[s.id]||0),rt=s.real?(typeof shopAvgRating==='function'?shopAvgRating():0):(s.rating||0);
-      return '<button class="fd-shop" onclick="openStore(\''+s.id+'\')"><span class="fd-sr"><span class="fd-sa'+(s.top?' top':'')+'">'+(s.logo?'<img src="'+s.logo+'" alt="">':L)+'</span>'+(s.top?'<i>TOP</i>':'')+'</span><em>'+e(s.name)+'</em><small>'+n+' tovar'+(rt?' · '+(+rt).toFixed(1).replace('.',','):'')+'</small></button>';}).join('')+'</div>';
+      if(s.real&&window.planOf)s.plan=planOf(SHOP);
+      return '<button class="fd-shop" onclick="openStore(\''+s.id+'\')"><span class="fd-sr"><span class="fd-sa'+(s.top?' top':'')+'">'+(s.logo?'<img src="'+s.logo+'" alt="">':L)+'</span>'+(s.plan===2?'<i>TURBO</i>':s.top?'<i>TOP</i>':s.plan===1?'<i class="p1">TEZKOR</i>':'')+'</span><em>'+e(s.name)+'</em><small>'+n+' tovar'+(rt?' · '+(+rt).toFixed(1).replace('.',','):'')+'</small></button>';}).join('')+'</div>';
   }
   h+=shopsH;
   if(!q&&window.bnHtml)h+=bnHtml();else{var bn=window.GROW&&GROW.banner;
@@ -7568,6 +7626,8 @@ window.openTopPart=function(pid){
   topSheet({title:L('TOP tovar','ТОП товар'),sub:e(p.name),price:GROW.TOPP_PRICE,days:D,benefit:L('lentaning eng tepasida turadi','первым в ленте на главной'),
     img:p.img?'<img src="'+p.img+'" alt="">':STAR,
     status:on?'<div class="top-on">'+L('Hozir faol: yana ','Сейчас активен: ещё ')+'<b>'+Math.ceil((until-Date.now())/864e5)+L(' kun',' дн.')+'</b></div>':qd?'<div class="top-on">'+L('Navbatda: ','В очереди: ')+'<b>'+Math.ceil((partTopFrom(SHOP,pid)-Date.now())/864e5)+L(' kundan keyin',' дн.')+'</b></div>':'<div id="tpSlots" class="top-slot">…</div>',
+    pre:(function(){var P=window.planF?planF(SHOP):{tp:0};if(!P.tp)return '';var a=planTops(SHOP),inn=a.indexOf(pid)>=0;
+      return '<div class="pl-top"><div><b>'+L(P.name+' tarifingizda '+P.tp+' ta bepul TOP tovar bor','В тарифе '+P.name+' '+P.tp+' бесплатных ТОП-товаров')+'</b><small>'+L('Band: ','Занято: ')+a.length+' / '+P.tp+'</small></div><button class="'+(inn?'btn-cancel':'big-btn')+'" onclick="planTop(\''+pid+'\')">'+(inn?L('Tarif TOP\'idan olib tashlash','Убрать из ТОПа тарифа'):L('Bepul TOP qilish','В ТОП бесплатно'))+'</button></div>';})(),
     noteId:'tpp_note',btnId:'tppBtn',send:"sendTopPart('"+pid+"')"});
   if(!on&&!qd)loadTopSlots(document.getElementById('tpSlots'),'parts',D*864e5,C.uid+'|'+pid);
 };
@@ -8995,7 +9055,7 @@ window.openBanner=function(){
       openModal();bnStats(m).then(function(s){var a=q('bnV'),b=q('bnC');if(a)a.textContent=s.v;if(b)b.textContent=s.c;});return;}
     if(pend&&n-pend<3*864e5){q('modalBox').innerHTML='<div class="ts-done"><div class="ts-ok">⏳</div><h3>'+L('So\'rovingiz tekshirilmoqda','Заявка на проверке')+'</h3><p>'+L('Administrator to\'lovni va rasmni tekshiradi. Tasdiqlangach banner o\'zi chiqadi.','Администратор проверит оплату и изображение. После подтверждения баннер появится сам.')+'</p><button class="big-btn" onclick="closeModal()">'+L('Yaxshi','Хорошо')+'</button><button class="pin-skip" onclick="localStorage.removeItem(\'zp_bn_pend\');openBanner()">'+L('Yangi so\'rov yuborish','Отправить новую заявку')+'</button></div>';openModal();return;}
     bnImg='';BC.im=null;var pl=bnPlanFor(BNS.list),mx=bnMax();
-    topSheet({title:L('Banner reklama','Баннерная реклама'),sub:L('Bosh sahifa banneri','Баннер на главной'),price:BN_PRICE,days:BN_DAYS,benefit:L('hamma xaridor birinchi bo\'lib ko\'radi','первым видят все покупатели'),
+    topSheet({title:L('Banner reklama','Баннерная реклама'),sub:L('Bosh sahifa banneri','Баннер на главной'),price:(window.planBnFree&&planBnFree(SHOP))?0:BN_PRICE,freeNote:L('Turbo tarifingizda oyiga 1 hafta banner bepul. Rasmni tanlab, so\'rov yuboring.','В тарифе Turbo 1 неделя баннера в месяц бесплатно. Выберите фото и отправьте заявку.'),days:BN_DAYS,benefit:L('hamma xaridor birinchi bo\'lib ko\'radi','первым видят все покупатели'),
       status:'<div class="top-slot '+(pl.from?'wait':'ok')+'">'+(pl.from?L('<b>Hozir hamma joy band</b> ('+mx+'/'+mx+'). So\'rov yuborsangiz navbatga turasiz — taxminan <b>'+dIn2(pl.from)+' kundan</b> keyin boshlanadi, to\'liq '+BN_DAYS+' kun turadi.','<b>Все места заняты</b> ('+mx+'/'+mx+'). Заявка встанет в очередь — начнётся примерно через <b>'+dIn2(pl.from)+' дн.</b> и продлится '+BN_DAYS+' дн.'):L('<b>'+pl.free+' ta joy bo\'sh</b> ('+mx+' tadan). Tasdiqlangach darhol chiqadi.','<b>Свободно мест: '+pl.free+'</b> (из '+mx+'). Появится сразу после подтверждения.'))+'</div>',
       pre:'<div class="bn-pv" id="bnPv"><span>'+CAMI+L('Banner rasmi shu yerda ko\'rinadi','Здесь появится ваш баннер')+'</span></div><button class="prof-btn bn-pick" id="bnPick" onclick="bnChoose()">'+L('Rasm tanlash','Выбрать фото')+'</button><div class="ts-rest" style="margin-bottom:4px">'+L('Rasmni tanlagach o\'zingiz joylaysiz: surasiz, kattalashtirasiz. Bosilganda xaridor sizning do\'koningizga kiradi.','После выбора вы сами разместите фото: двигайте и увеличивайте. При нажатии покупатель попадёт в ваш магазин.')+'</div>',
       noteId:'bn_note',btnId:'bnBtn',send:'bnSend()'});
@@ -9004,8 +9064,8 @@ window.openBanner=function(){
 window.bnSend=function(){
   if(BC.im&&(BC.dirty||!bnImg)){try{bnImg=bnOut();BC.dirty=0;}catch(e){}}
   if(!bnImg){toast(L('Avval banner rasmini tanlang','Сначала выберите фото баннера'));var pv=q('bnPv');if(pv)pv.scrollIntoView({block:'center',behavior:'smooth'});return;}
-  var b=q('bnBtn');b.disabled=true;var rid=C.uid+'_'+Date.now();
-  F.setDoc(F.doc(C.db,'topRequests',rid),{shopId:C.uid,shopName:SHOP.name||'',phone:(session&&session.phone)||SHOP.phone||'',kind:'banner',img:bnImg,amount:BN_PRICE,days:BN_DAYS,note:(q('bn_note').value||'').trim(),status:'pending',createdAt:Date.now()})
+  var b=q('bnBtn');b.disabled=true;var FREE=!!(window.planBnFree&&planBnFree(SHOP)),rid=C.uid+'_'+Date.now();
+  F.setDoc(F.doc(C.db,'topRequests',rid),{shopId:C.uid,shopName:SHOP.name||'',phone:(session&&session.phone)||SHOP.phone||'',kind:'banner',img:bnImg,amount:FREE?0:BN_PRICE,free:FREE,days:BN_DAYS,note:FREE?'Turbo tarifi hisobidan':((q('bn_note')||{}).value||'').trim(),status:'pending',createdAt:Date.now()})
    .then(function(){try{localStorage.setItem('zp_bn_pend',Date.now());}catch(x){}topSent();try{notifyAdmin(rid);}catch(x){}})
    .catch(function(err){console.warn(err);b.disabled=false;toast(L('Yuborilmadi. Internetni tekshiring','Не отправлено. Проверьте интернет'));});
 };
@@ -9040,7 +9100,7 @@ function esc(v){return chEsc(String(v==null?'':v));}
 /* ================= STORIS: do'kon 24 soatlik rasm qo'yadi, mijoz bosh ekranda ko'radi ================= */
 var ST={W:720,H:1280,TTL:864e5,SEC:5000,cache:{},img:'',mine:[],busy:0};
 // tarifga qarab cheklov (hozircha hamma uchun kuniga 1 ta; tariflar chiqqanda shu yer o'zgaradi)
-function stLimit(){return {n:1,days:1};}
+function stLimit(){var f=window.planF?planF(typeof SHOP!=='undefined'?SHOP:null).st:[1,7];return {n:f[0],days:f[1]};}
 function stSeen(){try{return JSON.parse(localStorage.getItem('zp_st_seen')||'{}');}catch(x){return {};}}
 function stAgo(t){var m=Math.max(1,Math.round((Date.now()-t)/6e4));return m<60?m+L(' daqiqa oldin',' мин назад'):Math.round(m/60)+L(' soat oldin',' ч назад');}
 function stShops(){
@@ -9133,7 +9193,7 @@ function stDraw(views){
       '<div class="st-f"><div class="field"><label for="stTx">'+L('Yozuv (ixtiyoriy)','Подпись (необязательно)')+'</label><input id="stTx" maxlength="90" placeholder="'+L('masalan: Kolodkalar 20% arzon','например: Колодки на 20% дешевле')+'"></div>'+
       '<div class="field"><label for="stPd">'+L('Tovar (ixtiyoriy)','Товар (необязательно)')+'</label><select id="stPd">'+opts+'</select></div></div></div>'+
       '<button class="big-btn" id="stBtn" onclick="stPost()">'+L('Storisni joylash','Опубликовать сторис')+'</button>';
-  }else h+='<div class="st-lim">'+L('Bugungi storis qo\'yilgan. Ertaga yangisini qo\'yishingiz mumkin.','Сегодняшний сторис уже опубликован. Завтра можно добавить новый.')+'</div>';
+  }else h+='<div class="st-lim">'+(lim.days>1?L('Standart tarifda haftada '+lim.n+' ta storis. Ko\'proq qo\'yish uchun tarifni oshiring.','На тарифе Standart '+lim.n+' сторис в неделю. Чтобы публиковать чаще, смените тариф.'):L('Bugungi storislar qo\'yilgan ('+lim.n+' ta). Ertaga yana qo\'yishingiz mumkin.','Сегодняшний лимит сторис исчерпан ('+lim.n+'). Завтра можно добавить ещё.'))+(window.planOf&&planOf(SHOP)<2?'<button class="btn-cancel" style="width:100%;margin-top:10px" onclick="openPlans()">'+L('Tariflarni ko\'rish','Посмотреть тарифы')+'</button>':'')+'</div>';
   h+='<button class="btn-cancel" style="width:100%;margin-top:8px" onclick="closeModal()">'+L('Yopish','Закрыть')+'</button>';
   q('modalBox').innerHTML='<div class="st-in">'+h+'</div>';
 }
@@ -9220,6 +9280,7 @@ sale:{name:['Sotuv (kassa)','Продажа (касса)'],pre:function(){try{cl
  ['#saleCart','Savat va to\'lov','Корзина и оплата','Bu yerda tanlangan tovarlar, soni, chegirma va to\'lov turi (naqd, karta, qarzga). «Sotuvni yakunlash»ni bossangiz, chek chiqadi.','Здесь выбранные товары, количество, скидка и способ оплаты (наличные, карта, в долг). «Завершить продажу» — и чек готов.']
 ]},
 sprof:{name:['Profil va sozlamalar','Профиль и настройки'],pre:function(){try{closeModal();openProfile();}catch(e){}},steps:[
+ ['#cloudProf .cp-pl','Tarif','Тариф','Standart bepul. Tezkor va Turbo tariflari ko\'proq storis, bepul TOP tovarlar, Turbo esa do\'konni doim TOP\'da ushlab turadi va banner beradi. 30 kunga olinadi.','Standart бесплатный. Tezkor и Turbo дают больше сторис и бесплатные ТОП-товары, а Turbo ещё держит магазин в ТОПе и даёт баннер. Подключается на 30 дней.'],
  ['#cloudProf .cp-st','Storis','Сторис','24 soat turadigan rasm: yangi tovar, chegirma yoki e\'lon. Mijozlarning bosh ekranida eng tepada chiqadi. Kuniga bitta qo\'yish mumkin.','Фото на 24 часа: новинка, скидка или объявление. Показывается покупателям вверху главного экрана. Одно в день.'],
  ['#cloudProf .cp-bn','Banner reklama','Баннерная реклама','Bosh sahifaning eng tepasida katta rasmli reklama. Rasm yuklaysiz, to\'laysiz — tasdiqlangach 7 kun turadi. Nechta odam ko\'rgani va bosganini shu yerda ko\'rasiz.','Большая реклама с картинкой в самом верху главной. Загружаете фото, оплачиваете — после подтверждения показывается 7 дней. Здесь же видно, сколько человек увидели и нажали.'],
  [row("openPanel('info')"),'Do\'kon ma\'lumotlari','Данные магазина','Do\'kon nomi, logotipi va qisqacha ta\'rifi. Mijozlar aynan shuni ko\'radi.','Название, логотип и описание магазина. Именно это видят покупатели.'],
