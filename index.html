@@ -7,7 +7,7 @@
 <!-- iPhone/Android ilova kabi ochilishi uchun -->
 <!--sp-start-->
 <script>try{var __th='light';try{var __t=localStorage.getItem('zp_theme');if(__t)__th=JSON.parse(__t);}catch(e){}if(__th==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}try{if(localStorage.getItem('zp_session')&&localStorage.getItem('zp_session')!=='null'){document.documentElement.classList.add('has-sess');var __hs=function(){document.documentElement.classList.remove('has-sess')};document.addEventListener('DOMContentLoaded',function(){setTimeout(__hs,1200)});setTimeout(__hs,20000);}}catch(e){}window.__spT=Date.now();try{(function(h){if(sessionStorage.getItem('zp_sp')){h.classList.add('sp-skip');return;}h.classList.add('sp-on','sp-b');var r=window.requestAnimationFrame||function(f){setTimeout(f,30)};r(function(){r(function(){h.classList.remove('sp-b');});});})(document.documentElement);}catch(e){}try{var _t=JSON.parse(localStorage.getItem('zp_theme')||'"light"');if(_t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
-<style id="sp-css">html{background:var(--t1)}html.has-sess:not([data-theme="light"]),html.has-sess:not([data-theme="light"]) body{background:#161512}html.has-sess[data-theme="light"],html.has-sess[data-theme="light"] body{background:#f6f5f3}html.has-sess #loginScreen{visibility:hidden!important}html.sp-on.sp-on,html.sp-on.sp-on body,html.sp-on:has(#splash):has(#splash),html.sp-on:has(#splash):has(#splash) body{background:#22201b!important;transition:background-color .6s ease!important}html.sp-on.sp-b,html.sp-on.sp-b body,html.sp-on.sp-b:has(#splash):has(#splash),html.sp-on.sp-b:has(#splash):has(#splash) body{background:#000!important}#splash:before{content:'';position:absolute;inset:0;z-index:9;background:#000;pointer-events:none;transition:opacity .6s ease}html:not(.sp-b) #splash:before{opacity:0}html.sp-skip #splash{display:none!important}html.sp-on:not(.sp-fade) body>*:not(#splash){visibility:hidden!important}html.sp-fade,html.sp-fade body{transition:background-color .5s ease!important}
+<style id="sp-css">html{background:var(--t1)}html.has-sess:not([data-theme="light"]),html.has-sess:not([data-theme="light"]) body{background:#14130f}html.has-sess[data-theme="light"],html.has-sess[data-theme="light"] body{background:#f1efe9}html.has-sess #loginScreen{visibility:hidden!important}html.sp-on.sp-on,html.sp-on.sp-on body,html.sp-on:has(#splash):has(#splash),html.sp-on:has(#splash):has(#splash) body{background:#22201b!important;transition:background-color .6s ease!important}html.sp-on.sp-b,html.sp-on.sp-b body,html.sp-on.sp-b:has(#splash):has(#splash),html.sp-on.sp-b:has(#splash):has(#splash) body{background:#000!important}#splash:before{content:'';position:absolute;inset:0;z-index:9;background:#000;pointer-events:none;transition:opacity .6s ease}html:not(.sp-b) #splash:before{opacity:0}html.sp-skip #splash{display:none!important}html.sp-on:not(.sp-fade) body>*:not(#splash){visibility:hidden!important}html.sp-fade,html.sp-fade body{transition:background-color .5s ease!important}
 #splash{position:fixed;inset:-100px 0;z-index:2147483000;overflow:hidden;background:#22201b;color:#fff;font-family:-apple-system,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;transition:opacity .5s ease,transform .5s ease;}
 #splash.out{opacity:0;transform:scale(1.04);pointer-events:none;}
 #splash .sp-st{position:absolute;left:-40%;width:180%;height:120px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.05) 40%,rgba(255,255,255,.08) 50%,rgba(255,255,255,.05) 60%,transparent);transform:rotate(-24deg);top:8%}
@@ -2099,6 +2099,32 @@ html:not([data-theme="light"]) .ob-sum .g b{color:#5fe3b0!important;}html:not([d
 html:not([data-theme="light"]) .tg-hero{background:#26241d!important;}
 html:not([data-theme="light"]) .tg-ok{background:#1d3327!important;color:#5fe3b0!important;}
 html:not([data-theme="light"]) .cp-tg.on .cp-t b{color:#5fe3b0!important;}
+
+/* bosh ekran: kamera belgisi o'rtada va oq, ortiqcha bo'shliqlar, bir xil fon */
+#storesView .mkt-hero .ps-cam svg{position:static!important;left:auto!important;top:auto!important;transform:none!important;width:22px!important;height:22px!important;display:block;}
+#storesView .mkt-hero .ps-cam svg :is(path,circle){stroke:#fff!important;}
+html:not([data-theme="light"]) #storesView .mkt-hero .ps-cam svg :is(path,circle){stroke:#1c2200!important;}
+#storesView .mkt-hero{margin-bottom:0!important;padding-bottom:0!important;}
+#storesView .mkt-hero .searchwrap{margin-bottom:0!important;}
+#storesList .fd-h{margin-top:14px;margin-bottom:8px;}
+#storesList .fd-h:has(.fd-all){align-items:center;margin-top:8px;margin-bottom:2px;}
+html .topbar,html[data-theme="light"] .topbar{background:transparent!important;}
+html[data-theme="light"]:not(.sp-on){background:#f1efe9!important;}
+html:not([data-theme="light"]):not(.sp-on){background:#14130f!important;}
+/* bosh ekran: kamera belgisi o'rtada va aniq; bo'sh joy kamroq */
+.searchwrap .ps-cam svg{position:static!important;transform:none!important;left:auto!important;top:auto!important;width:22px;height:22px;}
+.searchwrap .ps-cam svg path,.searchwrap .ps-cam svg circle{stroke:currentColor!important;}
+#storesList .wn-cta{margin-top:4px!important;}
+/* pastki menyu ostidan kontent chiqib turmasin */
+#custWrap::after,#shopWrap::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(96px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,var(--oil) 58%);pointer-events:none;z-index:40;}
+/* "?" tugmasi: menyu yonida, ro'yxatni to'smaydi */
+#trFab:not(.m){right:14px!important;bottom:calc(16px + env(safe-area-inset-bottom))!important;width:52px!important;height:52px!important;background:#22201b!important;color:#f1efe9!important;box-shadow:0 10px 28px rgba(0,0,0,.3)!important;}
+html:not([data-theme="light"]) #trFab:not(.m){background:#2a2820!important;}
+#trFab:not(.m):before{display:none!important;}
+#trFab.m{background:#fbfaf7!important;color:#22201b!important;}
+html body:has(#trFab.on:not(.m)) .nav:is(#custNav,#shopNav){right:76px!important;}
+html body #shopNav button.on:not(.fab)::before{width:50px;margin-left:-25px;}
+html body #shopNav button.fab svg{width:42px!important;height:42px!important;padding:10px!important;}
 
 </style>
 <style id="pal">
