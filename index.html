@@ -1993,6 +1993,18 @@ html.has-sess[data-theme="light"],html.has-sess[data-theme="light"] body{backgro
 .map-box.leaflet-container{touch-action:none!important;}
 .map-box img{max-width:none!important;}
 
+/* banner rasmini joylash */
+.bn-pv.ed{touch-action:none;}
+.bn-pv canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+.bn-tools{margin:0 0 10px;}
+.bn-hint{font-size:12.5px;color:var(--smoke);text-align:center;margin-bottom:8px;}
+.bn-zoom{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.bn-zoom button{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card,#fff);color:var(--chrome);font:inherit;font-size:22px;font-weight:600;line-height:1;}
+.bn-zoom input{flex:1;min-width:0;accent-color:var(--violet);height:32px;}
+.bn-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--fld);}
+.bn-seg button{border:none;background:none;color:var(--smoke);font:inherit;font-size:14px;font-weight:600;min-height:40px;border-radius:10px;}
+.bn-seg button.on{background:var(--card,#fff);color:var(--chrome);box-shadow:0 1px 4px rgba(16,32,47,.14);}
+
 </style>
 </head>
 <body>
@@ -8554,11 +8566,46 @@ setTimeout(function(){bnLoad(true);},2500);setInterval(function(){if(isCust()&&!
 
 // --- do'kon egasi: banner buyurtma qilish ---
 var bnImg='';
-function bnFit(file){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){
-  var W=1000,H=400,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),sc=Math.max(W/im.width,H/im.height),w=im.width*sc,h=im.height*sc;
-  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(im,(W-w)/2,(H-h)/2,w,h);var qq=.8,d=c.toDataURL('image/jpeg',qq);while(d.length>170000&&qq>.4){qq-=.1;d=c.toDataURL('image/jpeg',qq);}res(d);};im.onerror=rej;im.src=r.result;};r.onerror=rej;r.readAsDataURL(file);});}
-function bnSetImg(d){bnImg=d;var p=q('bnPv');if(p){p.innerHTML='<img src="'+d+'" alt=""><i>'+L('Reklama','Реклама')+'</i>';p.classList.add('has');}var b=q('bnPick');if(b)b.textContent=L('Boshqa rasm tanlash','Выбрать другое фото');}
-window.bnChoose=function(){pickPhoto(function(f){bnFit(f).then(bnSetImg).catch(function(){toast(L('Rasm ochilmadi','Не удалось открыть фото'));});});};
+/* banner rasmi: do'kon egasi o'zi joylaydi — barmoq bilan suradi, kattalashtiradi yoki butun rasmni sig'diradi */
+var BC={im:null,z:1,ox:.5,oy:.5,fit:false,W:1000,H:400};
+function bnLoad2(src){return new Promise(function(res,rej){var im=new Image();im.onload=function(){
+  var m=Math.max(im.width,im.height),k=m>2000?2000/m:1;if(k<1){var c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c);}else res(im);};im.onerror=rej;im.src=src;});}
+function bnFit(file){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){bnLoad2(r.result).then(res,rej);};r.onerror=rej;r.readAsDataURL(file);});}
+function bnGeo(){var W=BC.W,H=BC.H,im=BC.im,a=W/im.width,b=H/im.height,sc=(BC.fit?Math.min(a,b):Math.max(a,b))*BC.z,w=im.width*sc,h=im.height*sc;
+  return {w:w,h:h,x:w>W?-(w-W)*BC.ox:(W-w)/2,y:h>H?-(h-H)*BC.oy:(H-h)/2};}
+function bnDraw(c){var W=BC.W,H=BC.H,x=c.getContext('2d'),im=BC.im,g=bnGeo();
+  if(g.w<W-1||g.h<H-1){ /* bo'sh joy qolsa — rasmning o'zidan xira fon */
+    var t=bnDraw.t||(bnDraw.t=document.createElement('canvas'));t.width=25;t.height=10;var sc=Math.max(25/im.width,10/im.height);
+    t.getContext('2d').drawImage(im,(25-im.width*sc)/2,(10-im.height*sc)/2,im.width*sc,im.height*sc);
+    x.imageSmoothingEnabled=true;try{x.imageSmoothingQuality='high';}catch(e){}x.drawImage(t,0,0,W,H);x.fillStyle='rgba(0,0,0,.28)';x.fillRect(0,0,W,H);
+  }else{x.fillStyle='#fff';x.fillRect(0,0,W,H);}
+  x.drawImage(im,g.x,g.y,g.w,g.h);}
+function bnOut(){var c=document.createElement('canvas');c.width=BC.W;c.height=BC.H;bnDraw(c);var qq=.8,d=c.toDataURL('image/jpeg',qq);while(d.length>170000&&qq>.4){qq-=.1;d=c.toDataURL('image/jpeg',qq);}return d;}
+function bnRe(){var c=q('bnCv');if(c&&BC.im)bnDraw(c);bnImg='';BC.dirty=1;}
+function bnUi(){var p=q('bnPv');if(!p||!BC.im)return;
+  p.innerHTML='<canvas id="bnCv" width="'+BC.W+'" height="'+BC.H+'"></canvas><i>'+L('Reklama','Реклама')+'</i>';p.classList.add('has','ed');
+  var t=q('bnTools');if(!t){t=document.createElement('div');t.id='bnTools';t.className='bn-tools';p.parentNode.insertBefore(t,p.nextSibling);}
+  t.innerHTML='<div class="bn-hint">'+L('Rasmni barmoq bilan surib joylang','Двигайте фото пальцем, чтобы разместить')+'</div>'+
+    '<div class="bn-zoom"><button type="button" onclick="bnZoom(-.15)" aria-label="-">−</button><input type="range" id="bnZ" min="1" max="3" step="0.01" value="'+BC.z+'" oninput="bnZoom(0,this.value)"><button type="button" onclick="bnZoom(.15)" aria-label="+">+</button></div>'+
+    '<div class="bn-seg"><button type="button" id="bnM0" onclick="bnMode(0)">'+L('To\'ldirib','Заполнить')+'</button><button type="button" id="bnM1" onclick="bnMode(1)">'+L('Butun rasm','Фото целиком')+'</button></div>';
+  bnSeg();var c=q('bnCv'),pts={},last=null,pd=0;
+  function k(){return BC.W/(c.getBoundingClientRect().width||BC.W);}
+  c.addEventListener('pointerdown',function(e){pts[e.pointerId]={x:e.clientX,y:e.clientY};try{c.setPointerCapture(e.pointerId);}catch(x){}last={x:e.clientX,y:e.clientY};pd=0;e.preventDefault();});
+  c.addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;pts[e.pointerId]={x:e.clientX,y:e.clientY};var ids=Object.keys(pts);
+    if(ids.length>=2){var a=pts[ids[0]],b=pts[ids[1]],d=Math.hypot(a.x-b.x,a.y-b.y);if(pd){BC.z=Math.min(3,Math.max(1,BC.z*d/pd));var z=q('bnZ');if(z)z.value=BC.z;}pd=d;last=null;bnRe();return;}
+    if(!last){last={x:e.clientX,y:e.clientY};return;}
+    var g=bnGeo(),kk=k(),dx=(e.clientX-last.x)*kk,dy=(e.clientY-last.y)*kk;last={x:e.clientX,y:e.clientY};
+    if(g.w>BC.W)BC.ox=Math.min(1,Math.max(0,BC.ox-dx/(g.w-BC.W)));if(g.h>BC.H)BC.oy=Math.min(1,Math.max(0,BC.oy-dy/(g.h-BC.H)));bnRe();e.preventDefault();});
+  function up(e){delete pts[e.pointerId];pd=0;last=null;}
+  c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+  c.addEventListener('touchmove',function(e){e.preventDefault();},{passive:false});
+  bnRe();var b=q('bnPick');if(b)b.textContent=L('Boshqa rasm tanlash','Выбрать другое фото');}
+function bnSeg(){var a=q('bnM0'),b=q('bnM1');if(a)a.classList.toggle('on',!BC.fit);if(b)b.classList.toggle('on',!!BC.fit);}
+window.bnZoom=function(d,v){BC.z=Math.min(3,Math.max(1,v!=null?parseFloat(v):BC.z+d));var z=q('bnZ');if(z&&v==null)z.value=BC.z;bnRe();};
+window.bnMode=function(f){BC.fit=!!f;BC.z=1;BC.ox=BC.oy=.5;var z=q('bnZ');if(z)z.value=1;bnSeg();bnRe();};
+function bnStart(im){BC.im=im;BC.z=1;BC.ox=BC.oy=.5;BC.fit=false;bnImg='';BC.dirty=1;bnUi();}
+function bnSetImg(d){return bnLoad2(d).then(bnStart);}
+window.bnChoose=function(){pickPhoto(function(f){bnFit(f).then(bnStart).catch(function(){toast(L('Rasm ochilmadi','Не удалось открыть фото'));});});};
 function bnMine(){var n=Date.now();return BNS.list.filter(function(b){return b.shopId===C.uid&&b.until>n;})[0]||null;}
 function bnStats(b){var days=[],d=new Date(Math.max(b.from||b.createdAt||Date.now(),Date.now()-13*864e5));d.setHours(12);var end=Math.min(Date.now(),b.until);
   for(;d.getTime()<=end+432e5&&days.length<15;d.setDate(d.getDate()+1))days.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'));
@@ -8579,14 +8626,15 @@ window.openBanner=function(){
         '<button class="big-btn" style="margin-top:14px" onclick="closeModal()">'+L('Yopish','Закрыть')+'</button>';
       openModal();bnStats(m).then(function(s){var a=q('bnV'),b=q('bnC');if(a)a.textContent=s.v;if(b)b.textContent=s.c;});return;}
     if(pend&&n-pend<3*864e5){q('modalBox').innerHTML='<div class="ts-done"><div class="ts-ok">⏳</div><h3>'+L('So\'rovingiz tekshirilmoqda','Заявка на проверке')+'</h3><p>'+L('Administrator to\'lovni va rasmni tekshiradi. Tasdiqlangach banner o\'zi chiqadi.','Администратор проверит оплату и изображение. После подтверждения баннер появится сам.')+'</p><button class="big-btn" onclick="closeModal()">'+L('Yaxshi','Хорошо')+'</button><button class="pin-skip" onclick="localStorage.removeItem(\'zp_bn_pend\');openBanner()">'+L('Yangi so\'rov yuborish','Отправить новую заявку')+'</button></div>';openModal();return;}
-    bnImg='';var pl=bnPlanFor(BNS.list),mx=bnMax();
+    bnImg='';BC.im=null;var pl=bnPlanFor(BNS.list),mx=bnMax();
     topSheet({title:L('Banner reklama','Баннерная реклама'),sub:L('Bosh sahifa banneri','Баннер на главной'),price:BN_PRICE,days:BN_DAYS,benefit:L('hamma xaridor birinchi bo\'lib ko\'radi','первым видят все покупатели'),
       status:'<div class="top-slot '+(pl.from?'wait':'ok')+'">'+(pl.from?L('<b>Hozir hamma joy band</b> ('+mx+'/'+mx+'). So\'rov yuborsangiz navbatga turasiz — taxminan <b>'+dIn2(pl.from)+' kundan</b> keyin boshlanadi, to\'liq '+BN_DAYS+' kun turadi.','<b>Все места заняты</b> ('+mx+'/'+mx+'). Заявка встанет в очередь — начнётся примерно через <b>'+dIn2(pl.from)+' дн.</b> и продлится '+BN_DAYS+' дн.'):L('<b>'+pl.free+' ta joy bo\'sh</b> ('+mx+' tadan). Tasdiqlangach darhol chiqadi.','<b>Свободно мест: '+pl.free+'</b> (из '+mx+'). Появится сразу после подтверждения.'))+'</div>',
-      pre:'<div class="bn-pv" id="bnPv"><span>'+CAMI+L('Banner rasmi shu yerda ko\'rinadi','Здесь появится ваш баннер')+'</span></div><button class="prof-btn bn-pick" id="bnPick" onclick="bnChoose()">'+L('Rasm tanlash','Выбрать фото')+'</button><div class="ts-rest" style="margin-bottom:4px">'+L('Yotiq rasm yaxshi chiqadi, ilova o\'zi kesib to\'g\'rilaydi. Bosilganda xaridor sizning do\'koningizga kiradi.','Лучше горизонтальное фото, приложение само обрежет. При нажатии покупатель попадёт в ваш магазин.')+'</div>',
+      pre:'<div class="bn-pv" id="bnPv"><span>'+CAMI+L('Banner rasmi shu yerda ko\'rinadi','Здесь появится ваш баннер')+'</span></div><button class="prof-btn bn-pick" id="bnPick" onclick="bnChoose()">'+L('Rasm tanlash','Выбрать фото')+'</button><div class="ts-rest" style="margin-bottom:4px">'+L('Rasmni tanlagach o\'zingiz joylaysiz: surasiz, kattalashtirasiz. Bosilganda xaridor sizning do\'koningizga kiradi.','После выбора вы сами разместите фото: двигайте и увеличивайте. При нажатии покупатель попадёт в ваш магазин.')+'</div>',
       noteId:'bn_note',btnId:'bnBtn',send:'bnSend()'});
   });
 };
 window.bnSend=function(){
+  if(BC.im&&(BC.dirty||!bnImg)){try{bnImg=bnOut();BC.dirty=0;}catch(e){}}
   if(!bnImg){toast(L('Avval banner rasmini tanlang','Сначала выберите фото баннера'));var pv=q('bnPv');if(pv)pv.scrollIntoView({block:'center',behavior:'smooth'});return;}
   var b=q('bnBtn');b.disabled=true;var rid=C.uid+'_'+Date.now();
   F.setDoc(F.doc(C.db,'topRequests',rid),{shopId:C.uid,shopName:SHOP.name||'',phone:(session&&session.phone)||SHOP.phone||'',kind:'banner',img:bnImg,amount:BN_PRICE,days:BN_DAYS,note:(q('bn_note').value||'').trim(),status:'pending',createdAt:Date.now()})
@@ -8620,7 +8668,7 @@ if(typeof window.admTab==='function'){var _at2=window.admTab;window.admTab=funct
 window.bnAdmDel=function(id){if(!confirm(L('Bu bannerni olib tashlaysizmi? Pul o\'zi qaytmaydi — avval do\'kon bilan kelishing.','Убрать этот баннер? Деньги сами не вернутся — сначала договоритесь с магазином.')))return;
   F.deleteDoc(F.doc(C.db,'settings',id)).then(function(){BNS.list=BNS.list.filter(function(b){return b.id!==id;});toast(L('Olib tashlandi','Убрано'));bnAdmDraw();}).catch(function(err){toast('Xato: '+(err.code||err.message));});};
 
-window.__extra={bn:BNS,bnPlan:bnPlanFor,bnSet:function(l){BNS.list=l;BNS.frozen=1;},bnImg:bnSetImg,same:same,qaFind:qaFind,guess:guess,catOf:catOf,daySig:daySig,sw:function(l){SW.list=l;SW.frozen=1;drawShopWants();},mw:function(l){l.forEach(function(w){WC[w.id]=w;});localStorage.setItem('zp_wants',JSON.stringify(l.map(function(w){return w.id;})));drawMyWants();}};
+window.__extra={bn:BNS,bnPlan:bnPlanFor,bnSet:function(l){BNS.list=l;BNS.frozen=1;},bnImg:bnSetImg,bnC:BC,bnOut:bnOut,same:same,qaFind:qaFind,guess:guess,catOf:catOf,daySig:daySig,sw:function(l){SW.list=l;SW.frozen=1;drawShopWants();},mw:function(l){l.forEach(function(w){WC[w.id]=w;});localStorage.setItem('zp_wants',JSON.stringify(l.map(function(w){return w.id;})));drawMyWants();}};
 })();
 
 </script>
