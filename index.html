@@ -2473,6 +2473,10 @@ html:not([data-theme="light"]) .ord-scan{background:#d9ff4a;color:#23300a;}
 .ord-scan:focus-visible{outline:2px solid #8fb400;outline-offset:2px;}
 @media (prefers-reduced-motion:reduce){.qf-ok{animation:none;}}
 
+/* v157: zakaz ovozini sinab ko'rish */
+.cp-try{flex:none;align-self:center;min-height:36px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;border:1px solid var(--line);font-size:13px;font-weight:800;color:inherit;cursor:pointer;}
+.cp-try:focus-visible{outline:2px solid #8fb400;outline-offset:2px;}
+
 </style>
 <style id="pal">
 :root{--b1:#4f6a00;--b2:#5d7a00;--b3:#4f6a00;--b4:#3d5200;--b5:#5d7a00;--b1r:217,255,74;--y1:#d9ff4a;--y2:#c9f03a;--y1r:217,255,74;--t1:#26241d;--k1:#1c2200;--k1r:0,0,0;--onb:#fff;
@@ -9687,8 +9691,26 @@ try{var _oom=openOrderModal;openOrderModal=function(){
 /* ================= Yangi zakaz: ovoz va tepada eslatma ================= */
 var OA={n:0,tm:0,left:0};
 function sndOn(){return !(SHOP&&SHOP.ordSound===false);}
-function ordSnd(){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;window._chAc=window._chAc||new A();var c=window._chAc;if(c.state==='suspended')c.resume();
+/* Ovoz: iPhone'da tarmoqdan kelgan hodisada ovoz chiqishi uchun birinchi teginishda "ochib" qo'yiladi.
+   <audio> elementi ishlatiladi: u yon tugma ovozsiz rejimda bo'lsa ham chaladi. */
+var SN={au:null,url:'',ok:0};
+function sndWav(){var sr=22050,dur=2.05,n=Math.floor(sr*dur),b=new ArrayBuffer(44+n*2),v=new DataView(b),i,k;
+  function w(o,t){for(var x=0;x<t.length;x++)v.setUint8(o+x,t.charCodeAt(x));}
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  var notes=[[784,0],[988,.16],[1175,.32],[1568,.5],[784,.95],[988,1.11],[1175,1.27],[1568,1.45]],buf=new Float32Array(n);
+  notes.forEach(function(f){var s0=Math.floor(f[1]*sr),len=Math.floor(.5*sr);for(k=0;k<len&&s0+k<n;k++){var t=k/sr,env=Math.min(1,t/.012)*Math.exp(-t*7);buf[s0+k]+=(Math.sin(2*Math.PI*f[0]*t)+.35*Math.sin(4*Math.PI*f[0]*t))*env*.55;}});
+  for(i=0;i<n;i++){var y=Math.max(-1,Math.min(1,buf[i]));v.setInt16(44+i*2,y*32767,true);}
+  return new Blob([b],{type:'audio/wav'});}
+function sndEl(){if(SN.au)return SN.au;try{SN.url=URL.createObjectURL(sndWav());var a=new Audio(SN.url);a.preload='auto';a.setAttribute('playsinline','');SN.au=a;}catch(e){}return SN.au;}
+function sndUnlock(){if(SN.ok)return;var a=sndEl();if(!a)return;try{a.muted=true;var p=a.play();if(p&&p.then)p.then(function(){a.pause();a.currentTime=0;a.muted=false;SN.ok=1;}).catch(function(){a.muted=false;});else{a.pause();a.muted=false;SN.ok=1;}}catch(e){}
+  try{var A=window.AudioContext||window.webkitAudioContext;if(A){window._chAc=window._chAc||new A();if(window._chAc.state==='suspended')window._chAc.resume();}}catch(e){}}
+['touchend','click','keydown'].forEach(function(ev){document.addEventListener(ev,function(){if(!SN.ok&&!isCust())sndUnlock();},{passive:true,capture:true});});
+function ordBeep(){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;window._chAc=window._chAc||new A();var c=window._chAc;if(c.state==='suspended')c.resume();
   [[784,0],[988,.16],[1175,.32],[1568,.5],[784,.95],[988,1.11],[1175,1.27],[1568,1.45]].forEach(function(f){var o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f[0];o.connect(g);g.connect(c.destination);var t=c.currentTime+f[1];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.start(t);o.stop(t+.45);});}catch(e){}}
+function ordSnd(){try{navigator.vibrate&&navigator.vibrate([120,80,120,80,200]);}catch(e){}
+  try{if(navigator.audioSession){navigator.audioSession.type='playback';setTimeout(function(){try{navigator.audioSession.type='auto';}catch(e){}},3500);}}catch(e){}
+  var a=sndEl();if(!a){ordBeep();return;}
+  try{a.muted=false;a.volume=1;a.currentTime=0;var p=a.play();window.__sndTry=(window.__sndTry||0)+1;if(p&&p.catch)p.catch(function(){ordBeep();});}catch(e){ordBeep();}}
 function newCnt(){try{return ORDERS.filter(function(o){return o.status==='new';}).length;}catch(e){return 0;}}
 function oaBar(){var e=q('ordBar'),n=newCnt();
   if(!n||isCust()){if(e)e.remove();clearInterval(OA.tm);OA.tm=0;return;}
@@ -9697,14 +9719,14 @@ function oaBar(){var e=q('ordBar'),n=newCnt();
 function oaStop(){clearInterval(OA.tm);OA.tm=0;var e=q('ordBar');if(e)e.remove();}
 window.ordAlert=function(){if(isCust())return;oaBar();if(sndOn())ordSnd();
   clearInterval(OA.tm);OA.left=3;OA.tm=setInterval(function(){if(!newCnt()){oaStop();return;}oaBar();if(OA.left-->0&&sndOn()&&!document.hidden)ordSnd();if(OA.left<=0){clearInterval(OA.tm);OA.tm=0;}},25000);};
-window.ordSoundTest=function(){ordSnd();};
-window.ordSoundTog=function(){SHOP.ordSound=!sndOn();save('zp_shop',SHOP);if(SHOP.ordSound)ordSnd();toast(SHOP.ordSound?L('Zakaz ovozi yoqildi','Звук заказа включён'):L('Zakaz ovozi o\'chirildi','Звук заказа выключен'));snRow();};
+window.ordSoundTest=function(){SN.ok=1;ordSnd();};
+window.ordSoundTog=function(){SHOP.ordSound=!sndOn();save('zp_shop',SHOP);if(SHOP.ordSound){SN.ok=1;ordSnd();}toast(SHOP.ordSound?L('Zakaz ovozi yoqildi','Звук заказа включён'):L('Zakaz ovozi o\'chirildi','Звук заказа выключен'));snRow();};
 // zakazlar ochilganda eslatma yo'qoladi
 try{var _go=go;go=function(n){var r=_go.apply(this,arguments);if(n==='orders')oaStop();return r;};}catch(e){}
 // profil: "Zakaz ovozi" qatori
 function snRow(){var h=q('cloudProf');if(!h||isCust())return;var b=h.querySelector('.cp-snd');if(!b){b=document.createElement('button');b.className='cp-tg cp-snd';b.type='button';b.onclick=function(){ordSoundTog();};var tg=h.querySelector('.cp-tg');if(tg)tg.insertAdjacentElement('afterend',b);else h.appendChild(b);}
   b.setAttribute('aria-pressed',sndOn()?'true':'false');b.classList.toggle('on',sndOn());
-  b.innerHTML='<span class="cp-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/>'+(sndOn()?'<path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/>':'<path d="M22 9l-6 6M16 9l6 6"/>')+'</svg></span><span class="cp-t"><b>'+L('Zakaz ovozi','Звук заказа')+'</b><small>'+(sndOn()?L('Yoqilgan: yangi zakazda ilova jiringlaydi','Включён: при новом заказе приложение звенит'):L('O\'chirilgan','Выключен'))+'</small></span>';}
+  b.innerHTML='<span class="cp-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/>'+(sndOn()?'<path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/>':'<path d="M22 9l-6 6M16 9l6 6"/>')+'</svg></span><span class="cp-t"><b>'+L('Zakaz ovozi','Звук заказа')+'</b><small>'+(sndOn()?L('Yoqilgan: yangi zakazda ilova jiringlaydi','Включён: при новом заказе приложение звенит'):L('O\'chirilgan','Выключен'))+'</small></span>'+(sndOn()?'<span class="cp-try" role="button" tabindex="0" onclick="event.stopPropagation();ordSoundTest()">'+L('Eshitish','Проверить')+'</span>':'');}
 (window.cpHooks=window.cpHooks||[]).push(snRow);
 try{new MutationObserver(function(){var h=q('cloudProf');if(h&&h.children.length&&!h.querySelector('.cp-snd'))snRow();}).observe(document.body,{childList:true,subtree:true});}catch(e){}
 try{var _ro=renderOrders;renderOrders=function(){var r=_ro.apply(this,arguments);try{var el=q('ordList');if(el&&!isCust()&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&!q('ordScan')&&ORDERS.some(function(o){return o.status!=='done'&&o.pin;})){
