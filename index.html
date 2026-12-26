@@ -7816,8 +7816,11 @@ window.gsDay=function(i){var box=document.getElementById('gsDay');if(!box||!ST.r
     (empty?'<div class="gs-empty">Bu kuni hech kim kirmagan.</div>':rows.map(function(r){return '<div class="gs-dr"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>';}).join('')+
     (top.length?'<small class="gs-ds">Shu kuni ko\'rilgan tovarlar</small>'+top.map(function(t){return '<div class="gs-dr"><span>'+e(t[0])+'</span><b>'+t[1]+'</b></div>';}).join(''):''));
   box.setAttribute('data-i',i);box.hidden=false;if(SHOP.lang==='ru')try{ruTranslate(box);}catch(z){}};
-var _rr=renderReport;renderReport=function(){_rr.apply(this,arguments);
-  statsCard().then(function(h){var el=document.getElementById('reportBody');if(!el||!h||document.getElementById('growStats'))return;var sh=el.querySelector('.sec-head');if(sh)sh.insertAdjacentHTML('afterend',h);else el.insertAdjacentHTML('afterbegin',h);if(SHOP.lang==='ru')try{ruTranslate(document.getElementById('growStats'));}catch(x){}});};
+/* hisobot ochilganda bulut hali ulanmagan bo'lsa, ulanishini kutib keyin qo'yadi */
+function putStats(n){var el=document.getElementById('reportBody');if(!el||document.getElementById('growStats'))return;
+  if(!C.uid||!C.db){if((n||0)<60)setTimeout(function(){putStats((n||0)+1);},500);return;}
+  statsCard().then(function(h){var el=document.getElementById('reportBody');if(!el||!h||document.getElementById('growStats'))return;var sh=el.querySelector('.sec-head');if(sh)sh.insertAdjacentHTML('afterend',h);else el.insertAdjacentHTML('afterbegin',h);if(SHOP.lang==='ru')try{ruTranslate(document.getElementById('growStats'));}catch(x){}}).catch(function(){});}
+var _rr=renderReport;renderReport=function(){_rr.apply(this,arguments);putStats(0);};
 
 /* ---------- 5. TOP TOVAR + egasi uchun ulashish ---------- */
 function L(u,r){return SHOP.lang==='ru'?r:u;}
