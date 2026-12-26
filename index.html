@@ -7272,12 +7272,13 @@ function loadMeta(){
   if(!C.ok)return;
   F.getDoc(F.doc(C.db,'settings','main')).then(function(d){if(d.exists())C.settings=Object.assign(C.settings,d.data());tgCheck();}).catch(function(){});
   try{injectProfile();}catch(e){}
-  if(C.uid)F.getDoc(F.doc(C.db,'admins',C.uid)).then(function(d){C.isAdmin=d.exists()||ADMIN_EMAILS.indexOf((C.user&&C.user.email)||'')>=0;injectProfile();try{admWatch();}catch(e){}}).catch(function(e){console.warn('admin check',e);C.isAdmin=ADMIN_EMAILS.indexOf((C.user&&C.user.email)||'')>=0;injectProfile();});
+  if(C.uid)F.getDoc(F.doc(C.db,'admins',C.uid)).then(function(d){var wasA=!!C.isAdmin;C.isAdmin=d.exists()||ADMIN_EMAILS.indexOf((C.user&&C.user.email)||'')>=0;try{localStorage.setItem('zp_adm_'+C.uid,C.isAdmin?'1':'0');}catch(e){}if(wasA!==!!C.isAdmin||!document.getElementById('cloudProf'))injectProfile();try{admWatch();}catch(e){}}).catch(function(e){console.warn('admin check',e);C.isAdmin=ADMIN_EMAILS.indexOf((C.user&&C.user.email)||'')>=0;injectProfile();});
 }
 function fmt(n){return Number(n||0).toLocaleString('ru-RU');}
 function dleft(t){var d=Math.ceil((t-Date.now())/864e5);return d>0?d:0;}
 function injectProfile(){
   var el=document.getElementById('shopProfileBody');if(!el||!C.uid)return;
+  try{if(C.tgLinked==null&&localStorage.getItem(tgKey())==='1')C.tgLinked=true;if(!C.isAdmin&&localStorage.getItem('zp_adm_'+C.uid)==='1')C.isAdmin=true;}catch(e){}
   var old=document.getElementById('cloudProf');if(old)old.remove();
   var top=shopTopOn(SHOP);
   var h='<div id="cloudProf" class="cp-wrap">',pk=planOf(SHOP);
@@ -7287,7 +7288,10 @@ function injectProfile(){
   if(C.isAdmin)h+='<button class="cp-admin" onclick="openAdmin()"><span class="cp-ic">'+'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="cp-t"><b>Admin panel</b><small>Do\'konlar, TOP so\'rovlar, sozlamalar</small></span><span class="cp-go">›</span></button>';
   h+='<div class="cp-id">Hisob ID: <code>'+C.uid+'</code> <button onclick="cloudCopyId()">Nusxa</button></div></div>';
   el.insertAdjacentHTML('afterbegin',h);
+  /* qo'shimcha qatorlar (banner, storis, ovoz) shu zahoti qo'shiladi — sahifa sakramaydi */
+  (window.cpHooks||[]).forEach(function(f){try{f();}catch(e){}});
 }
+window.cpHooks=window.cpHooks||[];
 window.cloudCopyId=function(){try{navigator.clipboard.writeText(C.uid);toast('ID nusxalandi');}catch(e){prompt('ID',C.uid);}};
 var _rsp=renderShopProfile;
 renderShopProfile=function(){_rsp.apply(this,arguments);try{injectProfile();}catch(e){}};
@@ -9379,7 +9383,7 @@ function bnRow(){var w=q('cloudProf');if(!w||w.querySelector('.cp-bn')||isCust()
   var b=document.createElement('button');b.className='cp-top cp-bn';b.setAttribute('onclick','openBanner()');
   b.innerHTML='<span class="cp-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 14l3-3 3 3 2-2 2 2"/></svg></span><span class="cp-t"><b>'+L('Banner reklama','Баннерная реклама')+'</b><small>'+L('Bosh sahifada katta reklama — hamma ko\'radi','Большая реклама на главной — видят все')+'</small></span><span class="cp-go">›</span>';
   top.parentNode.insertBefore(b,top.nextSibling);}
-setInterval(function(){try{bnRow();}catch(x){}},1000);
+(window.cpHooks=window.cpHooks||[]).push(bnRow);setInterval(function(){try{bnRow();}catch(x){}},1000);
 // --- admin: tasdiqlash (cloud.js admReq chaqiradi) va eskirganlarni tozalash ---
 window.bnApprove=function(r){
   if(!r.img)return Promise.reject({message:L('Banner rasmi yo\'q','Нет изображения баннера')});
@@ -9544,7 +9548,7 @@ function stProfRow(){var w=q('cloudProf');if(!w||w.querySelector('.cp-st')||isCu
   var b=document.createElement('button');b.className='cp-top cp-st';b.setAttribute('onclick','openStory()');
   b.innerHTML='<span class="cp-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500" stroke-dasharray="4 3"/><path d="M12 8.500v7M8.500 12h7"/></svg></span><span class="cp-t"><b>'+L('Storis','Сторис')+'</b><small>'+L('24 soatlik rasm: yangi tovar, chegirma, e\'lon','Фото на 24 часа: новинки, скидки, объявления')+'</small></span><span class="cp-go">›</span>';
   top.parentNode.insertBefore(b,top.nextSibling);}
-setInterval(function(){try{stProfRow();}catch(x){}},1000);
+(window.cpHooks=window.cpHooks||[]).push(stProfRow);setInterval(function(){try{stProfRow();}catch(x){}},1000);
 
 window.__extra={st:ST,stCompose:stCompose,bn:BNS,bnPlan:bnPlanFor,bnSet:function(l){BNS.list=l;BNS.frozen=1;},bnImg:bnSetImg,bnC:BC,bnOut:bnOut,same:same,qaFind:qaFind,guess:guess,catOf:catOf,daySig:daySig,sw:function(l){SW.list=l;SW.frozen=1;drawShopWants();},mw:function(l){l.forEach(function(w){WC[w.id]=w;});localStorage.setItem('zp_wants',JSON.stringify(l.map(function(w){return w.id;})));drawMyWants();}};
 })();
@@ -9701,6 +9705,7 @@ try{var _go=go;go=function(n){var r=_go.apply(this,arguments);if(n==='orders')oa
 function snRow(){var h=q('cloudProf');if(!h||isCust())return;var b=h.querySelector('.cp-snd');if(!b){b=document.createElement('button');b.className='cp-tg cp-snd';b.type='button';b.onclick=function(){ordSoundTog();};var tg=h.querySelector('.cp-tg');if(tg)tg.insertAdjacentElement('afterend',b);else h.appendChild(b);}
   b.setAttribute('aria-pressed',sndOn()?'true':'false');b.classList.toggle('on',sndOn());
   b.innerHTML='<span class="cp-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/>'+(sndOn()?'<path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/>':'<path d="M22 9l-6 6M16 9l6 6"/>')+'</svg></span><span class="cp-t"><b>'+L('Zakaz ovozi','Звук заказа')+'</b><small>'+(sndOn()?L('Yoqilgan: yangi zakazda ilova jiringlaydi','Включён: при новом заказе приложение звенит'):L('O\'chirilgan','Выключен'))+'</small></span>';}
+(window.cpHooks=window.cpHooks||[]).push(snRow);
 try{new MutationObserver(function(){var h=q('cloudProf');if(h&&h.children.length&&!h.querySelector('.cp-snd'))snRow();}).observe(document.body,{childList:true,subtree:true});}catch(e){}
 try{var _ro=renderOrders;renderOrders=function(){var r=_ro.apply(this,arguments);try{var el=q('ordList');if(el&&!isCust()&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&!q('ordScan')&&ORDERS.some(function(o){return o.status!=='done'&&o.pin;})){
   var b=document.createElement('button');b.id='ordScan';b.type='button';b.className='ord-scan';b.innerHTML=QRI+'<span><b>'+L('Mijoz kodini skanerlash','Сканировать код покупателя')+'</b><small>'+L('Zakazni o\'zi topadi','Заказ найдётся сам')+'</small></span>';b.onclick=function(){qrScan();};el.insertBefore(b,el.firstChild);}}catch(e){}return r;};}catch(e){}
