@@ -9694,7 +9694,7 @@ function oaStop(){clearInterval(OA.tm);OA.tm=0;var e=q('ordBar');if(e)e.remove()
 window.ordAlert=function(){if(isCust())return;oaBar();if(sndOn())ordSnd();
   clearInterval(OA.tm);OA.left=3;OA.tm=setInterval(function(){if(!newCnt()){oaStop();return;}oaBar();if(OA.left-->0&&sndOn()&&!document.hidden)ordSnd();if(OA.left<=0){clearInterval(OA.tm);OA.tm=0;}},25000);};
 window.ordSoundTest=function(){ordSnd();};
-window.ordSoundTog=function(){SHOP.ordSound=!sndOn();save('zp_shop',SHOP);if(SHOP.ordSound)ordSnd();toast(SHOP.ordSound?L('Zakaz ovozi yoqildi','Звук заказа включён'):L('Zakaz ovozi o\'chirildi','Звук заказа выключен'));try{renderShopProfile();}catch(e){}snRow();};
+window.ordSoundTog=function(){SHOP.ordSound=!sndOn();save('zp_shop',SHOP);if(SHOP.ordSound)ordSnd();toast(SHOP.ordSound?L('Zakaz ovozi yoqildi','Звук заказа включён'):L('Zakaz ovozi o\'chirildi','Звук заказа выключен'));snRow();};
 // zakazlar ochilganda eslatma yo'qoladi
 try{var _go=go;go=function(n){var r=_go.apply(this,arguments);if(n==='orders')oaStop();return r;};}catch(e){}
 // profil: "Zakaz ovozi" qatori
