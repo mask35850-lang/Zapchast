@@ -2477,6 +2477,9 @@ html:not([data-theme="light"]) .ord-scan{background:#d9ff4a;color:#23300a;}
 .cp-try{flex:none;align-self:center;min-height:36px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;border:1px solid var(--line);font-size:13px;font-weight:800;color:inherit;cursor:pointer;}
 .cp-try:focus-visible{outline:2px solid #8fb400;outline-offset:2px;}
 
+/* v158: bildirishnoma */
+#pushCard{width:100%;margin:0 0 10px;box-sizing:border-box;}
+
 </style>
 <style id="pal">
 :root{--b1:#4f6a00;--b2:#5d7a00;--b3:#4f6a00;--b4:#3d5200;--b5:#5d7a00;--b1r:217,255,74;--y1:#d9ff4a;--y2:#c9f03a;--y1r:217,255,74;--t1:#26241d;--k1:#1c2200;--k1r:0,0,0;--onb:#fff;
@@ -6855,6 +6858,11 @@ function flush(){
 // mijoz Telegram'iga xabar (do'kon hisobi nomidan; server hammasini o'zi tekshiradi)
 function tellCust(path,b){try{cloudToken().then(function(t){b.token=t;return botCall(path,b);}).catch(function(){});}catch(e){}}
 window.tellCust=tellCust;
+/* bildirishnoma uchun: server manzili va foydalanuvchi tokeni */
+window.botUrlP=function(){var u=botUrl();if(u)return Promise.resolve(u);var db=C.db||C.cdb;if(!db)return Promise.resolve('');
+  return F.getDoc(F.doc(db,'settings','main')).then(function(d){if(d.exists())C.settings=Object.assign(C.settings,d.data());return botUrl();}).catch(function(){return '';});};
+window.pushTok=function(){try{if(typeof session!=='undefined'&&session&&session.role==='cust')return window.custAuth().then(function(u){return u.getIdToken();});
+  if(C.user&&C.user.getIdToken)return C.user.getIdToken();}catch(e){}return Promise.reject(new Error('auth'));};
 function shopDoc(){
   var s=clean(SHOP||{});
   s.ownerId=C.uid;s.updatedAt=Date.now();s.phone=s.phone||(session&&session.phone)||'';
@@ -9731,6 +9739,61 @@ function snRow(){var h=q('cloudProf');if(!h||isCust())return;var b=h.querySelect
 try{new MutationObserver(function(){var h=q('cloudProf');if(h&&h.children.length&&!h.querySelector('.cp-snd'))snRow();}).observe(document.body,{childList:true,subtree:true});}catch(e){}
 try{var _ro=renderOrders;renderOrders=function(){var r=_ro.apply(this,arguments);try{var el=q('ordList');if(el&&!isCust()&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&!q('ordScan')&&ORDERS.some(function(o){return o.status!=='done'&&o.pin;})){
   var b=document.createElement('button');b.id='ordScan';b.type='button';b.className='ord-scan';b.innerHTML=QRI+'<span><b>'+L('Mijoz kodini skanerlash','Сканировать код покупателя')+'</b><small>'+L('Zakazni o\'zi topadi','Заказ найдётся сам')+'</small></span>';b.onclick=function(){qrScan();};el.insertBefore(b,el.firstChild);}}catch(e){}return r;};}catch(e){}
+/* ================= Bildirishnoma (telefonga oddiy xabar) ================= */
+var PU={busy:0};
+function puStand(){try{return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}catch(e){return false;}}
+function puIos(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
+function puCan(){return ('serviceWorker' in navigator)&&('PushManager' in window)&&('Notification' in window);}
+function puKey(){return 'zp_push_'+(isCust()?'c':'s');}
+function puOn(){try{return localStorage.getItem(puKey())==='1'&&puCan()&&Notification.permission==='granted';}catch(e){return false;}}
+function puB64(s){s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+function puPost(url,path,body){return fetch(url+path,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).then(function(r){return r.json();});}
+function puSub(quiet){
+  return Promise.all([botUrlP(),navigator.serviceWorker.ready]).then(function(r){var url=r[0],reg=r[1];if(!url)throw new Error('nourl');
+    return fetch(url+'/vapid').then(function(x){return x.json();}).then(function(v){if(!v||!v.key)throw new Error('nokey');
+      return reg.pushManager.getSubscription().then(function(old){
+        if(old){var k=old.options&&old.options.applicationServerKey;if(k&&puB64(v.key).join()!==Array.prototype.join.call(new Uint8Array(k)))return old.unsubscribe().then(function(){return null;});}
+        return old;}).then(function(sub){return sub||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:puB64(v.key)});})
+      .then(function(sub){return pushTok().then(function(tok){return puPost(url,'/pushsub',{token:tok,sub:sub.toJSON(),lang:(SHOP&&SHOP.lang==='ru')?'ru':'uz'}).then(function(j){if(!j||!j.ok)throw new Error((j&&j.e)||'srv');
+        try{localStorage.setItem(puKey(),'1');localStorage.setItem(puKey()+'_t',String(Date.now()));}catch(e){}
+        return quiet?j:puPost(url,'/pushtest',{token:tok});});});});});});}
+window.pushEnable=function(){if(PU.busy)return;
+  if(!puCan()){
+    q('modalBox').innerHTML='<h3>'+L('Bildirishnoma','Уведомления')+'</h3><div class="wn-intro">'+(puIos()&&!puStand()?
+      L('iPhone\'da bildirishnoma faqat bosh ekranga qo\'shilgan ilovada ishlaydi.<br><br><b>1.</b> Safari\'da pastdagi «Ulashish» tugmasini bosing.<br><b>2.</b> «Bosh ekranga qo\'shish»ni tanlang.<br><b>3.</b> Ilovani bosh ekrandagi belgidan oching va shu tugmani qayta bosing.','На iPhone уведомления работают только в приложении, добавленном на экран «Домой».<br><br><b>1.</b> В Safari нажмите «Поделиться».<br><b>2.</b> Выберите «На экран „Домой“».<br><b>3.</b> Откройте приложение с иконки и нажмите эту кнопку снова.'):
+      L('Bu telefon yoki brauzer bildirishnomani qo\'llamaydi. iPhone\'da iOS 16.4 yoki yangirog\'i kerak. Zakazlar haqida Telegram orqali xabar olishingiz mumkin.','Этот телефон или браузер не поддерживает уведомления. На iPhone нужна iOS 16.4 или новее. Сообщения о заказах можно получать через Telegram.'))+
+      '</div><button class="big-btn" onclick="closeModal()">'+L('Tushunarli','Понятно')+'</button>';openModal();return;}
+  if(Notification.permission==='denied'){
+    q('modalBox').innerHTML='<h3>'+L('Bildirishnoma taqiqlangan','Уведомления запрещены')+'</h3><div class="wn-intro">'+L('Telefon sozlamalarida ruxsat bering: <b>Sozlamalar → Bildirishnomalar → CarMart → Ruxsat berish</b>. Keyin shu tugmani qayta bosing.','Разрешите в настройках телефона: <b>Настройки → Уведомления → CarMart → Допуск уведомлений</b>. Затем нажмите эту кнопку снова.')+'</div><button class="big-btn" onclick="closeModal()">'+L('Tushunarli','Понятно')+'</button>';openModal();return;}
+  PU.busy=1;puDraw();
+  Promise.resolve(Notification.requestPermission()).then(function(p){if(p!=='granted')throw new Error('perm');return puSub(false);})
+    .then(function(j){PU.busy=0;puDraw();toast(j&&j.ok?L('Yoqildi ✓ Sinov xabari yuborildi','Включено ✓ Отправили пробное'):L('Yoqildi ✓','Включено ✓'));})
+    .catch(function(e){PU.busy=0;puDraw();var m=e&&e.message;toast(m==='perm'?L('Ruxsat berilmadi','Разрешение не дано'):m==='nourl'||m==='nokey'?L('Server sozlanmagan','Сервер не настроен'):L('Yoqilmadi. Internetni tekshirib, qayta urining.','Не включилось. Проверьте интернет и повторите.'));});};
+window.pushDisable=function(){if(PU.busy)return;PU.busy=1;
+  Promise.all([botUrlP(),navigator.serviceWorker.ready]).then(function(r){return r[1].pushManager.getSubscription().then(function(sub){if(!sub)return;var js=sub.toJSON();
+    return pushTok().then(function(tok){return puPost(r[0],'/pushsub',{token:tok,sub:js,off:1});}).catch(function(){}).then(function(){return sub.unsubscribe();});});})
+  .catch(function(){}).then(function(){PU.busy=0;try{localStorage.removeItem(puKey());}catch(e){}puDraw();toast(L('Bildirishnoma o\'chirildi','Уведомления выключены'));});};
+window.pushTog=function(){puOn()?pushDisable():pushEnable();};
+var BELL='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 20a2 2 0 003.4 0"/></svg>';
+function puRowHtml(){var on=puOn();return '<span class="cp-ic">'+BELL+'</span><span class="cp-t"><b>'+(on?L('Bildirishnoma yoqilgan ✓','Уведомления включены ✓'):L('Bildirishnomani yoqish','Включить уведомления'))+'</b><small>'+(PU.busy?L('Kuting…','Подождите…'):on?(isCust()?L('Zakaz holati telefonga xabar bo\'lib keladi','Статус заказа придёт уведомлением'):L('Yangi zakaz telefonga xabar bo\'lib keladi, ilova yopiq bo\'lsa ham','Новый заказ придёт уведомлением, даже если приложение закрыто')):(isCust()?L('Zakazingiz tayyor bo\'lganda telefonga xabar keladi','Сообщим, когда заказ будет готов'):L('Zakaz kelganda telefon o\'zi xabar beradi, Telegramsiz','Телефон сам сообщит о заказе, без Telegram')))+'</small></span><span class="cp-go">›</span>';}
+function puDraw(){
+  var h=q('cloudProf');
+  if(h&&!isCust()){var b=h.querySelector('.cp-push');if(!b){b=document.createElement('button');b.className='cp-tg cp-push';b.type='button';b.onclick=function(){pushTog();};var tg=h.querySelector('.cp-tg:not(.cp-push):not(.cp-snd)');if(tg)tg.insertAdjacentElement('afterend',b);else h.appendChild(b);}
+    b.classList.toggle('on',puOn());b.setAttribute('aria-pressed',puOn()?'true':'false');b.innerHTML=puRowHtml();}
+  var o=q('custOrders');
+  if(o&&isCust()){var c=q('pushCard');if(puOn()&&c&&!c.classList.contains('on')){c.remove();c=null;}
+    if(!puOn()){if(!c){c=document.createElement('button');c.id='pushCard';c.type='button';c.className='cp-tg cp-push';c.onclick=function(){pushTog();};o.parentNode.insertBefore(c,q('ctgCard')||q('wnMine')||o);}c.innerHTML=puRowHtml();}}
+}
+(window.cpHooks=window.cpHooks||[]).push(puDraw);
+try{var _rco=renderCustOrders;renderCustOrders=function(){var r=_rco.apply(this,arguments);try{puDraw();}catch(e){}return r;};}catch(e){}
+// har kuni bir marta obunani yangilab qo'yadi (telefon kalitni almashtirsa ham xabar kelaveradi)
+setTimeout(function w(){try{if(localStorage.getItem(puKey())==='1'&&puCan()&&Notification.permission==='granted'&&Date.now()-(+localStorage.getItem(puKey()+'_t')||0)>20*3600e3){
+  if(window.CLOUD&&CLOUD.ok&&(isCust()||CLOUD.user))puSub(true).catch(function(){});else setTimeout(w,4000);}}catch(e){}},6000);
+// bildirishnoma bosilganda kerakli sahifa
+function puGo(g){try{if(!g)return;if(isCust()){if(g==='myorders')cgo('myorders',document.querySelectorAll('#custNav button')[2]);else if(g==='chat'&&typeof openInbox==='function')openInbox();}
+  else{if(g==='orders')go('orders',document.querySelectorAll('#shopNav button')[3]);else if(g==='chat'&&typeof openInbox==='function')openInbox();}}catch(e){}}
+try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',function(ev){if(ev.data&&'push' in ev.data)puGo(ev.data.push);});}catch(e){}
+try{var hm=/[#&]go=(\w+)/.exec(location.hash||'');if(hm){history.replaceState(null,'',location.pathname+location.search);setTimeout(function(){puGo(hm[1]);},1800);}}catch(e){}
 window.__ship={qrText:qrText,qrParse:qrParse,qrSvg:qrSvg,groups:cartGroups};
 })();
 

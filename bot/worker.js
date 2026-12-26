@@ -33,10 +33,95 @@ const esc = s => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&
 const sum = n => Number(n || 0).toLocaleString('ru-RU').replace(/ /g, ' ');
 const okId = s => typeof s === 'string' && /^[A-Za-z0-9_-]{4,64}$/.test(s);
 
+// ================= Web Push (telefonga oddiy bildirishnoma, Telegramsiz) =================
+// Kalitlar birinchi chaqiruvda o'zi yaratiladi va KV'da saqlanadi (SUBS: 'vapid').
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const ub64 = s => { s = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); };
+const cat = (...a) => { const o = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let i = 0; for (const x of a) { o.set(x, i); i += x.length; } return o; };
+const PUSH_HOSTS = ['push.apple.com', 'fcm.googleapis.com', 'push.services.mozilla.com', 'notify.windows.com'];
+function pushHostOk(ep) { try { const u = new URL(ep); return u.protocol === 'https:' && PUSH_HOSTS.some(h => u.hostname === h || u.hostname.endsWith('.' + h)); } catch (e) { return false; } }
+async function vapid(env) {
+  let v = await env.SUBS.get('vapid', 'json');
+  if (v && v.jwk && v.pub) return v;
+  const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+  v = { jwk: await crypto.subtle.exportKey('jwk', kp.privateKey), pub: b64u(await crypto.subtle.exportKey('raw', kp.publicKey)) };
+  await env.SUBS.put('vapid', JSON.stringify(v));
+  return v;
+}
+async function vapidAuth(env, endpoint) {
+  const v = await vapid(env), enc = new TextEncoder();
+  const head = b64u(enc.encode(JSON.stringify({ typ: 'JWT', alg: 'ES256' })));
+  const body = b64u(enc.encode(JSON.stringify({ aud: new URL(endpoint).origin, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: 'mailto:carmart@zapchast.app' })));
+  const key = await crypto.subtle.importKey('jwk', v.jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, enc.encode(head + '.' + body));
+  return `vapid t=${head}.${body}.${b64u(sig)}, k=${v.pub}`;
+}
+async function hkdf(salt, ikm, info, len) {
+  const k = await crypto.subtle.importKey('raw', ikm, 'HKDF', false, ['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt, info }, k, len * 8));
+}
+// RFC 8291 (aes128gcm)
+async function pushEncrypt(sub, text) {
+  const enc = new TextEncoder(), ua = ub64(sub.p), auth = ub64(sub.a);
+  const kp = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+  const as = new Uint8Array(await crypto.subtle.exportKey('raw', kp.publicKey));
+  const uaKey = await crypto.subtle.importKey('raw', ua, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+  const ecdh = new Uint8Array(await crypto.subtle.deriveBits({ name: 'ECDH', public: uaKey }, kp.privateKey, 256));
+  const ikm = await hkdf(auth, ecdh, cat(enc.encode('WebPush: info\0'), ua, as), 32);
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const cek = await hkdf(salt, ikm, enc.encode('Content-Encoding: aes128gcm\0'), 16);
+  const nonce = await hkdf(salt, ikm, enc.encode('Content-Encoding: nonce\0'), 12);
+  const key = await crypto.subtle.importKey('raw', cek, 'AES-GCM', false, ['encrypt']);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, key, cat(enc.encode(text), new Uint8Array([2]))));
+  return cat(salt, new Uint8Array([0, 0, 16, 0]), new Uint8Array([as.length]), as, ct);
+}
+async function pushSubs(env, uid) { try { return (await env.SUBS.get('push:' + uid, 'json')) || []; } catch (e) { return []; } }
+// make(ru) -> {title, body, tag, go}
+async function pushTo(env, uid, make) {
+  if (!okId(uid)) return { ok: false, n: 0 };
+  const subs = await pushSubs(env, uid);
+  if (!subs.length) return { ok: false, n: 0 };
+  let sent = 0; const keep = [];
+  for (const s of subs) {
+    if (!pushHostOk(s.e)) continue;
+    try {
+      const m = make(s.l === 'ru');
+      const body = await pushEncrypt(s, JSON.stringify({ title: String(m.title || 'CarMart').slice(0, 80), body: String(m.body || '').slice(0, 300), tag: m.tag || '', go: m.go || '' }));
+      const r = await fetch(s.e, { method: 'POST', headers: { Authorization: await vapidAuth(env, s.e), 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: '86400', Urgency: 'high' }, body });
+      if (r.status === 404 || r.status === 410) continue;          // obuna o'chgan — ro'yxatdan chiqaramiz
+      if (r.status >= 200 && r.status < 300) sent++;
+      keep.push(s);
+    } catch (e) { keep.push(s); }
+  }
+  if (keep.length !== subs.length) { if (keep.length) await env.SUBS.put('push:' + uid, JSON.stringify(keep)); else await env.SUBS.delete('push:' + uid); }
+  return { ok: sent > 0, n: sent };
+}
+async function pushSub(env, b) {
+  const u = await whoIs(b.token);
+  if (!u || !okId(u.localId)) return { ok: false, e: 'auth' };
+  const uid = u.localId, s = b.sub || {}, k = s.keys || {};
+  let subs = await pushSubs(env, uid);
+  if (b.off) { subs = subs.filter(x => x.e !== s.endpoint); if (subs.length) await env.SUBS.put('push:' + uid, JSON.stringify(subs)); else await env.SUBS.delete('push:' + uid); return { ok: true, off: 1 }; }
+  if (typeof s.endpoint !== 'string' || s.endpoint.length > 1000 || !pushHostOk(s.endpoint)) return { ok: false, e: 'bad endpoint' };
+  if (typeof k.p256dh !== 'string' || typeof k.auth !== 'string' || k.p256dh.length > 200 || k.auth.length > 100) return { ok: false, e: 'bad keys' };
+  try { if (ub64(k.p256dh).length !== 65 || ub64(k.auth).length < 8) return { ok: false, e: 'bad keys' }; } catch (e) { return { ok: false, e: 'bad keys' }; }
+  if (!(await dayLimit(env, 'ps:' + uid, 40))) return { ok: false, e: 'limit' };
+  subs = subs.filter(x => x.e !== s.endpoint);
+  subs.push({ e: s.endpoint, p: k.p256dh, a: k.auth, l: b.lang === 'ru' ? 'ru' : 'uz', t: Date.now() });
+  await env.SUBS.put('push:' + uid, JSON.stringify(subs.slice(-4)));   // ko'pi bilan 4 ta qurilma
+  return { ok: true };
+}
+async function pushTest(env, b) {
+  const u = await whoIs(b.token);
+  if (!u || !okId(u.localId)) return { ok: false, e: 'auth' };
+  if (!(await dayLimit(env, 'pt:' + u.localId, 20))) return { ok: false, e: 'limit' };
+  return pushTo(env, u.localId, ru => ({ title: 'CarMart', body: ru ? 'Уведомления включены ✓ Так будут приходить новые заказы.' : "Bildirishnoma yoqildi ✓ Yangi zakazlar shunday keladi.", tag: 'test' }));
+}
+
 async function notify(env, shopId, orderId) {
   if (!okId(shopId) || !okId(orderId)) return { ok: false, e: 'bad id' };
-  const chat = await env.SUBS.get('shop:' + shopId);
-  if (!chat) return { ok: false, e: 'not linked' };
+  const chat = await env.SUBS.get('shop:' + shopId), hasPush = (await pushSubs(env, shopId)).length > 0;
+  if (!chat && !hasPush) return { ok: false, e: 'not linked' };
   const sentKey = 'sent:' + shopId + ':' + orderId;
   if (await env.SUBS.get(sentKey)) return { ok: true, dup: true };
   // zakaz haqiqatan bormi — Firestore'dan o'qiymiz (soxta xabar yuborib bo'lmaydi)
@@ -52,9 +137,14 @@ async function notify(env, shopId, orderId) {
   if (o.delivery) t += `\n🚚 Yetkazib berish${o.addr ? ': ' + esc(o.addr) : ''}`;
   if (o.note) t += `\n📝 ${esc(o.note)}`;
   t += `\n\nIlovada «Zakazlar» bo'limida ko'ring.`;
-  const res = await tg(env, 'sendMessage', { chat_id: chat, text: t, parse_mode: 'HTML' });
-  if (res.ok) await env.SUBS.put(sentKey, '1', { expirationTtl: 60 * 60 * 24 * 30 });
-  return { ok: !!res.ok };
+  await env.SUBS.put(sentKey, '1', { expirationTtl: 60 * 60 * 24 * 30 });   // ikki marta ketmasin
+  const first = (o.items || [])[0], more = (o.items || []).length - 1;
+  const [res, pr] = await Promise.all([
+    chat ? tg(env, 'sendMessage', { chat_id: chat, text: t, parse_mode: 'HTML' }).catch(() => ({ ok: false })) : { ok: false },
+    hasPush ? pushTo(env, shopId, ru => ({ title: ru ? '🛒 Новый заказ' : '🛒 Yangi zakaz', tag: 'o' + orderId, go: 'orders',
+      body: `${o.name || ''}${first ? ' · ' + first.name + ' × ' + first.qty : ''}${more > 0 ? (ru ? ` и ещё ${more}` : ` va yana ${more} ta`) : ''} — ${sum(o.total)} ${ru ? 'сум' : "so'm"}` })).catch(() => ({ ok: false })) : { ok: false }]);
+  if (!res.ok && !pr.ok) await env.SUBS.delete(sentKey);
+  return { ok: !!(res.ok || pr.ok), tg: !!res.ok, push: !!pr.ok };
 }
 
 // Firebase hisobini tekshirish (ilovadan kelgan "token" haqiqiymi)
@@ -107,13 +197,15 @@ async function readLink(env, code) {
 }
 
 // ===== Mijozga xabar: zakaz holati, "Topolmadim"ga narx, do'kon chatda javob berdi =====
-async function toCust(env, uid, make) {
+async function toCust(env, uid, make, pmake) {
   const v = uid && await env.SUBS.get('cust:' + uid);
-  if (!v) return { ok: false, e: 'not linked' };
+  let pr = { ok: false };
+  if (pmake) { try { pr = await pushTo(env, uid, pmake); } catch (e) {} }
+  if (!v) return pr.ok ? { ok: true, push: true } : { ok: false, e: 'not linked' };
   const [chat, lang] = v.split('|');
   const res = await tg(env, 'sendMessage', { chat_id: chat, text: make(lang === 'ru'), parse_mode: 'HTML' });
   if (!res.ok && res.error_code === 403) await env.SUBS.delete('cust:' + uid); // mijoz botni bloklagan
-  return { ok: !!res.ok };
+  return { ok: !!(res.ok || pr.ok), tg: !!res.ok, push: !!pr.ok };
 }
 async function custOrder(env, b) {
   if (!okId(b.orderId)) return { ok: false, e: 'bad id' };
@@ -138,7 +230,10 @@ async function custOrder(env, b) {
     let t = `${H[o.status]} ${no}\n\n🏪 ${esc(o.shopName || (ru ? 'Магазин' : "Do'kon"))}\n${items}\n\n💰 ${ru ? 'Итого' : 'Jami'}: <b>${sum(o.total)} ${ru ? 'сум' : "so'm"}</b>`;
     if (o.status === 'ready' && o.pin) t += ru ? `\n\n🔐 Код получения: <b>${esc(o.pin)}</b>\nНазовите его продавцу.` : `\n\n🔐 Olib ketish kodi: <b>${esc(o.pin)}</b>\nTovarni olayotganda sotuvchiga ayting.`;
     return t;
-  });
+  }, ru => ({ tag: 'o' + b.orderId, go: 'myorders', title: {
+      prep: ru ? '🛠 Заказ принят' : '🛠 Zakazingiz qabul qilindi', ready: ru ? '✅ Заказ готов' : '✅ Zakazingiz tayyor',
+      done: ru ? '🎉 Заказ выдан' : '🎉 Zakaz topshirildi', cancel: ru ? '❌ Заказ отменён' : '❌ Zakaz bekor qilindi' }[o.status],
+    body: (o.shopName || '') + (o.status === 'ready' && o.pin ? (ru ? ' · Код получения: ' : ' · Olib ketish kodi: ') + o.pin : ' · ' + sum(o.total) + (ru ? ' сум' : " so'm")) }));
   if (res.ok) await env.SUBS.put(sent, '1', { expirationTtl: 60 * 60 * 24 * 30 });
   return res;
 }
@@ -154,7 +249,8 @@ async function custOffer(env, b) {
   const gap = 'of:' + b.wid + ':' + u.localId;
   if (await env.SUBS.get(gap)) return { ok: true, throttled: 1 };
   const res = await toCust(env, w.uid, ru => `💰 <b>${ru ? 'Пришла цена на ваш запрос' : "So'rovingizga narx keldi"}</b>\n\n🔧 ${esc(String(w.text || '').slice(0, 200))}\n\n🏪 ${esc(o.shopName || '')}\n<b>${sum(o.price)} ${ru ? 'сум' : "so'm"}</b>` +
-    (o.note ? `\n📝 ${esc(o.note)}` : '') + (o.phone ? `\n📞 ${esc(o.phone)}` : '') + `\n\n${ru ? 'Все ответы — в приложении: «Мои заказы».' : 'Hamma javoblar ilovada: «Zakazlarim».'}`);
+    (o.note ? `\n📝 ${esc(o.note)}` : '') + (o.phone ? `\n📞 ${esc(o.phone)}` : '') + `\n\n${ru ? 'Все ответы — в приложении: «Мои заказы».' : 'Hamma javoblar ilovada: «Zakazlarim».'}`,
+    ru => ({ tag: 'w' + b.wid, go: 'myorders', title: ru ? '💰 Пришла цена на ваш запрос' : "💰 So'rovingizga narx keldi", body: `${o.shopName || ''} — ${sum(o.price)} ${ru ? 'сум' : "so'm"}` }));
   if (res.ok) await env.SUBS.put(gap, '1', { expirationTtl: 60 * 30 });
   return res;
 }
@@ -169,19 +265,22 @@ async function chatMsg(env, b) {
   if (th.lastFrom === 'shop' && okId(th.custUid)) { // do'kon javob berdi -> mijozga
     const g = 'cs:' + b.tid;
     if (await env.SUBS.get(g)) return { ok: true, throttled: 1 };
-    const res = await toCust(env, th.custUid, ru => `💬 <b>${esc(th.shopName || (ru ? 'Магазин' : "Do'kon"))}</b> ${ru ? 'ответил вам' : 'sizga javob yozdi'}\n\n«${esc(String(th.last || '').slice(0, 300))}»\n\n${ru ? 'Ответьте в приложении: 💬' : "Ilovada 💬 bo'limida javob bering."}`);
+    const res = await toCust(env, th.custUid, ru => `💬 <b>${esc(th.shopName || (ru ? 'Магазин' : "Do'kon"))}</b> ${ru ? 'ответил вам' : 'sizga javob yozdi'}\n\n«${esc(String(th.last || '').slice(0, 300))}»\n\n${ru ? 'Ответьте в приложении: 💬' : "Ilovada 💬 bo'limida javob bering."}`,
+      ru => ({ tag: 'c' + b.tid, go: 'chat', title: '💬 ' + (th.shopName || (ru ? 'Магазин' : "Do'kon")), body: String(th.last || '').slice(0, 140) }));
     if (res.ok) await env.SUBS.put(g, '1', { expirationTtl: 60 });
     return res;
   }
   if (th.lastFrom !== 'cust' || !okId(th.shopId)) return { ok: true, skip: 1 };
   const chat = await env.SUBS.get('shop:' + th.shopId);
-  if (!chat) return { ok: false, e: 'not linked' };
   const gap = 'cm:' + b.tid;
   if (await env.SUBS.get(gap)) return { ok: true, throttled: 1 };
   await env.SUBS.put(gap, '1', { expirationTtl: 60 });
+  let pr = { ok: false };
+  try { pr = await pushTo(env, th.shopId, ru => ({ tag: 'c' + b.tid, go: 'chat', title: '💬 ' + (th.custName || (ru ? 'Покупатель' : 'Haridor')), body: String(th.last || '').slice(0, 140) })); } catch (e) {}
+  if (!chat) return pr.ok ? { ok: true, push: true } : { ok: false, e: 'not linked' };
   const t = `💬 <b>Yangi xabar</b>\n\n👤 ${esc(th.custName || 'Haridor')}${th.custPhone ? ' · ' + esc(th.custPhone) : ''}\n\n«${esc(String(th.last || '').slice(0, 300))}»\n\nIlovada 💬 bo'limida javob bering.`;
   const res = await tg(env, 'sendMessage', { chat_id: chat, text: t, parse_mode: 'HTML' });
-  return { ok: !!res.ok };
+  return { ok: !!(res.ok || pr.ok) };
 }
 
 // Admin: TOP so'rovi kelganda admin Telegram'iga xabar
@@ -375,9 +474,10 @@ export default {
       let b = {}; try { b = await req.json(); } catch (e) {}
       try { return J(url.pathname === '/topreq' ? await topReq(env, b) : await adminLink(env, b)); } catch (e) { return J({ ok: false, e: String(e && e.message || e).slice(0, 200) }); }
     }
-    if (['/want', '/daysum', '/vision', '/link', '/custorder', '/custoffer'].includes(url.pathname) && req.method === 'POST') {
+    if (url.pathname === '/vapid') { try { return J({ ok: true, key: (await vapid(env)).pub }); } catch (e) { return J({ ok: false }); } }
+    if (['/want', '/daysum', '/vision', '/link', '/custorder', '/custoffer', '/pushsub', '/pushtest'].includes(url.pathname) && req.method === 'POST') {
       let b = {}; try { b = await req.json(); } catch (e) {}
-      const f = { '/want': wantNew, '/daysum': daySum, '/vision': vision, '/link': link, '/custorder': custOrder, '/custoffer': custOffer }[url.pathname];
+      const f = { '/want': wantNew, '/daysum': daySum, '/vision': vision, '/link': link, '/custorder': custOrder, '/custoffer': custOffer, '/pushsub': pushSub, '/pushtest': pushTest }[url.pathname];
       try { return J(await f(env, b)); } catch (e) { return J({ ok: false, e: String(e && e.message || e).slice(0, 200) }); }
     }
     if (url.pathname === '/status') {
